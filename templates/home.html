@@ -10,10 +10,6 @@
     <title>WaveWatch | Research Project</title>
 
     <!-- CSS -->
-     <!-- Font Awesome Icons -->
-
-    <link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
 </head>
@@ -22,11 +18,11 @@
 
     <div class="site">
 
-        <!-- =========================================
+        <!-- =====================================
              NAVIGATION BAR
-        ========================================== -->
+        ====================================== -->
 
-        <nav class="nav home-nav" aria-label="Main">
+        <nav class="nav home-nav" aria-label="เมนูหลัก">
 
             <a class="brand" href="{{ url_for('home') }}">
 
@@ -48,18 +44,11 @@
 
             </a>
 
-            <!-- Navigation Links -->
-
             <div class="navlinks">
-
-            <a href="#abstract">Abstract</a>
-
-            <a href="#datasets">Datasets</a>
-
-            <a href="#workflow">Workflow</a>
-
-            <a href="#team">Research Team</a>
-
+                <a href="#abstract">Abstract</a>
+                <a href="#datasets">Datasets</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#team">Research Team</a>
             </div>
 
             <a class="nav-cta" href="{{ url_for('projectwave') }}">
@@ -71,10 +60,9 @@
 
         <main id="home">
 
-
-            <!-- =========================================
-                SECTION 1: HERO
-            ========================================== -->
+            <!-- =====================================
+                 SECTION 1: HERO
+            ====================================== -->
 
             <section class="research-hero" aria-labelledby="hero-title">
 
@@ -106,10 +94,8 @@
                     </p>
 
                     <a class="research-button"
-                    href="{{ url_for('projectwave') }}">
-
+                       href="{{ url_for('projectwave') }}">
                         Wave Anomaly Detection ↗
-
                     </a>
 
                 </div>
@@ -117,14 +103,14 @@
             </section>
 
 
-            <!-- =========================================
-                SECTION 2: ABSTRACT
-            ========================================== -->
+            <!-- =====================================
+                 SECTION 2: ABSTRACT
+            ====================================== -->
 
             <section class="bubble research-abstract" id="abstract">
 
                 <div class="abstract-heading">
-                    <span class="quote-icon">❝</span>
+                    <span class="quote-icon" aria-hidden="true">❝</span>
                     <h2>Abstract</h2>
                 </div>
 
@@ -195,8 +181,6 @@
 
                 </div>
 
-                <!-- Keywords -->
-
                 <div class="abstract-keywords">
 
                     <strong>Keywords:</strong>
@@ -219,10 +203,9 @@
             </section>
 
 
-            <!-- =========================================
-                DATASETS
-                ชุดข้อมูลที่ใช้ในโครงงาน
-            ========================================== -->
+            <!-- =====================================
+                 SECTION 3: DATASETS
+            ====================================== -->
 
             <section class="bubble research-datasets" id="datasets">
 
@@ -270,17 +253,14 @@
                         </p>
 
                         <div class="dataset-detail">
-
                             <span>ช่วงเวลาที่ศึกษา</span>
-
                             <strong>2012 – Present</strong>
-
                         </div>
 
                         <a href="https://cds.climate.copernicus.eu/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="dataset-link">
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="dataset-link">
                             Explore Dataset ↗
                         </a>
 
@@ -311,17 +291,14 @@
                         </p>
 
                         <div class="dataset-detail">
-
                             <span>ช่วงเวลาที่ศึกษา</span>
-
                             <strong>2024 – Present</strong>
-
                         </div>
 
                         <a href="https://data.marine.copernicus.eu/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="dataset-link">
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="dataset-link">
                             Explore Dataset ↗
                         </a>
 
@@ -352,17 +329,14 @@
                         </p>
 
                         <div class="dataset-detail">
-
                             <span>ช่วงเวลาที่ศึกษา</span>
-
                             <strong>2021 – Present</strong>
-
                         </div>
 
                         <a href="https://www.ncei.noaa.gov/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="dataset-link">
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="dataset-link">
                             Explore Dataset ↗
                         </a>
 
@@ -373,72 +347,105 @@
             </section>
 
 
-            <!-- =========================================
-                SECTION 3: MAIN CONTENT
-            ========================================== -->
+            <!-- =====================================
+                 SECTION 4: MAIN CONTENT
+            ====================================== -->
 
-            <section class="main-content" id="resources">
+            <section class="main-content"
+                     id="resources"
+                     aria-labelledby="main-content-title">
 
-                <h2 class="main-content-title">
+                <h2 class="main-content-title" id="main-content-title">
                     Main Content
                 </h2>
 
                 <div class="main-content-grid">
 
-                    <!-- 01: REPORT -->
+                    <!-- Report -->
 
                     <a class="content-item"
-                    href="{{ url_for('static', filename='report.pdf') }}"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                       href="{{ url_for('static', filename='report.pdf') }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
 
                         <div class="content-icon">
-                            <i class="fa-solid fa-file-lines"></i>
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.65"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/>
+                                <path d="M13 2v7h7M8 13h8M8 17h8"/>
+
+                            </svg>
+
                         </div>
 
                         <h3>Report</h3>
 
-                        <p>
-                            View full project documentation
-                        </p>
+                        <p>View full project documentation</p>
 
                     </a>
 
 
-                    <!-- 02: WAVEWATCH WEB APP -->
+                    <!-- WaveWatch Web App -->
 
                     <a class="content-item"
-                    href="{{ url_for('projectwave') }}">
+                       href="{{ url_for('projectwave') }}">
 
                         <div class="content-icon">
-                            <i class="fa-solid fa-water"></i>
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.65"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M2 6c3 0 3-3 6-3s3 3 6 3 3-3 6-3h2M2 12c3 0 3-3 6-3s3 3 6 3 3-3 6-3h2M2 18c3 0 3-3 6-3s3 3 6 3 3-3 6-3h2"/>
+
+                            </svg>
+
                         </div>
 
                         <h3>WaveWatch Web App</h3>
 
-                        <p>
-                            Explore wave height and anomaly detection
-                        </p>
+                        <p>Explore wave height and anomaly detection</p>
 
                     </a>
 
 
-                    <!-- 03: SOURCE CODE -->
+                    <!-- GitHub Source Code -->
 
                     <a class="content-item"
-                    href="https://github.com/Ellizence01/Project_wave/tree/main"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                       href="https://github.com/Ellizence01/Project_wave/tree/main"
+                       target="_blank"
+                       rel="noopener noreferrer">
 
                         <div class="content-icon">
-                            <i class="fa-brands fa-github"></i>
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.65"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.4a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.4a5 5 0 0 0-1.3-3.5 4.7 4.7 0 0 0-.1-3.5S17.5 2.6 15 4.2a13 13 0 0 0-6 0C6.5 2.6 5.4 3 5.4 3a4.7 4.7 0 0 0-.1 3.4A5 5 0 0 0 4 10c0 5 3 6.1 5.8 6.4A3 3 0 0 0 9 18.6V22"/>
+
+                            </svg>
+
                         </div>
 
                         <h3>Source Code</h3>
 
-                        <p>
-                            View this project's source code
-                        </p>
+                        <p>View this project's source code</p>
 
                     </a>
 
@@ -447,9 +454,9 @@
             </section>
 
 
-            <!-- =========================================
-                SECTION 4: RESEARCH WORKFLOW
-            ========================================== -->
+            <!-- =====================================
+                 SECTION 5: RESEARCH WORKFLOW
+            ====================================== -->
 
             <section class="bubble" id="workflow">
 
@@ -472,58 +479,39 @@
 
                 </div>
 
-
                 <div class="workflow-diagram">
 
-                    <!-- STEP 1: DATA SOURCES -->
+                    <!-- Data Sources -->
 
                     <div class="wf-source-grid">
 
                         <div class="wf-node wf-source">
-
                             <small>REANALYSIS</small>
-
                             <h3>ERA5</h3>
-
                             <p>2012 – Present</p>
-
                             <p>ข้อมูลย้อนหลังต่อเนื่องที่มี Bias</p>
-
                         </div>
 
                         <div class="wf-node wf-source">
-
                             <small>SATELLITE REFERENCE</small>
-
                             <h3>Sentinel-3A/3B (L3)</h3>
-
                             <p>2024 – Present</p>
-
                             <p>ข้อมูลอ้างอิงจากดาวเทียม</p>
-
                         </div>
 
                         <div class="wf-node wf-source">
-
                             <small>FORECAST</small>
-
                             <h3>GFS-Wave</h3>
-
                             <p>2021 – Present</p>
-
                             <p>ข้อมูลพยากรณ์ล่วงหน้า 0–72 ชั่วโมง</p>
-
                         </div>
 
                     </div>
 
-
-                    <div class="wf-source-join" aria-hidden="true">
-                        ↓
-                    </div>
+                    <div class="wf-source-join" aria-hidden="true"></div>
 
 
-                    <!-- STEP 2: DATA PREPROCESSING -->
+                    <!-- Data Preparation -->
 
                     <div class="wf-node wf-full">
 
@@ -534,19 +522,15 @@
                         <div class="wf-preprocessing">
 
                             <span>Data Cleaning (Interpolation)</span>
-
                             <span>→</span>
 
                             <span>Regridding</span>
-
                             <span>→</span>
 
                             <span>Spatial &amp; Temporal Matching</span>
-
                             <span>→</span>
 
                             <span>Feature Engineering</span>
-
                             <span>→</span>
 
                             <span>Chronological Data Splitting</span>
@@ -560,18 +544,15 @@
                     </div>
 
 
-                    <!-- SPLIT INTO TWO MODELS -->
+                    <!-- Split into two branches -->
 
                     <div class="wf-split" aria-hidden="true">
-
-                        <span>↓</span>
-
-                        <span>↓</span>
-
+                        <span></span>
+                        <span></span>
                     </div>
 
 
-                    <!-- STEP 3: BIAS CORRECTION -->
+                    <!-- Bias Correction Models -->
 
                     <div class="wf-branches">
 
@@ -609,9 +590,9 @@
                         </div>
 
 
-                        <div class="wf-arrow" aria-hidden="true">↓</div>
+                        <div class="wf-arrow" aria-hidden="true"></div>
 
-                        <div class="wf-arrow" aria-hidden="true">↓</div>
+                        <div class="wf-arrow" aria-hidden="true"></div>
 
 
                         <!-- ERA5 Corrected -->
@@ -644,7 +625,7 @@
                         </div>
 
 
-                        <div class="wf-arrow" aria-hidden="true">↓</div>
+                        <div class="wf-arrow" aria-hidden="true"></div>
 
                         <div class="wf-tail" aria-hidden="true"></div>
 
@@ -658,35 +639,30 @@
                             <h3>Local Percentile Climatology</h3>
 
                             <div class="wf-thresholds">
-
                                 <span>P90</span>
-
                                 <span>P95</span>
-
                                 <span>P99</span>
-
                             </div>
 
-                            <p>เกณฑ์เปอร์เซ็นไทล์รายตำแหน่งและรายช่วงเวลา</p>
+                            <p>
+                                เกณฑ์เปอร์เซ็นไทล์รายตำแหน่ง
+                                และรายช่วงเวลา
+                            </p>
 
                         </div>
 
-
-                        <!-- GFS CONTINUES TO COMPARISON -->
 
                         <div class="wf-tail" aria-hidden="true"></div>
 
                     </div>
 
 
-                    <!-- MERGE BOTH BRANCHES -->
+                    <!-- Merge both models -->
 
-                    <div class="wf-merge" aria-hidden="true">
-                        ↓
-                    </div>
+                    <div class="wf-merge" aria-hidden="true"></div>
 
 
-                    <!-- STEP 4: THRESHOLD COMPARISON -->
+                    <!-- Threshold Comparison -->
 
                     <div class="wf-node wf-full">
 
@@ -701,11 +677,10 @@
 
                     </div>
 
+                    <div class="wf-arrow" aria-hidden="true"></div>
 
-                    <div class="wf-arrow" aria-hidden="true">↓</div>
 
-
-                    <!-- STEP 5: ANOMALY DETECTION -->
+                    <!-- Anomaly Detection -->
 
                     <div class="wf-node wf-full wf-detection">
 
@@ -721,22 +696,18 @@
                         <div class="wf-risk-levels">
 
                             <span class="wf-normal">Normal</span>
-
                             <span class="wf-watch">Watch</span>
-
                             <span class="wf-warning">Warning</span>
-
                             <span class="wf-severe">Severe</span>
 
                         </div>
 
                     </div>
 
+                    <div class="wf-arrow" aria-hidden="true"></div>
 
-                    <div class="wf-arrow" aria-hidden="true">↓</div>
 
-
-                    <!-- STEP 6: EVALUATION -->
+                    <!-- Model Evaluation -->
 
                     <div class="wf-node wf-full">
 
@@ -747,30 +718,23 @@
                         <div class="wf-evaluation-grid">
 
                             <div>
-
                                 <h4>Wave Height Prediction</h4>
-
                                 <p>MAPE · MAE · RMSE · r</p>
-
                             </div>
 
                             <div>
-
                                 <h4>Anomaly Detection</h4>
-
                                 <p>POD · FAR · CSI · Precision · F1</p>
-
                             </div>
 
                         </div>
 
                     </div>
 
+                    <div class="wf-arrow" aria-hidden="true"></div>
 
-                    <div class="wf-arrow" aria-hidden="true">↓</div>
 
-
-                    <!-- STEP 7: DEPLOYMENT -->
+                    <!-- Deployment -->
 
                     <div class="wf-node wf-full wf-final">
 
@@ -784,16 +748,13 @@
                         </p>
 
                         <a href="{{ url_for('projectwave') }}"
-                        class="wf-dashboard-button">
-
+                           class="wf-dashboard-button">
                             Explore Dashboard ↗
-
                         </a>
 
                     </div>
 
                 </div>
-
 
                 <p class="method-note">
                     แผนภาพแสดงกรอบการดำเนินงานวิจัยที่วางไว้
@@ -802,10 +763,9 @@
             </section>
 
 
-            <!-- =========================================
-                 SECTION 5: RESEARCH TEAM
-                 ผู้จัดทำและอาจารย์ที่ปรึกษา
-            ========================================== -->
+            <!-- =====================================
+                 SECTION 6: RESEARCH TEAM
+            ====================================== -->
 
             <section id="team" class="bubble team">
 
@@ -814,7 +774,7 @@
                     <div>
 
                         <div class="eyebrow">
-                            04 / THE PEOPLE BEHIND THE PROJECT
+                            THE PEOPLE BEHIND THE PROJECT
                         </div>
 
                         <h2>Research Team</h2>
@@ -827,7 +787,6 @@
 
                 </div>
 
-
                 <div class="team-grid">
 
                     <!-- Member 1 -->
@@ -838,7 +797,7 @@
 
                             <span>พพ</span>
 
-                            {% if portrait_exists('member1.jpg') %}
+                            {% if portrait_exists is defined and portrait_exists('member1.jpg') %}
 
                             <img
                                 src="{{ url_for('static', filename='member1.jpg') }}"
@@ -867,7 +826,7 @@
 
                             <span>อว</span>
 
-                            {% if portrait_exists('member2.jpg') %}
+                            {% if portrait_exists is defined and portrait_exists('member2.jpg') %}
 
                             <img
                                 src="{{ url_for('static', filename='member2.jpg') }}"
@@ -896,7 +855,7 @@
 
                             <span>พช</span>
 
-                            {% if portrait_exists('advisor.jpg') %}
+                            {% if portrait_exists is defined and portrait_exists('advisor.jpg') %}
 
                             <img
                                 src="{{ url_for('static', filename='advisor.jpg') }}"
@@ -921,10 +880,9 @@
             </section>
 
 
-        <!-- =========================================
-                 SECTION 6: LAUNCH DASHBOARD
-                 ปุ่มเข้าสู่ระบบติดตามคลื่น
-            ========================================== -->
+            <!-- =====================================
+                 SECTION 7: LAUNCH DASHBOARD
+            ====================================== -->
 
             <section class="launch-panel">
 
@@ -932,9 +890,7 @@
 
                     <small>EXPLORE THE DEMO</small>
 
-                    <h2>
-                        พร้อมสำรวจข้อมูลคลื่นทะเลแล้วหรือยัง?
-                    </h2>
+                    <h2>พร้อมสำรวจข้อมูลคลื่นทะเลแล้วหรือยัง?</h2>
 
                     <p>
                         ทดลองเลือกทุ่นและดูระดับเฝ้าระวังในแต่ละวัน
@@ -951,10 +907,9 @@
         </main>
 
 
-        <!-- =========================================
+        <!-- =====================================
              FOOTER
-             ส่วนท้ายเว็บไซต์
-        ========================================== -->
+        ====================================== -->
 
         <footer>
 
@@ -970,9 +925,7 @@
 
             </div>
 
-            <a href="#home">
-                กลับด้านบน ↑
-            </a>
+            <a href="#home">กลับด้านบน ↑</a>
 
         </footer>
 
