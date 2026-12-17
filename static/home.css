@@ -1,1004 +1,221 @@
 /* =========================================
-   01. RESEARCH HERO
-   หัวเรื่องแบบไม่มี Bubble
+   MAIN CONTENT
 ========================================= */
 
-.research-hero {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+.landing .main-content {
+    width: 100%;
 
-    min-height: 480px;
-    padding: 65px 20px 80px;
+    padding: 65px 30px 80px;
+    margin: 20px auto;
 
     background: transparent;
     border: none;
     border-radius: 0;
     box-shadow: none;
+
+    text-align: center;
 }
 
-.research-hero-content {
-    width: 100%;
+
+/* Section Title */
+
+.main-content-title {
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 800;
+
+    color: #10394b;
+
+    letter-spacing: -0.8px;
+
+    margin: 0 0 55px;
+}
+
+
+/* =========================================
+   THREE COLUMN LAYOUT
+========================================= */
+
+.main-content-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: start;
+
+    gap: 40px;
+
     max-width: 1100px;
     margin: 0 auto;
 }
 
-.research-hero .eyebrow {
-    color: #087e83;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-bottom: 24px;
-}
 
+/* Individual Menu */
 
-/* Animated Project Title */
-
-.animated-title {
-    font-size: clamp(30px, 4.5vw, 60px);
-    font-weight: 800;
-    line-height: 1.25;
-    letter-spacing: -1.8px;
-
-    margin: 0 auto 20px;
-
-    color: #0b5264;
-}
-
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-
-    .animated-title {
-        background: linear-gradient(
-            100deg,
-            #092f44,
-            #087e83,
-            #36a69b,
-            #0b5264,
-            #092f44
-        );
-
-        background-size: 300% 300%;
-
-        -webkit-background-clip: text;
-        background-clip: text;
-
-        -webkit-text-fill-color: transparent;
-        color: transparent;
-
-        animation:
-            titleGradient 8s ease-in-out infinite,
-            titleAppear 1.2s ease-out both;
-    }
-
-}
-
-
-/* Gradient Animation */
-
-@keyframes titleGradient {
-
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
-
-}
-
-
-/* Fade-in Animation */
-
-@keyframes titleAppear {
-
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-}
-
-
-/* English Subtitle */
-
-.research-hero-en {
-    font-size: clamp(18px, 2.5vw, 28px);
-    font-weight: 600;
-    color: #426572;
-    margin-bottom: 16px;
-}
-
-
-/* Thai Subtitle */
-
-.research-hero-th {
-    font-size: clamp(15px, 1.7vw, 19px);
-    color: #57717c;
-    line-height: 1.9;
-
-    max-width: 780px;
-    margin: 0 auto 32px;
-}
-
-
-/* Dashboard Button */
-
-.research-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 14px 28px;
-
-    background: #0b5264;
-    color: #ffffff;
-
-    border-radius: 50px;
-
-    font-size: 15px;
-    font-weight: 700;
-}
-
-.research-button:hover {
-    background: #087e83;
-}
-
-
-/* =========================================
-   02. ABSTRACT
-========================================= */
-
-.research-abstract {
-    background: #ffffff;
-
-    border-left: 6px solid #39a6a3;
-    border-radius: 26px;
-
-    padding: 40px 45px;
-}
-
-
-/* Abstract Heading */
-
-.abstract-heading {
-    display: flex;
-    align-items: center;
-
-    gap: 10px;
-    margin-bottom: 20px;
-
-    color: #087e83;
-}
-
-.abstract-heading h2 {
-    font-size: 25px;
-    font-weight: 750;
-}
-
-.quote-icon {
-    font-size: 30px;
-    font-weight: bold;
-    line-height: 1;
-}
-
-
-/* Abstract Paragraphs */
-
-.abstract-text {
-    width: 100%;
-}
-
-.abstract-text p {
-    font-size: 16px;
-    line-height: 2;
-
-    color: #344c56;
-
-    text-align: justify;
-    margin-bottom: 18px;
-}
-
-
-/* Keywords */
-
-.abstract-keywords {
-    font-size: 15px;
-    line-height: 1.9;
-
-    color: #344c56;
-
-    margin-top: 20px;
-}
-
-.abstract-keywords strong {
-    color: #087e83;
-}
-
-
-/* =========================================
-   03. DATASET CARDS
-========================================= */
-
-.dataset-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 20px;
-}
-
-
-/* Individual Dataset Card */
-
-.dataset-card {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-
-    padding: 28px;
-
-    background: #f5fafa;
-
-    border: 1px solid #d6e7e8;
-    border-radius: 22px;
-
-    overflow: hidden;
-}
-
-
-/* Dataset Number */
-
-.dataset-number {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 44px;
-    height: 44px;
-
-    background: #e0efef;
-    color: #087e83;
-
-    border-radius: 12px;
-
-    font-size: 18px;
-    font-weight: 800;
-
-    margin-bottom: 18px;
-}
-
-
-/* Dataset Category */
-
-.dataset-type {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-
-    color: #087e83;
-
-    margin-bottom: 8px;
-}
-
-
-/* Dataset Name */
-
-.dataset-card h3 {
-    font-size: 26px;
-    font-weight: 800;
-
-    color: #10394b;
-
-    margin-bottom: 6px;
-}
-
-
-/* Dataset Provider */
-
-.dataset-provider {
-    font-size: 12px;
-    line-height: 1.6;
-
-    color: #57717c;
-
-    margin-bottom: 18px;
-}
-
-
-/* Dataset Description */
-
-.dataset-description {
-    flex: 1;
-
-    font-size: 14px;
-    line-height: 1.9;
-
-    color: #344c56;
-
-    margin-bottom: 20px;
-}
-
-
-/* Dataset Period */
-
-.dataset-detail {
+.main-content .content-item {
     display: flex;
     flex-direction: column;
 
-    width: 100%;
-
-    border-top: 1px solid #d6e7e8;
-
-    padding-top: 15px;
-    margin-bottom: 20px;
-}
-
-.dataset-detail span {
-    font-size: 12px;
-    color: #57717c;
-}
-
-.dataset-detail strong {
-    font-size: 17px;
-    color: #087e83;
-}
-
-
-/* Dataset Website Link */
-
-.dataset-link {
-    display: inline-flex;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    color: #087e83;
-}
-
-.dataset-link:hover {
-    text-decoration: underline;
-}
-
-
-/* =========================================
-   04. RESEARCH WORKFLOW
-========================================= */
-
-.workflow-diagram {
-    width: 100%;
-    max-width: 1050px;
-
-    margin: 30px auto 0;
-}
-
-
-/* Data Sources: 3 Columns */
-
-.wf-source-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 18px;
-}
-
-
-/* Main Workflow Box */
-
-.wf-node {
-    min-width: 0;
-
-    padding: 22px 18px;
-
-    background: #f6fafa;
-
-    border: 1px solid #cfe3e5;
-    border-radius: 18px;
+    align-items: center;
+    justify-content: flex-start;
 
     text-align: center;
+    text-decoration: none;
 
-    overflow-wrap: anywhere;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    padding: 20px 15px;
+
+    cursor: pointer;
 }
 
-.wf-node small {
-    display: block;
+
+/* =========================================
+   MENU ICON
+========================================= */
+
+.content-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 110px;
+    height: 110px;
+
+    font-size: 80px;
+
+    color: #426572;
+
+    margin-bottom: 25px;
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+
+/* =========================================
+   MENU TITLE
+========================================= */
+
+.content-item h3 {
+    font-size: 23px;
+    font-weight: 750;
+
+    line-height: 1.4;
 
     color: #087e83;
 
-    font-size: 10px;
-    font-weight: 750;
-    letter-spacing: 1.4px;
+    margin: 0 0 14px;
 
-    margin-bottom: 8px;
+    transition: color 0.3s ease;
 }
 
-.wf-node h3 {
-    font-size: 19px;
-    font-weight: 750;
 
-    color: #10394b;
+/* Menu Description */
 
-    line-height: 1.5;
-    margin-bottom: 8px;
-}
+.content-item p {
+    max-width: 290px;
 
-.wf-node p {
-    font-size: 13px;
+    font-size: 15px;
+    font-weight: 400;
+
     line-height: 1.8;
 
     color: #57717c;
-}
 
-
-/* Source Boxes */
-
-.wf-source {
-    background: #e8f5f4;
-    border-color: #c6e3df;
-}
-
-
-/* Full-width Workflow Box */
-
-.wf-full {
-    width: 100%;
-}
-
-
-/* Vertical Arrow */
-
-.wf-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 35px;
-
-    font-size: 25px;
-    line-height: 1;
-
-    color: #087e83;
+    margin: 0;
 }
 
 
 /* =========================================
-   WORKFLOW CONNECTORS
+   HOVER EFFECT
 ========================================= */
 
-.wf-source-join {
-    position: relative;
-
-    height: 52px;
-
-    text-align: center;
+.content-item:hover .content-icon {
     color: #087e83;
 
-    font-size: 24px;
-
-    padding-top: 18px;
-
-    background:
-        linear-gradient(#8cbfc0, #8cbfc0)
-        16.67% 0 / 1px 15px no-repeat,
-
-        linear-gradient(#8cbfc0, #8cbfc0)
-        50% 0 / 1px 20px no-repeat,
-
-        linear-gradient(#8cbfc0, #8cbfc0)
-        83.33% 0 / 1px 15px no-repeat;
+    transform: translateY(-8px) scale(1.08);
 }
 
-.wf-source-join::before {
-    content: "";
+.content-item:hover h3 {
+    color: #0b5264;
 
-    position: absolute;
-
-    top: 14px;
-    left: 16.67%;
-    right: 16.67%;
-
-    border-top: 1px solid #8cbfc0;
-}
-
-
-/* Split Connector */
-
-.wf-split {
-    position: relative;
-
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-
-    height: 60px;
-
-    text-align: center;
-    color: #087e83;
-
-    padding-top: 24px;
-    font-size: 24px;
-}
-
-.wf-split::before {
-    content: "";
-
-    position: absolute;
-
-    top: 14px;
-    left: 25%;
-    right: 25%;
-
-    height: 12px;
-
-    border: 1px solid #8cbfc0;
-    border-bottom: none;
-}
-
-.wf-split::after {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 50%;
-
-    height: 15px;
-
-    border-left: 1px solid #8cbfc0;
-}
-
-
-/* Merge Connector */
-
-.wf-merge {
-    position: relative;
-
-    height: 55px;
-
-    padding-top: 20px;
-
-    color: #087e83;
-    font-size: 24px;
-
-    text-align: center;
-}
-
-.wf-merge::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 25%;
-    right: 25%;
-
-    height: 15px;
-
-    border: 1px solid #8cbfc0;
-    border-top: none;
-}
-
-.wf-merge::after {
-    content: "";
-
-    position: absolute;
-
-    top: 15px;
-    left: 50%;
-
-    height: 8px;
-
-    border-left: 1px solid #8cbfc0;
+    text-decoration: underline;
+    text-underline-offset: 7px;
 }
 
 
 /* =========================================
-   DATA PREPROCESSING
-========================================= */
-
-.wf-preprocessing {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-
-    gap: 8px;
-
-    margin: 16px 0;
-}
-
-.wf-preprocessing span {
-    font-size: 12px;
-    font-weight: 600;
-
-    color: #206f70;
-
-    background: #e5f2f1;
-
-    padding: 7px 12px;
-
-    border-radius: 8px;
-}
-
-.wf-preprocessing span:nth-child(even) {
-    background: transparent;
-    padding: 0;
-}
-
-
-/* =========================================
-   TWO MODEL BRANCHES
-========================================= */
-
-.wf-branches {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    column-gap: 22px;
-    row-gap: 0;
-
-    align-items: stretch;
-}
-
-
-/* Bias Correction Model */
-
-.wf-model {
-    background: #edf4fa;
-    border-color: #cbdfea;
-}
-
-
-/* Residual Formula */
-
-.wf-equation {
-    background: rgba(255, 255, 255, 0.8);
-
-    border: 1px solid #d9e6e9;
-    border-radius: 10px;
-
-    padding: 10px;
-
-    margin-top: 12px;
-
-    font-size: 13px;
-    font-weight: 650;
-
-    color: #10394b;
-}
-
-
-/* Corrected Wave Height */
-
-.wf-corrected {
-    background: #e7f5f2;
-    border-color: #c0e0d8;
-}
-
-
-/* Continuous GFS Connector */
-
-.wf-tail {
-    min-height: 30px;
-
-    background: linear-gradient(
-        to bottom,
-        #8cbfc0,
-        #8cbfc0
-    ) center / 1px 100% no-repeat;
-}
-
-
-/* Local Percentile Climatology */
-
-.wf-percentile {
-    background: #fff8eb;
-    border-color: #e9d9b3;
-}
-
-.wf-thresholds {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.wf-thresholds span {
-    background: #f6e8cb;
-
-    color: #8b631d;
-
-    padding: 6px 13px;
-    border-radius: 8px;
-
-    font-size: 13px;
-    font-weight: 750;
-}
-
-
-/* =========================================
-   ANOMALY DETECTION
-========================================= */
-
-.wf-detection {
-    background: #f1f7f8;
-}
-
-.wf-risk-levels {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.wf-risk-levels span {
-    padding: 7px 15px;
-
-    border-radius: 20px;
-
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.wf-normal {
-    background: #e0f1e8;
-    color: #2c7951;
-}
-
-.wf-watch {
-    background: #fff2cc;
-    color: #8b631d;
-}
-
-.wf-warning {
-    background: #ffe3ce;
-    color: #b45b25;
-}
-
-.wf-severe {
-    background: #fbe1e1;
-    color: #b13f3f;
-}
-
-
-/* =========================================
-   PERFORMANCE EVALUATION
-========================================= */
-
-.wf-evaluation-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 15px;
-
-    margin-top: 18px;
-}
-
-.wf-evaluation-grid > div {
-    background: #ffffff;
-
-    border: 1px solid #dce9eb;
-    border-radius: 12px;
-
-    padding: 17px;
-}
-
-.wf-evaluation-grid h4 {
-    color: #087e83;
-
-    font-size: 14px;
-    margin: 0 0 8px;
-}
-
-.wf-evaluation-grid p {
-    font-size: 14px;
-    font-weight: 600;
-}
-
-
-/* =========================================
-   DEPLOYMENT / FINAL SYSTEM
-========================================= */
-
-.wf-final {
-    background: linear-gradient(
-        120deg,
-        #092f44,
-        #0b6870
-    );
-
-    border: none;
-
-    padding: 32px 22px;
-
-    color: #ffffff;
-}
-
-.wf-final h3 {
-    font-size: 23px;
-
-    color: #ffffff;
-}
-
-.wf-final small {
-    color: #a6e3df;
-}
-
-.wf-final p {
-    color: #d0e9eb;
-}
-
-
-/* Dashboard Link */
-
-.wf-dashboard-button {
-    display: inline-flex;
-
-    margin-top: 20px;
-    padding: 11px 24px;
-
-    background: #d7f5ed;
-    color: #0c4350;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    border-radius: 40px;
-}
-
-.wf-dashboard-button:hover {
-    background: #ffffff;
-}
-
-
-/* =========================================
-   05. RESPONSIVE DESIGN
+   RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 850px) {
 
-    .research-hero {
-        min-height: 380px;
-
-        padding: 50px 15px;
+    .landing .main-content {
+        padding: 45px 15px;
     }
 
-    .animated-title {
-        letter-spacing: -1px;
+    .main-content-grid {
+        gap: 20px;
     }
 
-    .research-abstract {
-        padding: 30px 25px;
+    .content-icon {
+        font-size: 65px;
+        width: 90px;
+        height: 90px;
     }
 
-    .abstract-text p {
-        font-size: 15px;
-
-        text-align: left;
+    .content-item h3 {
+        font-size: 19px;
     }
 
-    .dataset-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .wf-source-grid {
-        grid-template-columns: 1fr;
-
-        gap: 10px;
-    }
-
-    .wf-source-join {
-        height: 38px;
-
-        background: none;
-        padding-top: 0;
-    }
-
-    .wf-source-join::before {
-        display: none;
-    }
-
-    .wf-branches {
-        column-gap: 12px;
-    }
-
-    .wf-evaluation-grid {
-        grid-template-columns: 1fr;
-    }
-
-}
-
-
-@media (max-width: 480px) {
-
-    .research-hero {
-        min-height: auto;
-
-        padding: 45px 0;
-    }
-
-    .research-hero .eyebrow {
-        font-size: 10px;
-        letter-spacing: 1.5px;
-    }
-
-    .animated-title {
-        font-size: 30px;
-    }
-
-    .research-abstract {
-        padding: 25px 20px;
-    }
-
-    .abstract-text p {
+    .content-item p {
         font-size: 14px;
-        line-height: 1.9;
-    }
-
-    .dataset-card {
-        padding: 22px;
-    }
-
-    .wf-node {
-        padding: 16px 10px;
-    }
-
-    .wf-node h3 {
-        font-size: 15px;
-    }
-
-    .wf-node p {
-        font-size: 12px;
-    }
-
-    .wf-node small {
-        font-size: 9px;
-        letter-spacing: 0.5px;
-    }
-
-    .wf-equation {
-        padding: 8px 5px;
-
-        font-size: 11px;
-    }
-
-    .wf-branches {
-        column-gap: 8px;
-    }
-
-    .wf-thresholds {
-        gap: 5px;
-    }
-
-    .wf-thresholds span {
-        padding: 5px 8px;
-
-        font-size: 11px;
     }
 
 }
 
 
-/* Accessibility: Reduced Motion */
+@media (max-width: 600px) {
+
+    .main-content-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .main-content-title {
+        font-size: 30px;
+        margin-bottom: 30px;
+    }
+
+    .main-content .content-item {
+        padding: 15px;
+    }
+
+    .content-icon {
+        font-size: 65px;
+        margin-bottom: 15px;
+    }
+
+    .content-item h3 {
+        font-size: 21px;
+    }
+
+}
+
 
 @media (prefers-reduced-motion: reduce) {
 
-    .animated-title {
-        animation: none;
+    .content-icon,
+    .content-item h3 {
+        transition: none;
+    }
+
+    .content-item:hover .content-icon {
+        transform: none;
     }
 
 }
