@@ -11,7 +11,10 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='home.css', v='6') }}">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body class="landing">
@@ -351,39 +354,22 @@
                  SECTION 4: MAIN CONTENT
             ====================================== -->
 
-            <section class="main-content"
-                     id="resources"
-                     aria-labelledby="main-content-title">
+            <section id="resources" class="project-links">
 
-                <h2 class="main-content-title" id="main-content-title">
+                <h2 class="project-links-title">
                     Main Content
                 </h2>
 
-                <div class="main-content-grid">
+                <div class="project-links-grid">
 
-                    <!-- Report -->
+                    <!-- REPORT -->
 
-                    <a class="content-item"
-                       href="{{ url_for('static', filename='report.pdf') }}"
-                       target="_blank"
-                       rel="noopener noreferrer">
+                    <a class="project-link-item"
+                    href="{{ url_for('static', filename='report.pdf') }}"
+                    target="_blank"
+                    rel="noopener noreferrer">
 
-                        <div class="content-icon">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="1.65"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 aria-hidden="true">
-
-                                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/>
-                                <path d="M13 2v7h7M8 13h8M8 17h8"/>
-
-                            </svg>
-
-                        </div>
+                        <i class="fa-solid fa-file-lines project-link-icon"></i>
 
                         <h3>Report</h3>
 
@@ -392,26 +378,12 @@
                     </a>
 
 
-                    <!-- WaveWatch Web App -->
+                    <!-- WAVEWATCH WEB APP -->
 
-                    <a class="content-item"
-                       href="{{ url_for('projectwave') }}">
+                    <a class="project-link-item"
+                    href="{{ url_for('projectwave') }}">
 
-                        <div class="content-icon">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="1.65"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 aria-hidden="true">
-
-                                <path d="M2 6c3 0 3-3 6-3s3 3 6 3 3-3 6-3h2M2 12c3 0 3-3 6-3s3 3 6 3 3-3 6-3h2M2 18c3 0 3-3 6-3s3 3 6 3 3-3 6-3h2"/>
-
-                            </svg>
-
-                        </div>
+                        <i class="fa-solid fa-water project-link-icon"></i>
 
                         <h3>WaveWatch Web App</h3>
 
@@ -420,28 +392,14 @@
                     </a>
 
 
-                    <!-- GitHub Source Code -->
+                    <!-- SOURCE CODE -->
 
-                    <a class="content-item"
-                       href="https://github.com/Ellizence01/Project_wave/tree/main"
-                       target="_blank"
-                       rel="noopener noreferrer">
+                    <a class="project-link-item"
+                    href="https://github.com/Ellizence01/Project_wave/tree/main"
+                    target="_blank"
+                    rel="noopener noreferrer">
 
-                        <div class="content-icon">
-
-                            <svg viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="1.65"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 aria-hidden="true">
-
-                                <path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.4a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.4a5 5 0 0 0-1.3-3.5 4.7 4.7 0 0 0-.1-3.5S17.5 2.6 15 4.2a13 13 0 0 0-6 0C6.5 2.6 5.4 3 5.4 3a4.7 4.7 0 0 0-.1 3.4A5 5 0 0 0 4 10c0 5 3 6.1 5.8 6.4A3 3 0 0 0 9 18.6V22"/>
-
-                            </svg>
-
-                        </div>
+                        <i class="fa-brands fa-github project-link-icon"></i>
 
                         <h3>Source Code</h3>
 
@@ -884,25 +842,7 @@
                  SECTION 7: LAUNCH DASHBOARD
             ====================================== -->
 
-            <section class="launch-panel">
-
-                <div>
-
-                    <small>EXPLORE THE DEMO</small>
-
-                    <h2>พร้อมสำรวจข้อมูลคลื่นทะเลแล้วหรือยัง?</h2>
-
-                    <p>
-                        ทดลองเลือกทุ่นและดูระดับเฝ้าระวังในแต่ละวัน
-                    </p>
-
-                </div>
-
-                <a class="primary" href="{{ url_for('projectwave') }}">
-                    เข้าสู่ Dashboard ↗
-                </a>
-
-            </section>
+            
 
         </main>
 

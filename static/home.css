@@ -1455,3 +1455,234 @@
     }
 
 }
+
+/* =========================================
+   MAIN CONTENT — NEW LAYOUT
+========================================= */
+
+.landing #resources.project-links {
+    display: block;
+
+    width: 100%;
+
+    margin: 0 auto;
+    padding: 70px 20px 90px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    text-align: center;
+}
+
+
+/* Main Content Title */
+
+#resources .project-links-title {
+    font-size: 38px;
+    font-weight: 800;
+
+    color: #10394b;
+
+    text-align: center;
+
+    margin: 0 0 65px;
+}
+
+
+/* =========================================
+   GRID — 3 COLUMNS
+========================================= */
+
+#resources .project-links-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: start;
+
+    gap: 35px;
+
+    width: 100%;
+    max-width: 1150px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   INDIVIDUAL MENU
+========================================= */
+
+#resources .project-link-item {
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    min-width: 0;
+
+    padding: 15px 10px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   ICONS
+========================================= */
+
+#resources .project-link-icon {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 120px;
+    height: 120px;
+
+    font-size: 90px;
+
+    color: #426572;
+
+    margin-bottom: 25px;
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+
+/* =========================================
+   MENU TITLE
+========================================= */
+
+#resources .project-link-item h3 {
+    font-size: 24px;
+    font-weight: 750;
+
+    line-height: 1.4;
+
+    color: #087e83;
+
+    margin: 0 0 15px;
+}
+
+
+/* =========================================
+   MENU DESCRIPTION
+========================================= */
+
+#resources .project-link-item p {
+    max-width: 280px;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.7;
+
+    color: #57717c;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   HOVER EFFECT
+========================================= */
+
+#resources .project-link-item:hover .project-link-icon {
+    color: #087e83;
+
+    transform: translateY(-8px);
+}
+
+#resources .project-link-item:hover h3 {
+    color: #0b5264;
+
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+
+/* =========================================
+   RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 850px) {
+
+    #resources .project-links-grid {
+        gap: 15px;
+    }
+
+    #resources .project-link-icon {
+        font-size: 70px;
+
+        width: 100px;
+        height: 100px;
+    }
+
+    #resources .project-link-item h3 {
+        font-size: 19px;
+    }
+
+    #resources .project-link-item p {
+        font-size: 14px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .landing #resources.project-links {
+        padding: 40px 15px;
+    }
+
+    #resources .project-links-grid {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+    #resources .project-links-title {
+        font-size: 30px;
+
+        margin-bottom: 30px;
+    }
+
+    #resources .project-link-icon {
+        font-size: 65px;
+
+        margin-bottom: 15px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #resources .project-link-icon {
+        transition: none;
+    }
+
+    #resources .project-link-item:hover .project-link-icon {
+        transform: none;
+    }
+
+}
