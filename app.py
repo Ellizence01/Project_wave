@@ -1,6 +1,8 @@
-from flask import Flask, render_template, redirect, url_for, jsonify
+from flask import Flask, render_template, jsonify
+from pathlib import Path
 import math
 import random
+from datetime import datetime, timedelta, timezone
 
 app = Flask(__name__)
 # Coordinates from the Nov 17 wave_matching_and_bias_correction notebook.
@@ -25,11 +27,15 @@ def get_demo_wave():
         targets = [levels['P90']-.15,(levels['P90']+levels['P95'])/2,(levels['P95']+levels['P99'])/2,levels['P99']+.3]
         swh[-1] = round(max(.1,targets[risk]),3)
         buoys.append(dict(id=n,lat=lat,lon=lon,region=region,swh=swh,levels=levels,reference=ref,step_hours=3))
-    return dict(buoys=buoys, step_hours=3, demo=True)
+    # Anchor the synthetic series to the latest 3-hour slot in Thailand.
+    now = datetime.now(timezone(timedelta(hours=7)))
+    end = now.replace(hour=(now.hour // 3) * 3, minute=0, second=0, microsecond=0)
+    start = end - timedelta(hours=3 * 119)
+    return dict(buoys=buoys, step_hours=3, demo=True, start_time=start.isoformat())
 
 @app.route('/')
 def home():
-    return redirect(url_for('projectwave'))
+    return render_template('home.html', portrait_exists=lambda name: (Path(app.static_folder) / name).is_file())
 
 @app.route('/projectwave')
 def projectwave():
@@ -40,4 +46,4 @@ def demo_wave():
     return jsonify(get_demo_wave())
 
 if __name__ == '__main__':
-    app.run(host="0.0.0.0", debug=False, port=5002)
+    app.run(host="0.0.0.0", port=5002, debug=False)
