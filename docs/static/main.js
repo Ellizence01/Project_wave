@@ -7,7 +7,7 @@ updateClock();setInterval(updateClock,1000);
 // Portraits are optional. Initials remain visible until a real portrait loads.
 document.querySelectorAll('.avatar img').forEach(img=>{const show=()=>{img.hidden=false;img.previousElementSibling.hidden=true;};img.addEventListener('load',show);if(img.complete&&img.naturalWidth)show();});
 const $=id=>document.getElementById(id);
-const payload=getDemoWave(), network=payload.buoys;
+const payload=JSON.parse($('wave-data').textContent), network=payload.buoys;
 const start=Date.parse(payload.start_time), step=payload.step_hours*3600000;
 const keyFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'});
 const key=d=>{const p=Object.fromEntries(keyFormatter.formatToParts(d).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`;};
