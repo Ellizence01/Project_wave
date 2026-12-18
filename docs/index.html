@@ -1,0 +1,847 @@
+
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="โครงงานตรวจจับความผิดปกติของความสูงคลื่นทะเลในอ่าวไทยและทะเลอันดามัน">
+
+    <title>WaveWatch | Research Project</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="static/style.css?v=20261218">
+    <link rel="stylesheet"
+      href="static/home.css?v=20261218">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="landing">
+
+    <div class="site">
+
+        <!-- =====================================
+             NAVIGATION BAR
+        ====================================== -->
+
+        <nav class="nav home-nav" aria-label="เมนูหลัก">
+
+            <a class="brand" href="./">
+
+                <span class="brand-icon">
+                    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                        <path
+                            d="M5 17c6 0 6-6 13-6s7 6 17 6M5 25c6 0 6-6 13-6s7 6 17 6M5 33c6 0 6-6 13-6s7 6 17 6"
+                            stroke="currentColor"
+                            stroke-width="2.8"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+                </span>
+
+                <span>
+                    Wave<span class="brand-accent">Watch</span>
+                    <small>OCEAN DATA LAB</small>
+                </span>
+
+            </a>
+
+            <div class="navlinks">
+                <a href="#abstract">About Project</a>
+                <a href="#datasets">Datasets</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#team">Research Team</a>
+            </div>
+
+            <a class="nav-cta" href="projectwave/">
+                Dashboard ↗
+            </a>
+
+        </nav>
+
+
+        <main id="home">
+
+            <!-- =====================================
+                 SECTION 1: HERO
+            ====================================== -->
+
+            <section class="research-hero" aria-labelledby="hero-title">
+
+                <div class="research-hero-content">
+
+                    <div class="eyebrow">
+                        KHON KAEN UNIVERSITY · RESEARCH PROJECT
+                    </div>
+
+                    <h1 id="hero-title" class="animated-title">
+
+                        <span class="title-line title-first">
+                            Development of a Machine Learning-Based
+                        </span>
+
+                        <span class="title-line title-main">
+                            Wave Height Anomaly Detection System
+                        </span>
+
+                    </h1>
+
+                    <p class="research-hero-en">
+                        for the Gulf of Thailand and the Andaman Sea
+                    </p>
+
+                    <p class="research-hero-th">
+                        การพัฒนาระบบตรวจจับความผิดปกติของความสูงคลื่นทะเล
+                        ในอ่าวไทยและทะเลอันดามัน
+                    </p>
+
+                    <a class="research-button"
+                       href="projectwave/">
+                        Wave Anomaly Detection ↗
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 SECTION 2: ABSTRACT
+            ====================================== -->
+
+            <section class="bubble research-abstract" id="abstract">
+
+                <div class="About Project-heading">
+                    <span class="quote-icon" aria-hidden="true">❝</span>
+                    <h2>About Project</h2>
+                </div>
+
+                <div class="abstract-text">
+
+                    <p>
+                        ความผิดปกติของความสูงคลื่นทะเลเป็นปัจจัยสำคัญ 
+                        ที่ส่งผลกระทบต่อความปลอดภัยในการเดินเรือ การประมง การท่องเที่ยว และการดำเนินกิจกรรม 
+                        บริเวณชายฝั่ง โดยเฉพาะพื้นที่อ่าวไทยและทะเลอันดามัน ซึ่งมีลักษณะทางภูมิศาสตร์และสภาพแวดล้อมทางทะเล 
+                        ที่แตกต่างกัน อย่างไรก็ตาม ข้อมูลความสูงคลื่น จากแบบจำลองทางสมุทรศาสตร์และอุตุนิยมวิทยา 
+                        อาจมีความคลาดเคลื่อนเมื่อเปรียบเทียบกับข้อมูล ที่ตรวจวัดจากดาวเทียม โครงงานนี้จึงมีวัตถุประสงค์ 
+                        เพื่อพัฒนาระบบตรวจจับความผิดปกติของความสูงคลื่นทะเล โดยประยุกต์ใช้เทคนิคการเรียนรู้ของเครื่อง (Machine Learning) 
+                        ร่วมกับวิธีการทางสถิติ เพื่อปรับแก้ความคลาดเคลื่อนและตรวจจับเหตุการณ์คลื่นสูง ในพื้นที่ศึกษา
+                    </p>
+
+                    <p>
+                        การศึกษานี้ใช้ข้อมูลความสูงคลื่นนัยสำคัญ (Significant Wave Height: SWH) จากชุดข้อมูล ERA5 ข้อมูลดาวเทียม Sentinel  Level 3 และข้อมูลพยากรณ์จาก GFS-Wave 
+                        โดยกำหนดตำแหน่งทุ่นเสมือน (Virtual Buoy) จำนวน 8 ตำแหน่ง ครอบคลุมพื้นที่อ่าวไทย และทะเลอันดามัน ข้อมูลจากทั้งสามแหล่ง จะผ่านกระบวนการเตรียมข้อมูล การจัดการข้อมูลสูญหาย 
+                        การปรับกริดเชิงพื้นที่ การจับคู่ข้อมูลเชิงพื้นที่และเวลา (Spatial and Temporal Matching) การสร้างตัวแปรสำหรับแบบจำลอง และการแบ่งข้อมูลตามลำดับเวลา
+                    </p>
+
+                    <p>
+                        ในขั้นตอนการพัฒนาแบบจำลอง จะประยุกต์ใช้อัลกอริทึม Extreme Gradient Boosting (XGBoost) 
+                        เพื่อเรียนรู้ค่าความคลาดเคลื่อน ระหว่างข้อมูล ERA5 และ GFS-Wave กับข้อมูลอ้างอิงจากดาวเทียม Sentinel-3 
+                        โดยพัฒนาแบบจำลองปรับแก้ความคลาดเคลื่อน แยกตามแหล่งข้อมูล จากนั้นนำข้อมูล ERA5 ที่ผ่านการปรับแก้แล้วมาสร้างเกณฑ์เปอร์เซ็นไทล์ 
+                        เฉพาะตำแหน่งและช่วงเวลา (Local Percentile Climatology) ได้แก่ เปอร์เซ็นไทล์ที่ 90, 95 และ 99 เพื่อใช้เป็นเกณฑ์อ้างอิงในการตรวจจับความผิดปกติ 
+                        ของข้อมูลพยากรณ์ GFS-Wave ที่ผ่านการปรับแก้ ณ ระยะเวลาพยากรณ์ล่วงหน้า 24, 48 และ 72 ชั่วโมง
+                    </p>
+
+                    <p>
+                        การประเมินประสิทธิภาพของระบบครอบคลุมทั้งความแม่นยำ ในการประมาณค่าความสูงคลื่นและความสามารถ ในการตรวจจับเหตุการณ์คลื่นสูง 
+                        โดยใช้ตัวชี้วัด ทางสถิติและตัวชี้วัดสำหรับการตรวจจับเหตุการณ์ ผลลัพธ์ของโครงงานจะนำเสนอผ่านเว็บไซต์เชิงโต้ตอบ ซึ่งสามารถแสดงตำแหน่งทุ่นเสมือน 
+                        กราฟความสูงคลื่นตามช่วงเวลา ข้อมูลย้อนหลัง และระดับการเฝ้าระวังของแต่ละพื้นที่ เพื่อสนับสนุนการติดตามสถานการณ์คลื่นทะเล และเป็นแนวทางในการพัฒนาระบบแจ้งเตือน 
+                        ความผิดปกติของความสูงคลื่นทะเลล่วงหน้า
+                    </p>
+
+                </div>
+
+                <div class="abstract-keywords">
+
+                    <strong>Keywords:</strong>
+
+                    Significant Wave Height (SWH),
+                    Machine Learning,
+                    XGBoost,
+                    Bias Correction,
+                    Local Percentile Climatology,
+                    Anomaly Detection,
+                    Virtual Buoy
+
+                </div>
+
+                <p class="method-note">
+                    โครงงานอยู่ระหว่างการพัฒนาและประเมินแบบจำลอง
+                    ข้อมูลใน Dashboard ปัจจุบันเป็นข้อมูลจำลองสำหรับสาธิตระบบ
+                </p>
+
+            </section>
+
+
+            <!-- =====================================
+                 SECTION 3: DATASETS
+            ====================================== -->
+
+            <section class="bubble research-datasets" id="datasets">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            RESEARCH DATA SOURCES
+                        </div>
+
+                        <h2>Datasets</h2>
+
+                        <p class="muted">
+                            ชุดข้อมูลความสูงคลื่นทะเลที่ใช้ในการศึกษา
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="dataset-grid">
+
+                    <!-- Dataset 1: ERA5 -->
+
+                    <article class="dataset-card">
+
+                        <span class="dataset-number">01</span>
+
+                        <span class="dataset-type">
+                            REANALYSIS DATA
+                        </span>
+
+                        <h3>ERA5</h3>
+
+                        <p class="dataset-provider">
+                            ECMWF · Copernicus Climate Change Service
+                        </p>
+
+                        <p class="dataset-description">
+                            ข้อมูลวิเคราะห์ย้อนหลังที่มีความต่อเนื่องเชิงเวลา
+                            ใช้สำหรับศึกษาลักษณะความสูงคลื่นในอดีต
+                            ปรับแก้ความคลาดเคลื่อน
+                            และสร้างเกณฑ์เปอร์เซ็นไทล์อ้างอิงเฉพาะพื้นที่
+                        </p>
+
+                        <div class="dataset-detail">
+                            <span>ช่วงเวลาที่ศึกษา</span>
+                            <strong>2012 – Present</strong>
+                        </div>
+
+                        <a href="https://cds.climate.copernicus.eu/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="dataset-link">
+                            Explore Dataset ↗
+                        </a>
+
+                    </article>
+
+
+                    <!-- Dataset 2: Sentinel-3 -->
+
+                    <article class="dataset-card">
+
+                        <span class="dataset-number">02</span>
+
+                        <span class="dataset-type">
+                            SATELLITE REFERENCE DATA
+                        </span>
+
+                        <h3>Sentinel-3 </h3>
+
+                        <p class="dataset-provider">
+                            Satellite Altimetry · Level 3
+                        </p>
+
+                        <p class="dataset-description">
+                            ข้อมูลความสูงคลื่นนัยสำคัญจากการตรวจวัด
+                            ด้วยดาวเทียม ใช้เป็นข้อมูลอ้างอิงสำหรับ
+                            การเรียนรู้ค่าความคลาดเคลื่อน
+                            และการประเมินประสิทธิภาพของแบบจำลอง
+                        </p>
+
+                        <div class="dataset-detail">
+                            <span>ช่วงเวลาที่ศึกษา</span>
+                            <strong>2024 – Present</strong>
+                        </div>
+
+                        <a href="https://data.marine.copernicus.eu/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="dataset-link">
+                            Explore Dataset ↗
+                        </a>
+
+                    </article>
+
+
+                    <!-- Dataset 3: GFS-Wave -->
+
+                    <article class="dataset-card">
+
+                        <span class="dataset-number">03</span>
+
+                        <span class="dataset-type">
+                            FORECAST DATA
+                        </span>
+
+                        <h3>GFS-Wave</h3>
+
+                        <p class="dataset-provider">
+                            NOAA · National Centers for Environmental Prediction
+                        </p>
+
+                        <p class="dataset-description">
+                            ข้อมูลพยากรณ์ความสูงคลื่นทะเล
+                            สำหรับพัฒนาแบบจำลองปรับแก้ความคลาดเคลื่อน
+                            และตรวจจับเหตุการณ์คลื่นสูงล่วงหน้า
+                            ที่ระยะเวลาพยากรณ์ 0, 24, 48 และ 72 ชั่วโมง
+                        </p>
+
+                        <div class="dataset-detail">
+                            <span>ช่วงเวลาที่ศึกษา</span>
+                            <strong>2021 – Present</strong>
+                        </div>
+
+                        <a href="https://www.ncei.noaa.gov/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="dataset-link">
+                            Explore Dataset ↗
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 SECTION 4: MAIN CONTENT
+            ====================================== -->
+
+            <section id="resources" class="project-links">
+
+                <h2 class="project-links-title">
+                    Main Content
+                </h2>
+
+                <div class="project-links-grid">
+
+                    <!-- REPORT -->
+
+                    <a class="project-link-item"
+                    aria-disabled="true" title="Report PDF not yet available">
+
+                        <i class="fa-solid fa-file-lines project-link-icon"></i>
+
+                        <h3>Report</h3>
+
+                        <p>Report PDF not yet available</p>
+
+                    </a>
+
+
+                    <!-- WAVEWATCH WEB APP -->
+
+                    <a class="project-link-item"
+                    href="projectwave/">
+
+                        <i class="fa-solid fa-water project-link-icon"></i>
+
+                        <h3>WaveWatch Web App</h3>
+
+                        <p>Explore wave height and anomaly detection</p>
+
+                    </a>
+
+
+                    <!-- SOURCE CODE -->
+
+                    <a class="project-link-item"
+                    href="https://github.com/Ellizence01/Project_wave/tree/main"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                        <i class="fa-brands fa-github project-link-icon"></i>
+
+                        <h3>Source Code</h3>
+
+                        <p>View this project's source code</p>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 SECTION 5: RESEARCH WORKFLOW
+            ====================================== -->
+
+            <section class="bubble" id="workflow">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            RESEARCH METHODOLOGY
+                        </div>
+
+                        <h2>Research Workflow</h2>
+
+                        <p class="muted">
+                            กระบวนการพัฒนาระบบตรวจจับความผิดปกติ
+                            ของความสูงคลื่นทะเล
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="workflow-diagram">
+
+                    <!-- Data Sources -->
+
+                    <div class="wf-source-grid">
+
+                        <div class="wf-node wf-source">
+                            <small>REANALYSIS</small>
+                            <h3>ERA5</h3>
+                            <p>2012 – Present</p>
+                            <p>ข้อมูลย้อนหลังต่อเนื่องที่มี Bias</p>
+                        </div>
+
+                        <div class="wf-node wf-source">
+                            <small>SATELLITE REFERENCE</small>
+                            <h3>Sentinel-3 </h3>
+                            <p>2024 – Present</p>
+                            <p>ข้อมูลอ้างอิงจากดาวเทียม</p>
+                        </div>
+
+                        <div class="wf-node wf-source">
+                            <small>FORECAST</small>
+                            <h3>GFS-Wave</h3>
+                            <p>2021 – Present</p>
+                            <p>ข้อมูลพยากรณ์ล่วงหน้า 0–72 ชั่วโมง</p>
+                        </div>
+
+                    </div>
+
+                    <div class="wf-source-join" aria-hidden="true"></div>
+
+
+                    <!-- Data Preparation -->
+
+                    <div class="wf-node wf-full">
+
+                        <small>01 / DATA PREPROCESSING</small>
+
+                        <h3>Data Preparation</h3>
+
+                        <div class="wf-preprocessing">
+
+                            <span>Data Cleaning (Interpolation)</span>
+                            <span>→</span>
+
+                            <span>Regridding</span>
+                            <span>→</span>
+
+                            <span>Spatial &amp; Temporal Matching</span>
+                            <span>→</span>
+
+                            <span>Feature Engineering</span>
+                            <span>→</span>
+
+                            <span>Chronological Data Splitting</span>
+
+                        </div>
+
+                        <p>
+                            เตรียมและจับคู่ข้อมูล ณ ตำแหน่งทุ่นเสมือน 8 จุด
+                        </p>
+
+                    </div>
+
+
+                    <!-- Split into two branches -->
+
+                    <div class="wf-split" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                    </div>
+
+
+                    <!-- Bias Correction Models -->
+
+                    <div class="wf-branches">
+
+                        <!-- Model A -->
+
+                        <div class="wf-node wf-model">
+
+                            <small>02 / MODEL A</small>
+
+                            <h3>L3 – ERA5</h3>
+
+                            <p>XGBoost</p>
+
+                            <div class="wf-equation">
+                                Residual = L3 − ERA5
+                            </div>
+
+                        </div>
+
+
+                        <!-- Model B -->
+
+                        <div class="wf-node wf-model">
+
+                            <small>02 / MODEL B</small>
+
+                            <h3>L3 – GFS</h3>
+
+                            <p>XGBoost</p>
+
+                            <div class="wf-equation">
+                                Residual = L3 − GFS
+                            </div>
+
+                        </div>
+
+
+                        <div class="wf-arrow" aria-hidden="true"></div>
+
+                        <div class="wf-arrow" aria-hidden="true"></div>
+
+
+                        <!-- ERA5 Corrected -->
+
+                        <div class="wf-node wf-corrected">
+
+                            <h3>ERA5 Corrected</h3>
+
+                            <p>2012 – Present</p>
+
+                            <div class="wf-equation">
+                                ERA5 + Predicted Residual
+                            </div>
+
+                        </div>
+
+
+                        <!-- GFS Corrected -->
+
+                        <div class="wf-node wf-corrected">
+
+                            <h3>GFS Corrected</h3>
+
+                            <p>Lead Time: 0, 24, 48, 72 Hours</p>
+
+                            <div class="wf-equation">
+                                GFS + Predicted Residual
+                            </div>
+
+                        </div>
+
+
+                        <div class="wf-arrow" aria-hidden="true"></div>
+
+                        <div class="wf-tail" aria-hidden="true"></div>
+
+
+                        <!-- Local Percentile Climatology -->
+
+                        <div class="wf-node wf-percentile">
+
+                            <small>03 / THRESHOLD ESTIMATION</small>
+
+                            <h3>Local Percentile Climatology</h3>
+
+                            <div class="wf-thresholds">
+                                <span>P90</span>
+                                <span>P95</span>
+                                <span>P99</span>
+                            </div>
+
+                            <p>
+                                เกณฑ์เปอร์เซ็นไทล์รายตำแหน่ง
+                                และรายช่วงเวลา
+                            </p>
+
+                        </div>
+
+
+                        <div class="wf-tail" aria-hidden="true"></div>
+
+                    </div>
+
+
+                    <!-- Merge both models -->
+
+                    <div class="wf-merge" aria-hidden="true"></div>
+
+
+                    <!-- Threshold Comparison -->
+
+                    <div class="wf-node wf-full">
+
+                        <small>04 / THRESHOLD COMPARISON</small>
+
+                        <h3>Compare GFS Corrected with Thresholds</h3>
+
+                        <p>
+                            เปรียบเทียบความสูงคลื่นพยากรณ์ที่ผ่านการปรับแก้
+                            กับเกณฑ์เปอร์เซ็นไทล์ที่สร้างจาก ERA5 Corrected
+                        </p>
+
+                    </div>
+
+                    <div class="wf-arrow" aria-hidden="true"></div>
+
+
+                    <!-- Anomaly Detection -->
+
+                    <div class="wf-node wf-full wf-detection">
+
+                        <small>05 / ANOMALY DETECTION</small>
+
+                        <h3>Wave Height Anomaly Detection</h3>
+
+                        <p>
+                            ตรวจจับและจำแนกระดับความผิดปกติ
+                            ของความสูงคลื่นทะเล
+                        </p>
+
+                        <div class="wf-risk-levels">
+
+                            <span class="wf-normal">Normal</span>
+                            <span class="wf-watch">Watch</span>
+                            <span class="wf-warning">Warning</span>
+                            <span class="wf-severe">Severe</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="wf-arrow" aria-hidden="true"></div>
+
+
+                    <!-- Model Evaluation -->
+
+                    <div class="wf-node wf-full">
+
+                        <small>06 / MODEL EVALUATION</small>
+
+                        <h3>Performance Evaluation</h3>
+
+                        <div class="wf-evaluation-grid">
+
+                            <div>
+                                <h4>Wave Height Prediction</h4>
+                                <p>MAPE · MAE · RMSE · r</p>
+                            </div>
+
+                            <div>
+                                <h4>Anomaly Detection</h4>
+                                <p>POD · FAR · CSI · Precision · F1</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="wf-arrow" aria-hidden="true"></div>
+
+
+                    <!-- Deployment -->
+
+                    <div class="wf-node wf-full wf-final">
+
+                        <small>07 / DEPLOYMENT</small>
+
+                        <h3>Wave Height Early Warning System</h3>
+
+                        <p>
+                            ระบบติดตามและแจ้งเตือนความผิดปกติ
+                            ของความสูงคลื่นทะเลล่วงหน้า
+                        </p>
+
+                        <a href="projectwave/"
+                           class="wf-dashboard-button">
+                            Explore Dashboard ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <p class="method-note">
+                    แผนภาพแสดงกรอบการดำเนินงานวิจัยที่วางไว้
+                </p>
+
+            </section>
+
+
+            <!-- =====================================
+                 SECTION 6: RESEARCH TEAM
+            ====================================== -->
+
+            <section id="team" class="bubble team">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            THE PEOPLE BEHIND THE PROJECT
+                        </div>
+
+                        <h2>Research Team</h2>
+
+                        <p class="muted">
+                            สาขาสถิติ คณะวิทยาศาสตร์ มหาวิทยาลัยขอนแก่น
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="team-grid">
+
+                    <!-- Member 1 -->
+
+                    <article class="person">
+
+                        <div class="avatar">
+
+                            <span>พพ</span>
+
+                            
+
+                            <img
+                                src="static/member1.jpg"
+                                alt="นางสาวพรพรรณ พัวตนะ"
+                                hidden
+                            >
+
+                            
+
+                        </div>
+
+                        <h3>นางสาวพรพรรณ พัวตนะ</h3>
+
+                        <p>Student Researcher</p>
+
+                        <small>ผู้จัดทำโครงงาน</small>
+
+                    </article>
+
+
+                    <!-- Member 2 -->
+
+                    <article class="person">
+
+                        <div class="avatar">
+
+                            <span>อว</span>
+
+                            
+
+                            <img
+                                src="static/member2.jpg"
+                                alt="นางสาวไอวรินทร์ ชื่นแสน"
+                                hidden
+                            >
+
+                            
+
+                        </div>
+
+                        <h3>นางสาวไอวรินทร์ ชื่นแสน</h3>
+
+                        <p>Student Researcher</p>
+
+                        <small>ผู้จัดทำโครงงาน</small>
+
+                    </article>
+
+
+                    <!-- Project Advisor -->
+
+                    <article class="person advisor">
+
+                        <div class="avatar">
+
+                            <span>พช</span>
+
+                            
+
+                            <img
+                                src="static/advisor.jpg"
+                                alt="ดร.พิชญา วิรัชโชติเสถียร"
+                                hidden
+                            >
+
+                            
+
+                        </div>
+
+                        <h3>ดร.พิชญา วิรัชโชติเสถียร</h3>
+
+                        <p>Project Advisor</p>
+
+                        <small>อาจารย์ที่ปรึกษา</small>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 SECTION 7: LAUNCH DASHBOARD
+            ====================================== -->
+
+            
+
+        </main>
+
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <footer>
+
+            <div>
+
+                <b>WaveWatch</b>
+
+                <p>
+                    Department of Statistics,
+                    Faculty of Science,
+                    Khon Kaen University
+                </p>
+
+            </div>
+
+            <a href="#home">กลับด้านบน ↑</a>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="static/home.js?v=20261218"></script>
+
+</body>
+
+</html>
