@@ -1,22 +1,19 @@
-🌊 Ocean Wave Anomaly Detection in Thai Waters using Unsupervised Deep Learning
-This repository contains the source code and methodology for an AI-driven anomaly detection system for ocean wave conditions in the Gulf of Thailand and Andaman Sea.
+# WaveWatch — GitHub Pages
 
-Due to the absence of continuous ground-truth buoy observations in this region, this project leverages ERA5 reanalysis data and state-of-the-art unsupervised deep learning to identify unusual or extreme marine conditions.
+This directory serves the static edition of the current Flask research site.
 
-📌 Project Overview
-Objective: Detect and flag spatio-temporal anomalies in ocean wave and atmospheric patterns to improve maritime safety and climate monitoring.
+- Publish from main /docs; use index.html for the homepage and projectwave/index.html for the dashboard.
+- HTML is converted to relative asset and page links; the existing CSS and team photos are retained.
+- static/wave-data.js preserves the deterministic synthetic SWH and reference samples from the original Python demo. JavaScript computes P90/P95/P99 and the latest Thailand 3-hour time slot.
+- Data are demonstration values, not live observations or official forecasts.
+- The Report card is disabled until a real project report is available; add report.pdf in static/ and restore the report link in index.html when ready.
+- Flask and notebook source files remain at the repository root. Existing backup files in docs are untouched.
+- Edit the static pages in this directory to update GitHub Pages; changes to the root Flask templates do not automatically rebuild the static edition.
 
-Data Sources: * Primary: Multi-decade hourly ERA5 reanalysis data (Wave height, wind speed, etc.).
+## Updating the existing Ellizence01/Project_wave repository
 
-Validation: IBTrACS (International Best Track Archive for Climate Stewardship) tropical cyclone database.
-
-Methodology: Unsupervised Deep Learning models trained on high-resolution spatio-temporal datasets to learn "normal" sea behaviors and detect deviations.
-
-Infrastructure: Powered by Chalawan HPC/GPU resources to handle intensive deep learning training on massive climate datasets.
-
-🛠️ Key Features
-Data Pipelines: Automated preprocessing of high-resolution ERA5 NetCDF/GRIB datasets.
-
-Spatio-Temporal Modeling: Deep learning architecture designed to capture complex ocean-atmosphere interactions over time and space.
-
-Validation Framework: Cross-referencing detected anomalies with historical storm events for reliable performance assessment.
+Extract this archive and upload the docs/ directory at the repository root, merging its contents with the existing docs/ directory.
+Retain the existing docs/static/member1.jpg, member2.jpg and advisor.jpg; they are already in the repository and are not included in this update package.
+Do not delete or replace the root app.py, templates/, static/ or notebook.
+If directory upload is unavailable, upload index.html, README.md and .nojekyll in docs/, the dashboard index.html in docs/projectwave/, and the five JS/CSS files in docs/static/.
+If docs/projectwave/ does not exist, create docs/projectwave/.gitkeep first.
