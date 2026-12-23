@@ -3,90 +3,172 @@
    01. NAVIGATION BAR
 ========================================= */
 
+/* Logo, internal links, and the two project tools form exactly three groups. */
 .landing .home-nav {
     position: relative;
     top: auto;
-
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
     align-items: center;
-
-    gap: 24px;
-    padding: 16px 0;
-
+    gap: clamp(16px, 2vw, 28px);
+    padding: 16px 0 18px;
     background: transparent;
-
     border: 0;
     border-bottom: 1px solid #bcd5d9;
     border-radius: 0;
-
     box-shadow: none;
-
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 }
 
+.landing .home-nav .brand {
+    min-width: 0;
+    white-space: nowrap;
+}
 
-.landing .home-nav .navlinks {
+.landing .home-nav .navlinks,
+.landing .home-nav .nav-actions {
     display: flex;
-    justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
-
-    gap: 12px 26px;
+    flex-wrap: nowrap;
+    min-width: 0;
     width: auto;
 }
 
+.landing .home-nav .navlinks {
+    justify-content: center;
+    gap: clamp(12px, 1.75vw, 25px);
+}
+
+.landing .home-nav .nav-actions {
+    justify-content: flex-end;
+    gap: 19px;
+    padding-left: 20px;
+    border-left: 1px solid #bcd5d9;
+}
 
 .landing .home-nav .navlinks a,
 .landing .home-nav .nav-cta {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     position: relative;
-
     padding: 7px 0;
-
     background: transparent;
-
     border: 0;
     border-radius: 0;
-
     color: #10394b;
     box-shadow: none;
-
     font-size: 13px;
     font-weight: 650;
-
     text-decoration: none;
     white-space: nowrap;
 }
 
+.landing .home-nav .nav-cta {
+    color: #087e83;
+    font-weight: 750;
+}
 
-/* Navigation Underline */
+.landing .home-nav .nav-cta span {
+    font-size: 14px;
+    transition: transform .2s ease;
+}
 
+.landing .home-nav .nav-cta:hover span {
+    transform: translate(2px, -2px);
+}
+
+/* Underline appears on hover and keyboard focus. */
 .landing .home-nav .navlinks a::after,
 .landing .home-nav .nav-cta::after {
     content: "";
-
     position: absolute;
-
     bottom: 0;
     left: 0;
     right: 0;
-
     height: 2px;
-
     background: #087e83;
-
     transform: scaleX(0);
-    transition: transform 0.2s ease;
+    transform-origin: left;
+    transition: transform .2s ease;
 }
 
-
-.landing .home-nav a:hover::after,
-.landing .home-nav a:focus-visible::after {
+.landing .home-nav .navlinks a:hover::after,
+.landing .home-nav .navlinks a:focus-visible::after,
+.landing .home-nav .nav-cta:hover::after,
+.landing .home-nav .nav-cta:focus-visible::after {
     transform: scaleX(1);
 }
 
+/* Tablet: logo and tools stay together; internal links are on their own row. */
+@media (max-width: 1050px) {
+    .landing .home-nav {
+        grid-template-columns: minmax(0, 1fr) max-content;
+        gap: 9px 16px;
+        padding: 14px 0;
+    }
+
+    .landing .home-nav .brand {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .landing .home-nav .nav-actions {
+        grid-column: 2;
+        grid-row: 1;
+        border-left: 0;
+        padding-left: 0;
+        gap: 17px;
+    }
+
+    .landing .home-nav .navlinks {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px 22px;
+        border-top: 1px solid #d7e5e6;
+        padding-top: 8px;
+    }
+}
+
+/* Phone: place the tool links side by side instead of clipping or overlapping. */
+@media (max-width: 540px) {
+    .landing .home-nav {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+        padding: 12px 0;
+    }
+
+    .landing .home-nav .brand {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: center;
+    }
+
+    .landing .home-nav .navlinks {
+        grid-column: 1;
+        grid-row: 2;
+        padding-top: 4px;
+        border-top: 0;
+        gap: 3px 13px;
+    }
+
+    .landing .home-nav .nav-actions {
+        grid-column: 1;
+        grid-row: 3;
+        justify-content: center;
+        gap: 24px;
+        border-top: 1px solid #d7e5e6;
+        padding-top: 4px;
+    }
+
+    .landing .home-nav .navlinks a,
+    .landing .home-nav .nav-cta {
+        font-size: 12px;
+    }
+}
 
 .landing a:focus-visible {
     outline: 3px solid #d69242;
@@ -1252,26 +1334,6 @@
 
 @media (max-width: 850px) {
 
-    .landing .home-nav {
-        grid-template-columns: 1fr auto;
-
-        gap: 8px 14px;
-    }
-
-    .landing .home-nav .navlinks {
-        grid-column: 1 / -1;
-        grid-row: 2;
-
-        justify-content: center;
-
-        gap: 5px 20px;
-    }
-
-    .landing .home-nav .nav-cta {
-        grid-column: 2;
-        grid-row: 1;
-    }
-
     .research-hero {
         padding: 50px 8px 60px;
     }
@@ -1324,14 +1386,6 @@
 ========================================= */
 
 @media (max-width: 600px) {
-
-    .landing .home-nav .navlinks a {
-        font-size: 12px;
-    }
-
-    .landing .home-nav .navlinks {
-        gap: 4px 12px;
-    }
 
     .animated-title {
         letter-spacing: -0.5px;
@@ -1457,232 +1511,182 @@
 }
 
 /* =========================================
-   MAIN CONTENT — NEW LAYOUT
+   MAIN CONTENT — FOUR PROJECT TOOLS
 ========================================= */
 
 .landing #resources.project-links {
     display: block;
-
     width: 100%;
-
     margin: 0 auto;
-    padding: 70px 20px 90px;
-
+    padding: clamp(40px, 5vw, 65px) 0;
     background: transparent;
-
     border: none;
-    border-radius: 0;
-    box-shadow: none;
-
     text-align: center;
 }
-
-
-/* Main Content Title */
 
 #resources .project-links-title {
-    font-size: 38px;
+    font-size: clamp(28px, 3vw, 38px);
     font-weight: 800;
-
     color: #10394b;
-
-    text-align: center;
-
-    margin: 0 0 65px;
+    margin: 0 0 clamp(26px, 3.5vw, 42px);
 }
 
-
-/* =========================================
-   GRID — 3 COLUMNS
-========================================= */
-
+/* Keep all four items visually equal and on a single desktop row. */
 #resources .project-links-grid {
     display: grid;
-
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    align-items: start;
-
-    gap: 35px;
-
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
     width: 100%;
     max-width: 1150px;
-
     margin: 0 auto;
 }
-
-
-/* =========================================
-   INDIVIDUAL MENU
-========================================= */
 
 #resources .project-link-item {
     display: flex;
-
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-
     min-width: 0;
-
-    padding: 15px 10px;
-
+    padding: 22px 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 19px;
     background: transparent;
-
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-
     text-align: center;
     text-decoration: none;
-
     cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
 }
 
-
-/* =========================================
-   ICONS
-========================================= */
-
+/* Smaller icon tiles leave more room for text and keep the row compact. */
 #resources .project-link-icon {
-    display: flex;
-
-    justify-content: center;
-    align-items: center;
-
-    width: 120px;
-    height: 120px;
-
-    font-size: 90px;
-
-    color: #426572;
-
-    margin-bottom: 25px;
-
-    transition:
-        transform 0.3s ease,
-        color 0.3s ease;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 84px;
+    height: 84px;
+    margin-bottom: 19px;
+    border-radius: 23px;
+    background: #dceced;
+    color: #235f70;
+    font-size: 45px;
+    line-height: 1;
+    transition: transform .2s ease, color .2s ease, background .2s ease;
 }
 
-
-/* =========================================
-   MENU TITLE
-========================================= */
-
+/* Equal title space keeps descriptions at a consistent level. */
 #resources .project-link-item h3 {
-    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.7em;
+    font-size: clamp(17px, 1.75vw, 22px);
     font-weight: 750;
-
-    line-height: 1.4;
-
+    line-height: 1.35;
     color: #087e83;
-
-    margin: 0 0 15px;
+    margin: 0 0 8px;
+    text-wrap: balance;
 }
-
-
-/* =========================================
-   MENU DESCRIPTION
-========================================= */
 
 #resources .project-link-item p {
-    max-width: 280px;
-
-    font-size: 16px;
-    font-weight: 400;
-
-    line-height: 1.7;
-
+    max-width: 235px;
+    font-size: 14px;
+    line-height: 1.65;
     color: #57717c;
-
-    margin: 0 auto;
+    margin: 0;
+    text-wrap: pretty;
 }
 
+#resources .project-link-item[href]:hover,
+#resources .project-link-item[href]:focus-visible {
+    background: #f6fbfb;
+    border-color: #c8e0e1;
+    transform: translateY(-4px);
+}
 
-/* =========================================
-   HOVER EFFECT
-========================================= */
-
-#resources .project-link-item:hover .project-link-icon {
+#resources .project-link-item[href]:hover .project-link-icon,
+#resources .project-link-item[href]:focus-visible .project-link-icon {
+    background: #cce7e5;
     color: #087e83;
-
-    transform: translateY(-8px);
+    transform: translateY(-3px);
 }
 
-#resources .project-link-item:hover h3 {
+#resources .project-link-item[href]:hover h3,
+#resources .project-link-item[href]:focus-visible h3 {
     color: #0b5264;
-
     text-decoration: underline;
-    text-underline-offset: 6px;
+    text-underline-offset: 5px;
 }
 
+/* The report is a placeholder until its PDF is available. */
+#resources .project-link-item[aria-disabled="true"] {
+    cursor: default;
+}
 
-/* =========================================
-   RESPONSIVE — TABLET
-========================================= */
+#resources .project-link-item[aria-disabled="true"] .project-link-icon {
+    background: #e2ebed;
+    color: #426572;
+}
 
-@media (max-width: 850px) {
-
+/* Tablet and mobile: a balanced 2 × 2 grid. */
+@media (max-width: 900px) {
     #resources .project-links-grid {
-        gap: 15px;
-    }
-
-    #resources .project-link-icon {
-        font-size: 70px;
-
-        width: 100px;
-        height: 100px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 630px;
+        gap: 12px 18px;
     }
 
     #resources .project-link-item h3 {
-        font-size: 19px;
+        font-size: 20px;
+        min-height: 0;
     }
-
-    #resources .project-link-item p {
-        font-size: 14px;
-    }
-
 }
 
-
-/* =========================================
-   RESPONSIVE — MOBILE
-========================================= */
-
-@media (max-width: 600px) {
-
+@media (max-width: 540px) {
     .landing #resources.project-links {
-        padding: 40px 15px;
+        padding: 35px 0 40px;
     }
 
     #resources .project-links-grid {
-        grid-template-columns: 1fr;
-
-        gap: 35px;
+        gap: 6px 8px;
     }
 
-    #resources .project-links-title {
-        font-size: 30px;
-
-        margin-bottom: 30px;
+    #resources .project-link-item {
+        padding: 16px 6px 18px;
     }
 
     #resources .project-link-icon {
-        font-size: 65px;
-
-        margin-bottom: 15px;
+        width: 66px;
+        height: 66px;
+        font-size: 35px;
+        border-radius: 17px;
+        margin-bottom: 12px;
     }
 
+    #resources .project-link-item h3 {
+        font-size: 17px;
+        min-height: 2.7em;
+        margin-bottom: 6px;
+    }
+
+    #resources .project-link-item p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
+    .landing .home-nav .nav-cta span,
+    #resources .project-link-item,
     #resources .project-link-icon {
         transition: none;
     }
 
-    #resources .project-link-item:hover .project-link-icon {
+    .landing .home-nav .nav-cta:hover span,
+    #resources .project-link-item[href]:hover,
+    #resources .project-link-item[href]:focus-visible,
+    #resources .project-link-item[href]:hover .project-link-icon,
+    #resources .project-link-item[href]:focus-visible .project-link-icon {
         transform: none;
     }
-
 }

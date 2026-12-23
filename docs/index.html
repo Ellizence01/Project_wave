@@ -12,7 +12,7 @@
     <!-- CSS -->
     <link rel="stylesheet" href="static/style.css?v=20261218">
     <link rel="stylesheet"
-      href="static/home.css?v=20261218">
+      href="static/home.css?v=20261223-layout2">
     <link rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
@@ -54,9 +54,15 @@
                 <a href="#team">Research Team</a>
             </div>
 
-            <a class="nav-cta" href="projectwave/">
-                Dashboard ↗
-            </a>
+            <div class="nav-actions" aria-label="Project tools">
+                <a class="nav-cta" href="./projectwave/index.html">
+                    Dashboard <span aria-hidden="true">↗</span>
+                </a>
+
+                <a class="nav-cta" href="./ganttchart/gantt.html">
+                    Gantt Chart <span aria-hidden="true">↗</span>
+                </a>
+            </div>
 
         </nav>
 
@@ -97,7 +103,7 @@
                     </p>
 
                     <a class="research-button"
-                       href="projectwave/">
+                       href="./projectwave/index.html">
                         Wave Anomaly Detection ↗
                     </a>
 
@@ -335,7 +341,7 @@
                     <a class="project-link-item"
                     aria-disabled="true" title="Report PDF not yet available">
 
-                        <i class="fa-solid fa-file-lines project-link-icon"></i>
+                        <i class="fa-solid fa-file-lines project-link-icon" aria-hidden="true"></i>
 
                         <h3>Report</h3>
 
@@ -347,9 +353,9 @@
                     <!-- WAVEWATCH WEB APP -->
 
                     <a class="project-link-item"
-                    href="projectwave/">
+                    href="./projectwave/index.html">
 
-                        <i class="fa-solid fa-water project-link-icon"></i>
+                        <i class="fa-solid fa-water project-link-icon" aria-hidden="true"></i>
 
                         <h3>WaveWatch Web App</h3>
 
@@ -365,12 +371,24 @@
                     target="_blank"
                     rel="noopener noreferrer">
 
-                        <i class="fa-brands fa-github project-link-icon"></i>
+                        <i class="fa-brands fa-github project-link-icon" aria-hidden="true"></i>
 
                         <h3>Source Code</h3>
 
                         <p>View this project's source code</p>
 
+                    </a>
+
+                    <!-- GANTT CHART -->
+
+                    <a class="project-link-item"
+                        href="./ganttchart/gantt.html">
+
+                        <i class="fa-solid fa-chart-gantt project-link-icon" aria-hidden="true"></i>
+
+                        <h3>Gantt Chart</h3>
+
+                        <p>Project Operational Schedule</p>
                     </a>
 
                 </div>
@@ -671,7 +689,7 @@
                             ของความสูงคลื่นทะเลล่วงหน้า
                         </p>
 
-                        <a href="projectwave/"
+                        <a href="./projectwave/index.html"
                            class="wf-dashboard-button">
                             Explore Dashboard ↗
                         </a>
@@ -845,3 +863,4 @@
 </body>
 
 </html>
+
