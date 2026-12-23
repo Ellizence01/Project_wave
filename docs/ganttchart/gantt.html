@@ -1,300 +1,2803 @@
 <!doctype html>
 <html lang="th">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WaveWatch | Research Timeline</title>
-<style>
-:root{--ink:#15333c;--muted:#667f84;--teal:#087f80;--deep:#07585d;--bg:#f3f8f7;--line:#e0eae8;--white:#fff;--done:#138b83;--doing:#e5a43d;--todo:#9caeb6;--unknown:#b4d5d4;--today:#df7655;--shadow:0 12px 32px #163b3b08}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Noto Sans Thai","Leelawadee UI",Tahoma,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #55bcbf;outline-offset:3px}
-header{background:#fff;border-bottom:1px solid var(--line)}.nav{max-width:1500px;margin:auto;display:flex;align-items:center;gap:24px;padding:18px 4%;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:800;letter-spacing:-1px;line-height:1.05}.brand strong{color:var(--teal)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.9px;margin-top:6px;font-weight:700}.brand-icon{width:41px;height:41px;display:grid;place-items:center;border-radius:14px;background:#e0f3f0;color:var(--teal)}.brand-icon svg{width:25px}.links{display:flex;align-items:center;gap:24px;font-weight:600;color:var(--muted)}.links a{padding:9px 1px;border-bottom:2px solid transparent;white-space:nowrap}.links a:hover,.links .active{color:var(--teal);border-color:var(--teal)}
-main{max-width:1500px;margin:auto;padding:32px 4% 50px}.hero{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:26px}.eyebrow{color:var(--teal);font-weight:700;font-size:11px;letter-spacing:1.9px;text-transform:uppercase}.hero h1{font-size:clamp(30px,4vw,46px);letter-spacing:-1.8px;line-height:1.13;margin:7px 0 9px}.hero h1 span{color:var(--teal)}.hero p{margin:0;color:var(--muted);font-size:13px}.hero-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #d9e6e3;background:white;color:var(--deep);padding:9px 14px;border-radius:9px;font-weight:700;white-space:nowrap;min-height:40px}.btn:hover{background:#eaf5f2}.btn.primary{background:var(--teal);border-color:var(--teal);color:white}.btn.primary:hover{background:#086e70}.btn.icon{width:39px;padding:0}.btn svg{width:16px;height:16px}.date{text-align:right;color:var(--muted);font-size:12px;margin-bottom:8px}.date b{color:var(--ink)}.summary{display:grid;grid-template-columns:1.35fr repeat(3,1fr) 1.5fr;gap:12px;margin-bottom:22px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:19px 18px;box-shadow:var(--shadow);min-width:0}.card .lbl{color:var(--muted);font-size:12px;font-weight:600}.card .metric{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.8px;margin:8px 0 5px;font-variant-numeric:tabular-nums}.card .sub{font-size:11px;color:var(--muted)}.card.total{background:#e5f4f1;border-color:#cae7e1}.card.total .metric{color:var(--deep)}.indicator{width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--todo)}.indicator.done{background:var(--done)}.indicator.doing{background:var(--doing)}.indicator.unknown{background:var(--unknown);border:1px solid #88b6b5}.meter{height:7px;background:#d6e9e5;border-radius:8px;margin:12px 0 7px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--teal);border-radius:8px}.schedule-title{font-weight:700;font-size:13px}.date-range{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px;font-weight:800;font-size:13px}.date-range span{color:#9ab0ae;font-weight:400}
-.panel{border:1px solid var(--line);border-radius:18px;background:white;box-shadow:var(--shadow);overflow:hidden}.panel-top{padding:20px 22px 16px;display:flex;gap:15px;justify-content:space-between;align-items:center;flex-wrap:wrap}.panel-top h2{font-size:23px;letter-spacing:-.5px;margin:0 0 3px}.panel-top p{margin:0;color:var(--muted);font-size:12px}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filter{background:#f1f6f5;border:1px solid #e4edeb;border-radius:9px;padding:3px;display:flex;gap:2px}.filter button{border:0;color:var(--muted);padding:6px 12px;background:transparent;border-radius:6px;white-space:nowrap}.filter button.selected{background:white;color:var(--deep);font-weight:700;box-shadow:0 1px 4px #183b3b12}select,input,textarea{color:var(--ink);border:1px solid #dae7e4;border-radius:8px;padding:8px 11px;background:white;min-width:0}select{max-width:100%}.search{width:170px}.legend{display:flex;gap:15px;flex-wrap:wrap;align-items:center;padding:0 22px 15px;color:var(--muted);font-size:11px}.legend .sample{display:inline-block;width:20px;height:8px;border-radius:5px;margin-right:6px;background:var(--unknown);vertical-align:1px}.sample.done{background:var(--done)}.sample.doing{background:var(--doing)}.sample.todo{background:var(--todo)}.sample.unknown{background:#e0efed;border:1px dashed #7eaaa8}.sample.today{background:var(--today);width:3px;height:13px;border-radius:2px;vertical-align:-2px}.legend .source{margin-left:auto;color:#78938e}
-.scroll{overflow:auto;max-height:680px;position:relative;border-top:1px solid var(--line);scrollbar-color:#b2ceca #f6f9f8}.board{min-width:calc(285px + var(--months)*89px)}.g-row{display:grid;grid-template-columns:285px minmax(0,1fr);min-height:52px}.task{background:white;border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 13px 10px 18px;position:sticky;left:0;z-index:4;display:flex;align-items:center;gap:10px;min-width:0;text-align:left;color:var(--ink)}button.task{border-top:0;border-left:0;width:100%;font-weight:600}.task .n{font-size:11px;font-weight:700;color:#829a99;min-width:22px}.task .label{flex:1;line-height:1.4;overflow-wrap:anywhere;font-size:12px}.status{font-weight:700;font-size:10px;padding:4px 7px;border-radius:5px;white-space:nowrap;color:#5d7e7d;background:#eaf3f1}.status.done{color:#0c7468;background:#e0f3ed}.status.doing{color:#a56d15;background:#fff1d7}.status.todo{color:#637681;background:#eef2f4}.axis{display:grid;grid-template-columns:repeat(var(--months),1fr);position:relative;background:#f7faf9;border-bottom:1px solid var(--line)}.g-head{position:sticky;top:0;z-index:10;min-height:52px}.g-head .task{background:#f7faf9;font-size:11px;font-weight:700;color:var(--muted)}.month{min-width:0;text-align:center;border-right:1px solid var(--line);font-size:11px;font-weight:700;padding:6px 0 0}.weeknums{display:grid;grid-template-columns:repeat(4,1fr);font-size:9px;color:#9aadaa;line-height:1.5;margin-top:4px}.weeknums span{border-right:1px solid #e2ebe9}.weeknums span:last-child{border:0}.track{position:relative;display:flex;align-items:center;background-image:linear-gradient(to right,#edf2f1 1px,transparent 1px);background-size:calc(100% / var(--weeks)) 100%;border-bottom:1px solid var(--line);min-width:0;padding:0 0;isolation:isolate}.track:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(100% / var(--months) - 1px),#cedfdb calc(100% / var(--months) - 1px),#cedfdb calc(100% / var(--months)));pointer-events:none;z-index:-1}.current-band{position:absolute;top:0;bottom:0;background:#dcefeb66;pointer-events:none;z-index:-1}.today-line{position:absolute;top:0;bottom:0;width:2px;background:var(--today);z-index:3;pointer-events:none;transform:translateX(-1px)}.today-tag{position:absolute;top:1px;left:0;transform:translateX(-50%);border-radius:4px;background:var(--today);color:white;font-weight:700;font-size:9px;line-height:1.4;padding:2px 5px;white-space:nowrap}.bar{position:absolute;top:50%;transform:translateY(-50%);height:24px;min-width:3px;border:0;border-radius:6px;padding:0;overflow:hidden;background:#e0efed;box-shadow:inset 0 0 0 1px #96bbbb;display:flex;align-items:center;z-index:2;cursor:pointer}.bar.unknown{border:1px dashed #85aaa8;box-shadow:none}.bar.done{background:var(--done);box-shadow:none}.bar.doing{background:#fae8bf;box-shadow:none}.bar.todo{background:#dce5e9;box-shadow:none}.bar .fill{height:100%;background:var(--doing);position:absolute;left:0;top:0;border-radius:6px}.bar .bartext{position:relative;font-size:10px;font-weight:800;color:#436461;margin:auto;white-space:nowrap;line-height:1;z-index:2}.bar.done .bartext{color:white}.bar.doing .bartext{color:#79500b}.bar.todo .bartext{color:#637681}.bar:hover{filter:brightness(.94)}.group{min-height:38px}.group .task,.group .track{background-color:#f0f7f5}.group .task{color:var(--deep);font-weight:800;font-size:12px}.group-count{margin-left:auto;font-weight:500;color:var(--muted);font-size:10px}.group .track{font-size:10px;color:#6a8a86;padding-left:12px}.g-row:hover:not(.group):not(.g-head) .task,.g-row:hover:not(.group):not(.g-head) .track{background-color:#f8fcfb}.empty{padding:35px;text-align:center;color:var(--muted)}.panel-foot{padding:11px 22px;display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
-.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.lower .card h2{font-size:18px;margin:0 0 14px}.person{display:flex;align-items:center;gap:11px;margin-top:14px}.avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#e3f1ed;color:var(--deep);font-weight:800}.person b{display:block;font-size:13px}.person small{display:block;color:var(--muted)}.person .count{margin-left:auto;font-size:11px;color:var(--muted);text-align:right}.note{font-size:12px;color:var(--muted);margin:10px 0 0}.milestone{display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}.milestone:last-child{border:0}.diamond{width:10px;height:10px;transform:rotate(45deg);background:#d5a053;border-radius:2px;margin:7px 4px 0;flex:none}.milestone b{display:block;font-size:12px}.milestone small{color:var(--muted);font-size:11px}.milestone .when{margin-left:auto;font-size:11px;font-weight:700;color:var(--deep);white-space:nowrap}.footer{margin:22px 0 0;color:var(--muted);font-size:11px;text-align:center}
-dialog{width:min(570px,calc(100% - 28px));max-height:92vh;border:0;border-radius:18px;padding:0;box-shadow:0 20px 90px #17393940;color:var(--ink)}dialog::backdrop{background:#12383d66;backdrop-filter:blur(2px)}.modal-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}.modal-header h2{margin:0;font-size:20px}.modal-body{padding:20px 24px;display:grid;gap:14px}label{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:600}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}textarea{resize:vertical;min-height:75px}.modal-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 24px;border-top:1px solid var(--line)}.modal-footer div{display:flex;gap:8px}.error{font-size:12px;color:#b63c30;display:none}.delete{color:#a94e45;border-color:#ead6d3}.delete[hidden]{display:none}.toast{position:fixed;right:20px;bottom:20px;background:var(--deep);color:white;padding:12px 17px;border-radius:9px;box-shadow:var(--shadow);z-index:20;display:none;max-width:90%}
-@media(max-width:1080px){.summary{grid-template-columns:repeat(4,1fr)}.summary .period{grid-column:span 4;display:grid;grid-template-columns:.7fr 1fr 1.4fr;gap:10px;align-items:center}.period .date-range,.period .meter{margin:0}.summary .period .sub{grid-column:3}.panel-top{align-items:flex-start}.hero{align-items:flex-start}.links{gap:14px}}
-@media(max-width:720px){.nav{flex-wrap:wrap;padding:14px 5%;gap:8px}.brand{font-size:20px}.brand-icon{width:34px;height:34px}.links{width:100%;justify-content:space-between;gap:8px;font-size:12px}.links a{padding:7px 0}main{padding:24px 4% 28px}.hero{flex-direction:column;gap:12px;margin-bottom:19px}.hero-actions{justify-content:flex-start}.date{text-align:left}.summary{grid-template-columns:1fr 1fr;gap:9px}.card{padding:14px}.summary .period{grid-column:span 2;display:block}.period .date-range{margin:7px 0}.period .meter{margin:8px 0}.panel-top{padding:16px}.controls{width:100%;gap:6px}.filter{width:100%}.filter button{flex:1;padding:6px 4px}.search{flex:1;width:130px}.legend{padding:0 16px 12px;gap:9px}.legend .source{width:100%;margin:0}.board{min-width:calc(220px + var(--months)*86px)}.g-row{grid-template-columns:220px minmax(0,1fr)}.task{padding:9px 8px;gap:4px}.task .label{font-size:11px}.status{font-size:9px;padding:3px 4px}.lower{grid-template-columns:1fr}.panel-foot{padding:10px 16px}.modal-body,.modal-header,.modal-footer{padding:15px}.fields{gap:8px}}
-@media print{body{background:white}.nav .links,.hero-actions,.controls,.panel-foot button,.toast{display:none!important}main{padding:0}.summary{grid-template-columns:repeat(5,1fr)}.summary .period{display:block;grid-column:auto}.scroll{overflow:visible;max-height:none}.board{min-width:0!important}.g-row{grid-template-columns:235px minmax(0,1fr)}.task,.g-head{position:relative}.bar,.today-line,.current-band{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lower{break-inside:avoid}.card,.panel{box-shadow:none}.g-row{break-inside:avoid}}
-/* WaveWatch progress workspace */
-:root{--ink:#193a43;--muted:#647d82;--teal:#097f83;--deep:#075a60;--bg:#f1f6f6;--line:#e1ebeb;--shadow:0 7px 22px #203d3e06}
-[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-body{font-size:14px;line-height:1.55}.app-shell{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}
-.sidebar{position:sticky;top:0;align-self:start;height:100vh;background:#fff;display:flex;flex-direction:column;padding:33px 19px 23px;border-right:1px solid var(--line);overflow:auto}
-.side-brand{padding:0 9px 29px}.side-brand .brand{font-size:25px;gap:9px}.side-brand .brand-icon{width:37px;height:37px;border-radius:11px}.side-brand .brand small{font-size:8px;letter-spacing:1.4px}.side-brand p{font-size:11px;color:var(--muted);margin:9px 0 0 46px;white-space:nowrap}
-.side-label{font-size:11px;color:#7d9295;padding:0 11px 9px;font-weight:600}.sidebar-nav{display:grid;gap:5px}.sidebar-link{position:relative;display:flex;align-items:center;gap:12px;text-align:left;min-height:45px;width:100%;border:0;background:none;color:#4b696f;font-size:13px;font-weight:600;border-radius:9px;padding:11px;text-decoration:none}
-.sidebar-link svg{width:19px;height:19px;flex:none}.sidebar-link:hover{background:#edf6f5;color:var(--teal)}.sidebar-link[aria-current="page"]{background:#e2f2f1;color:#086f73;font-weight:800}.sidebar-link[aria-current="page"]:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--teal)}
-.side-bottom{margin-top:auto;display:grid;gap:4px;padding-top:30px}.side-note{font-size:11px;color:#6e8788;margin:12px 9px 0;padding:17px 0 0;border-top:1px solid var(--line);line-height:1.8}.side-note small{font-size:10px;color:#829798}.local-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#16a18a;margin-right:4px}
-.workspace{width:100%;max-width:1740px;min-width:0;padding:0 32px 28px;margin:0 auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}.breadcrumbs{font-size:12px;color:#7d9699;white-space:nowrap}.breadcrumbs span{padding:0 8px;color:#c0d0d0}.breadcrumbs strong{color:#28575c}.topbar .date{font-size:11px;margin:0;white-space:nowrap}
-.page-head{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:27px 0 22px}.page-head h1{font-size:31px;line-height:1.28;margin:0 0 5px;letter-spacing:-.6px}.page-head p{font-size:13px;color:var(--muted);margin:0}.hero-actions .btn{font-size:12px}.btn{border-radius:8px;font-weight:650;min-height:39px}.btn svg{flex:none}.btn.primary{background:#087e81}.view{min-width:0}
-.quick-summary{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:20px;box-shadow:var(--shadow);overflow:hidden}
-.quick-item{display:flex;align-items:center;gap:10px;padding:17px 19px;color:#587378;font-size:12px;white-space:nowrap;min-width:0}.quick-item+.quick-item{border-left:1px solid var(--line)}.quick-num{font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.7px;color:var(--ink)}.done-text{color:#138378}.doing-text{color:#b17a13}.muted-text{color:#86999c}
-.mini-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9caeb6;margin-right:4px;vertical-align:2px}.mini-dot.done{background:#1a9b78}.mini-dot.doing{background:#d49424}.mini-dot.unknown{background:#a0b7ba}
-.task-panel{border-radius:13px;box-shadow:var(--shadow)}.filter-bar{padding:15px 17px;border-bottom:1px solid var(--line);align-items:center}.filter-bar .controls{gap:8px;justify-content:flex-end}.search-wrap{position:relative;display:flex;align-items:center;flex:1;max-width:290px;min-width:155px}.search-wrap svg{position:absolute;left:11px;width:17px;height:17px;color:#7b9397;pointer-events:none}.search-wrap .search{padding-left:36px;width:100%;font-size:12px;height:39px;background:#f9fbfb;border-color:#e0ebeb}.filter-bar .filter{border-radius:7px}.filter-bar .filter button{font-size:11px;padding:6px 9px}.filter-bar select{font-size:12px;height:39px;padding:7px 10px;max-width:150px}
-.table-scroll{overflow-x:auto;scrollbar-color:#b5cccb #f6fafa}.task-table{width:100%;table-layout:fixed;border-collapse:collapse;min-width:1000px;font-size:12px}.col-name{width:24%}.col-term{width:9%}.col-owner{width:12%}.col-date{width:10%}.col-duration{width:8%}.col-status{width:11%}.col-progress{width:13%}.col-edit{width:3%}
-.task-table th{text-align:left;color:#607b80;font-size:11px;font-weight:650;padding:13px 10px;border-bottom:1px solid var(--line);background:#f7fbfa;white-space:nowrap}.task-table th:first-child,.task-table td:first-child{padding-left:19px}.task-table td{vertical-align:middle;padding:13px 10px;border-bottom:1px solid #e8efee;overflow-wrap:anywhere;color:#41616a;line-height:1.5}.task-table tr:last-child td{border-bottom:0}.task-table tbody tr:hover{background:#f5fbfa}.task-table .term-row td{padding:8px 19px;background:#eaf3f2;color:#387075;font-weight:750;font-size:11px;letter-spacing:.1px}.task-table .term-row .small-count{margin-left:9px;color:#769498;font-weight:500}
-.task-name{border:0;background:none;text-align:left;padding:0;font:inherit;font-weight:650;color:#153d46;display:block;line-height:1.55;overflow-wrap:anywhere;width:100%}.task-name:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px}.task-table .nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}.owner-pill{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;background:#f1f6f5;color:#55767a;font-weight:600;white-space:nowrap}.owner-pill.unassigned{color:#8fa1a3;background:transparent;padding-left:0}
-.state-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:18px;font-size:11px;font-weight:700;white-space:nowrap}.state-pill:before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}.state-pill.done{color:#177954;background:#ddf4e8}.state-pill.doing{color:#a06d13;background:#fff0ce}.state-pill.todo{color:#687c8a;background:#e9edf0}.state-pill.unknown{color:#6b888b;background:#eef4f4}
-.row-progress{display:flex;align-items:center;gap:8px;min-width:0}.row-meter{flex:1;height:6px;background:#e4edec;border-radius:9px;overflow:hidden;min-width:34px}.row-meter b{display:block;height:100%;background:linear-gradient(90deg,#09958d,#3c9db8);border-radius:9px}.row-meter.doing b{background:#d7a23e}.row-progress span{min-width:32px;text-align:right;color:#587479;font-variant-numeric:tabular-nums;font-size:11px}.row-progress.unknown .row-meter{background:#eaf0f0}.row-progress.unknown span{color:#91a1a2}
-.edit-row{display:grid;place-items:center;border:0;background:transparent;color:#789398;width:28px;height:28px;border-radius:6px;padding:0}.edit-row:hover{color:var(--teal);background:#e6f2f0}.edit-row svg{width:16px;height:16px}.panel-foot{font-size:11px;padding:13px 19px;background:#fff}.empty-row td{text-align:center;padding:40px!important;color:var(--muted)}
-#ganttView .legend{padding:14px 17px 12px}.scroll{max-height:70vh}.board{min-width:calc(270px + var(--months)*80px)}.g-row{grid-template-columns:270px minmax(0,1fr)}.g-head{min-height:60px}.g-head .axis{padding-top:6px}.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.overview-grid h2{font-size:17px;margin:0 0 13px}.card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.card-heading h2{margin:0}.text-button{background:none;border:0;font-size:12px;color:var(--teal);font-weight:650;padding:4px}.text-button:hover{text-decoration:underline}.upcoming-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);width:100%}.upcoming-row:last-child{border-bottom:0}.upcoming-row .task-name{font-size:13px}.upcoming-row small{color:var(--muted);font-size:11px;display:block;margin-top:3px}.term-item{padding:14px 0;border-bottom:1px solid var(--line)}.term-item:last-child{border-bottom:0}.term-line{display:flex;justify-content:space-between;font-size:13px;font-weight:700}.term-detail{font-size:11px;color:var(--muted)}
-@media(max-width:1350px){.workspace{padding:0 24px 25px}.app-shell{grid-template-columns:220px minmax(0,1fr)}.sidebar{padding-left:14px;padding-right:14px}.quick-item{padding:14px 12px;gap:8px}.quick-num{font-size:23px}.filter-bar .controls{justify-content:flex-start}.filter-bar .search-wrap{max-width:100%}.task-table{min-width:960px}.task-table th,.task-table td{padding-left:8px;padding-right:8px}.task-table th:first-child,.task-table td:first-child{padding-left:15px}}
-@media(max-width:1120px){.quick-summary{grid-template-columns:repeat(5,1fr)}.quick-item{flex-direction:column;align-items:flex-start;gap:4px}.summary{grid-template-columns:repeat(2,1fr)}.summary .period{grid-column:span 2;display:block}.summary .period .date-range,.summary .period .meter{margin:8px 0}.overview-grid{grid-template-columns:1fr}.page-head{align-items:flex-start}.hero-actions{flex-wrap:wrap;justify-content:flex-end}.topbar .date{white-space:normal;text-align:right}}
-@media(max-width:760px){.app-shell{display:block}.sidebar{height:auto;position:static;padding:14px 14px 9px;border-bottom:1px solid var(--line);border-right:0;overflow:visible}.side-brand{padding:0 2px 11px}.side-brand p{display:none}.side-brand .brand{font-size:21px}.side-brand .brand-icon{width:33px;height:33px}.sidebar-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.side-label{display:none}.sidebar-link{font-size:10px;gap:5px;justify-content:center;min-height:40px;padding:7px 2px;flex-wrap:wrap}.sidebar-link svg{width:15px;height:15px}.sidebar-link[aria-current="page"]:before{top:auto;left:12px;right:12px;bottom:0;width:auto;height:2px}.side-bottom{margin:8px 0 0;padding:6px 0 0;border-top:1px solid var(--line);display:flex;gap:10px}.side-bottom .sidebar-link{justify-content:flex-start;width:auto;padding:3px 7px;min-height:26px}.side-note{display:none}.workspace{padding:0 13px 20px}.topbar{height:44px}.breadcrumbs{font-size:10px}.topbar .date{font-size:9px}.page-head{padding:20px 0 14px;flex-direction:column;gap:10px}.page-head h1{font-size:26px}.page-head p{font-size:11px}.hero-actions{justify-content:flex-start}.hero-actions .btn{font-size:11px;min-height:34px;padding:7px 10px}.quick-summary{grid-template-columns:repeat(5,1fr);margin-bottom:13px}.quick-item{padding:10px 6px;align-items:center;text-align:center;white-space:normal;font-size:10px}.quick-item span:last-child{line-height:1.4}.quick-num{font-size:20px}.quick-item .mini-dot{display:none}.filter-bar{padding:10px;gap:8px}.filter-bar .search-wrap{flex-basis:100%;max-width:100%}.filter-bar .controls{width:100%;justify-content:flex-start}.filter-bar .filter{width:100%}.filter-bar .filter button{flex:1}.filter-bar select{max-width:47%;flex:1}.panel-foot{padding:11px 12px}.table-scroll{max-width:100%;overflow-x:auto}.task-table{min-width:950px}.task-table thead th:first-child,.task-table tbody tr:not(.term-row):not(.empty-row) td:first-child{position:sticky;left:0;background:#fff;z-index:1;box-shadow:2px 0 4px #15333c09}.task-table .col-name{width:210px}.task-table thead th:first-child{background:#f7fbfa}.g-row{grid-template-columns:210px minmax(0,1fr)}.board{min-width:calc(210px + var(--months)*80px)}.overview-grid{gap:12px}.summary .card{padding:13px}.summary{gap:9px}}
-@media print{body{background:white}.app-shell{display:block}.sidebar,.topbar,.hero-actions,.filter-bar,.quick-summary,.edit-row,.footer,.toast{display:none!important}.workspace{max-width:none;padding:0}.page-head{padding:0 0 12px}.task-table{min-width:0;font-size:10px}.task-table th,.task-table td{font-size:9px;padding:8px 5px}.task-table .state-pill,.owner-pill{font-size:9px}.table-scroll,.scroll{overflow:visible;max-height:none}.task-table tr{break-inside:avoid}.task-table .term-row,.state-pill,.row-meter b{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
-</style>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WaveWatch | Research Timeline</title>
+  <style>
+    :root {
+      --ink: #15333c;
+      --muted: #667f84;
+      --teal: #087f80;
+      --deep: #07585d;
+      --bg: #f3f8f7;
+      --line: #e0eae8;
+      --white: #fff;
+      --done: #138b83;
+      --doing: #e5a43d;
+      --todo: #9caeb6;
+      --unknown: #b4d5d4;
+      --today: #df7655;
+      --shadow: 0 12px 32px #163b3b08
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.6 "Noto Sans Thai", "Leelawadee UI", Tahoma, Arial, sans-serif
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #55bcbf;
+      outline-offset: 3px
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav {
+      max-width: 1500px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 18px 4%;
+      justify-content: space-between
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.05
+    }
+
+    .brand strong {
+      color: var(--teal)
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1.9px;
+      margin-top: 6px;
+      font-weight: 700
+    }
+
+    .brand-icon {
+      width: 41px;
+      height: 41px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #e0f3f0;
+      color: var(--teal)
+    }
+
+    .brand-icon svg {
+      width: 25px
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 600;
+      color: var(--muted)
+    }
+
+    .links a {
+      padding: 9px 1px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap
+    }
+
+    .links a:hover,
+    .links .active {
+      color: var(--teal);
+      border-color: var(--teal)
+    }
+
+    main {
+      max-width: 1500px;
+      margin: auto;
+      padding: 32px 4% 50px
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 26px
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 1.9px;
+      text-transform: uppercase
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 4vw, 46px);
+      letter-spacing: -1.8px;
+      line-height: 1.13;
+      margin: 7px 0 9px
+    }
+
+    .hero h1 span {
+      color: var(--teal)
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid #d9e6e3;
+      background: white;
+      color: var(--deep);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      white-space: nowrap;
+      min-height: 40px
+    }
+
+    .btn:hover {
+      background: #eaf5f2
+    }
+
+    .btn.primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: white
+    }
+
+    .btn.primary:hover {
+      background: #086e70
+    }
+
+    .btn.icon {
+      width: 39px;
+      padding: 0
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px
+    }
+
+    .date {
+      text-align: right;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px
+    }
+
+    .date b {
+      color: var(--ink)
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: 1.35fr repeat(3, 1fr) 1.5fr;
+      gap: 12px;
+      margin-bottom: 22px
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 19px 18px;
+      box-shadow: var(--shadow);
+      min-width: 0
+    }
+
+    .card .lbl {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    .card .metric {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.8px;
+      margin: 8px 0 5px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .card .sub {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .card.total {
+      background: #e5f4f1;
+      border-color: #cae7e1
+    }
+
+    .card.total .metric {
+      color: var(--deep)
+    }
+
+    .indicator {
+      width: 9px;
+      height: 9px;
+      display: inline-block;
+      border-radius: 50%;
+      margin-right: 7px;
+      vertical-align: 1px;
+      background: var(--todo)
+    }
+
+    .indicator.done {
+      background: var(--done)
+    }
+
+    .indicator.doing {
+      background: var(--doing)
+    }
+
+    .indicator.unknown {
+      background: var(--unknown);
+      border: 1px solid #88b6b5
+    }
+
+    .meter {
+      height: 7px;
+      background: #d6e9e5;
+      border-radius: 8px;
+      margin: 12px 0 7px;
+      overflow: hidden
+    }
+
+    .meter i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--teal);
+      border-radius: 8px
+    }
+
+    .schedule-title {
+      font-weight: 700;
+      font-size: 13px
+    }
+
+    .date-range {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-weight: 800;
+      font-size: 13px
+    }
+
+    .date-range span {
+      color: #9ab0ae;
+      font-weight: 400
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      box-shadow: var(--shadow);
+      overflow: hidden
+    }
+
+    .panel-top {
+      padding: 20px 22px 16px;
+      display: flex;
+      gap: 15px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .panel-top h2 {
+      font-size: 23px;
+      letter-spacing: -.5px;
+      margin: 0 0 3px
+    }
+
+    .panel-top p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    .filter {
+      background: #f1f6f5;
+      border: 1px solid #e4edeb;
+      border-radius: 9px;
+      padding: 3px;
+      display: flex;
+      gap: 2px
+    }
+
+    .filter button {
+      border: 0;
+      color: var(--muted);
+      padding: 6px 12px;
+      background: transparent;
+      border-radius: 6px;
+      white-space: nowrap
+    }
+
+    .filter button.selected {
+      background: white;
+      color: var(--deep);
+      font-weight: 700;
+      box-shadow: 0 1px 4px #183b3b12
+    }
+
+    select,
+    input,
+    textarea {
+      color: var(--ink);
+      border: 1px solid #dae7e4;
+      border-radius: 8px;
+      padding: 8px 11px;
+      background: white;
+      min-width: 0
+    }
+
+    select {
+      max-width: 100%
+    }
+
+    .search {
+      width: 170px
+    }
+
+    .legend {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 0 22px 15px;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .legend .sample {
+      display: inline-block;
+      width: 20px;
+      height: 8px;
+      border-radius: 5px;
+      margin-right: 6px;
+      background: var(--unknown);
+      vertical-align: 1px
+    }
+
+    .sample.done {
+      background: var(--done)
+    }
+
+    .sample.doing {
+      background: var(--doing)
+    }
+
+    .sample.todo {
+      background: var(--todo)
+    }
+
+    .sample.unknown {
+      background: #e0efed;
+      border: 1px dashed #7eaaa8
+    }
+
+    .sample.today {
+      background: var(--today);
+      width: 3px;
+      height: 13px;
+      border-radius: 2px;
+      vertical-align: -2px
+    }
+
+    .legend .source {
+      margin-left: auto;
+      color: #78938e
+    }
+
+    .scroll {
+      overflow: auto;
+      max-height: 680px;
+      position: relative;
+      border-top: 1px solid var(--line);
+      scrollbar-color: #b2ceca #f6f9f8
+    }
+
+    .board {
+      min-width: calc(285px + var(--months)*89px)
+    }
+
+    .g-row {
+      display: grid;
+      grid-template-columns: 285px minmax(0, 1fr);
+      min-height: 52px
+    }
+
+    .task {
+      background: white;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      padding: 10px 13px 10px 18px;
+      position: sticky;
+      left: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      text-align: left;
+      color: var(--ink)
+    }
+
+    button.task {
+      border-top: 0;
+      border-left: 0;
+      width: 100%;
+      font-weight: 600
+    }
+
+    .task .n {
+      font-size: 11px;
+      font-weight: 700;
+      color: #829a99;
+      min-width: 22px
+    }
+
+    .task .label {
+      flex: 1;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+      font-size: 12px
+    }
+
+    .status {
+      font-weight: 700;
+      font-size: 10px;
+      padding: 4px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+      color: #5d7e7d;
+      background: #eaf3f1
+    }
+
+    .status.done {
+      color: #0c7468;
+      background: #e0f3ed
+    }
+
+    .status.doing {
+      color: #a56d15;
+      background: #fff1d7
+    }
+
+    .status.todo {
+      color: #637681;
+      background: #eef2f4
+    }
+
+    .axis {
+      display: grid;
+      grid-template-columns: repeat(var(--months), 1fr);
+      position: relative;
+      background: #f7faf9;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .g-head {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      min-height: 52px
+    }
+
+    .g-head .task {
+      background: #f7faf9;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted)
+    }
+
+    .month {
+      min-width: 0;
+      text-align: center;
+      border-right: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 0 0
+    }
+
+    .weeknums {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      font-size: 9px;
+      color: #9aadaa;
+      line-height: 1.5;
+      margin-top: 4px
+    }
+
+    .weeknums span {
+      border-right: 1px solid #e2ebe9
+    }
+
+    .weeknums span:last-child {
+      border: 0
+    }
+
+    .track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background-image: linear-gradient(to right, #edf2f1 1px, transparent 1px);
+      background-size: calc(100% / var(--weeks)) 100%;
+      border-bottom: 1px solid var(--line);
+      min-width: 0;
+      padding: 0 0;
+      isolation: isolate
+    }
+
+    .track:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(to right, transparent 0, transparent calc(100% / var(--months) - 1px), #cedfdb calc(100% / var(--months) - 1px), #cedfdb calc(100% / var(--months)));
+      pointer-events: none;
+      z-index: -1
+    }
+
+    .current-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: #dcefeb66;
+      pointer-events: none;
+      z-index: -1
+    }
+
+    .today-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--today);
+      z-index: 3;
+      pointer-events: none;
+      transform: translateX(-1px)
+    }
+
+    .today-tag {
+      position: absolute;
+      top: 1px;
+      left: 0;
+      transform: translateX(-50%);
+      border-radius: 4px;
+      background: var(--today);
+      color: white;
+      font-weight: 700;
+      font-size: 9px;
+      line-height: 1.4;
+      padding: 2px 5px;
+      white-space: nowrap
+    }
+
+    .bar {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 24px;
+      min-width: 3px;
+      border: 0;
+      border-radius: 6px;
+      padding: 0;
+      overflow: hidden;
+      background: #e0efed;
+      box-shadow: inset 0 0 0 1px #96bbbb;
+      display: flex;
+      align-items: center;
+      z-index: 2;
+      cursor: pointer
+    }
+
+    .bar.unknown {
+      border: 1px dashed #85aaa8;
+      box-shadow: none
+    }
+
+    .bar.done {
+      background: var(--done);
+      box-shadow: none
+    }
+
+    .bar.doing {
+      background: #fae8bf;
+      box-shadow: none
+    }
+
+    .bar.todo {
+      background: #dce5e9;
+      box-shadow: none
+    }
+
+    .bar .fill {
+      height: 100%;
+      background: var(--doing);
+      position: absolute;
+      left: 0;
+      top: 0;
+      border-radius: 6px
+    }
+
+    .bar .bartext {
+      position: relative;
+      font-size: 10px;
+      font-weight: 800;
+      color: #436461;
+      margin: auto;
+      white-space: nowrap;
+      line-height: 1;
+      z-index: 2
+    }
+
+    .bar.done .bartext {
+      color: white
+    }
+
+    .bar.doing .bartext {
+      color: #79500b
+    }
+
+    .bar.todo .bartext {
+      color: #637681
+    }
+
+    .bar:hover {
+      filter: brightness(.94)
+    }
+
+    .group {
+      min-height: 38px
+    }
+
+    .group .task,
+    .group .track {
+      background-color: #f0f7f5
+    }
+
+    .group .task {
+      color: var(--deep);
+      font-weight: 800;
+      font-size: 12px
+    }
+
+    .group-count {
+      margin-left: auto;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 10px
+    }
+
+    .group .track {
+      font-size: 10px;
+      color: #6a8a86;
+      padding-left: 12px
+    }
+
+    .g-row:hover:not(.group):not(.g-head) .task,
+    .g-row:hover:not(.group):not(.g-head) .track {
+      background-color: #f8fcfb
+    }
+
+    .empty {
+      padding: 35px;
+      text-align: center;
+      color: var(--muted)
+    }
+
+    .panel-foot {
+      padding: 11px 22px;
+      display: flex;
+      gap: 15px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 11px;
+      border-top: 1px solid var(--line)
+    }
+
+    .lower {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px
+    }
+
+    .lower .card h2 {
+      font-size: 18px;
+      margin: 0 0 14px
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: 14px
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e3f1ed;
+      color: var(--deep);
+      font-weight: 800
+    }
+
+    .person b {
+      display: block;
+      font-size: 13px
+    }
+
+    .person small {
+      display: block;
+      color: var(--muted)
+    }
+
+    .person .count {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 0 0
+    }
+
+    .milestone {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0
+    }
+
+    .milestone:last-child {
+      border: 0
+    }
+
+    .diamond {
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      background: #d5a053;
+      border-radius: 2px;
+      margin: 7px 4px 0;
+      flex: none
+    }
+
+    .milestone b {
+      display: block;
+      font-size: 12px
+    }
+
+    .milestone small {
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .milestone .when {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--deep);
+      white-space: nowrap
+    }
+
+    .footer {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center
+    }
+
+    dialog {
+      width: min(570px, calc(100% - 28px));
+      max-height: 92vh;
+      border: 0;
+      border-radius: 18px;
+      padding: 0;
+      box-shadow: 0 20px 90px #17393940;
+      color: var(--ink)
+    }
+
+    dialog::backdrop {
+      background: #12383d66;
+      backdrop-filter: blur(2px)
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 20px
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      display: grid;
+      gap: 14px
+    }
+
+    label {
+      display: grid;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 75px
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--line)
+    }
+
+    .modal-footer div {
+      display: flex;
+      gap: 8px
+    }
+
+    .error {
+      font-size: 12px;
+      color: #b63c30;
+      display: none
+    }
+
+    .delete {
+      color: #a94e45;
+      border-color: #ead6d3
+    }
+
+    .delete[hidden] {
+      display: none
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--deep);
+      color: white;
+      padding: 12px 17px;
+      border-radius: 9px;
+      box-shadow: var(--shadow);
+      z-index: 20;
+      display: none;
+      max-width: 90%
+    }
+
+    @media(max-width:1080px) {
+      .summary {
+        grid-template-columns: repeat(4, 1fr)
+      }
+
+      .summary .period {
+        grid-column: span 4;
+        display: grid;
+        grid-template-columns: .7fr 1fr 1.4fr;
+        gap: 10px;
+        align-items: center
+      }
+
+      .period .date-range,
+      .period .meter {
+        margin: 0
+      }
+
+      .summary .period .sub {
+        grid-column: 3
+      }
+
+      .panel-top {
+        align-items: flex-start
+      }
+
+      .hero {
+        align-items: flex-start
+      }
+
+      .links {
+        gap: 14px
+      }
+    }
+
+    @media(max-width:720px) {
+      .nav {
+        flex-wrap: wrap;
+        padding: 14px 5%;
+        gap: 8px
+      }
+
+      .brand {
+        font-size: 20px
+      }
+
+      .brand-icon {
+        width: 34px;
+        height: 34px
+      }
+
+      .links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px
+      }
+
+      .links a {
+        padding: 7px 0
+      }
+
+      main {
+        padding: 24px 4% 28px
+      }
+
+      .hero {
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 19px
+      }
+
+      .hero-actions {
+        justify-content: flex-start
+      }
+
+      .date {
+        text-align: left
+      }
+
+      .summary {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px
+      }
+
+      .card {
+        padding: 14px
+      }
+
+      .summary .period {
+        grid-column: span 2;
+        display: block
+      }
+
+      .period .date-range {
+        margin: 7px 0
+      }
+
+      .period .meter {
+        margin: 8px 0
+      }
+
+      .panel-top {
+        padding: 16px
+      }
+
+      .controls {
+        width: 100%;
+        gap: 6px
+      }
+
+      .filter {
+        width: 100%
+      }
+
+      .filter button {
+        flex: 1;
+        padding: 6px 4px
+      }
+
+      .search {
+        flex: 1;
+        width: 130px
+      }
+
+      .legend {
+        padding: 0 16px 12px;
+        gap: 9px
+      }
+
+      .legend .source {
+        width: 100%;
+        margin: 0
+      }
+
+      .board {
+        min-width: calc(220px + var(--months)*86px)
+      }
+
+      .g-row {
+        grid-template-columns: 220px minmax(0, 1fr)
+      }
+
+      .task {
+        padding: 9px 8px;
+        gap: 4px
+      }
+
+      .task .label {
+        font-size: 11px
+      }
+
+      .status {
+        font-size: 9px;
+        padding: 3px 4px
+      }
+
+      .lower {
+        grid-template-columns: 1fr
+      }
+
+      .panel-foot {
+        padding: 10px 16px
+      }
+
+      .modal-body,
+      .modal-header,
+      .modal-footer {
+        padding: 15px
+      }
+
+      .fields {
+        gap: 8px
+      }
+    }
+
+    @media print {
+      body {
+        background: white
+      }
+
+      .nav .links,
+      .hero-actions,
+      .controls,
+      .panel-foot button,
+      .toast {
+        display: none !important
+      }
+
+      main {
+        padding: 0
+      }
+
+      .summary {
+        grid-template-columns: repeat(5, 1fr)
+      }
+
+      .summary .period {
+        display: block;
+        grid-column: auto
+      }
+
+      .scroll {
+        overflow: visible;
+        max-height: none
+      }
+
+      .board {
+        min-width: 0 !important
+      }
+
+      .g-row {
+        grid-template-columns: 235px minmax(0, 1fr)
+      }
+
+      .task,
+      .g-head {
+        position: relative
+      }
+
+      .bar,
+      .today-line,
+      .current-band {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact
+      }
+
+      .lower {
+        break-inside: avoid
+      }
+
+      .card,
+      .panel {
+        box-shadow: none
+      }
+
+      .g-row {
+        break-inside: avoid
+      }
+    }
+
+    /* WaveWatch progress workspace */
+    :root {
+      --ink: #193a43;
+      --muted: #647d82;
+      --teal: #097f83;
+      --deep: #075a60;
+      --bg: #f1f6f6;
+      --line: #e1ebeb;
+      --shadow: 0 7px 22px #203d3e06
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap
+    }
+
+    body {
+      font-size: 14px;
+      line-height: 1.55
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 244px minmax(0, 1fr)
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 33px 19px 23px;
+      border-right: 1px solid var(--line);
+      overflow: auto
+    }
+
+    .side-brand {
+      padding: 0 9px 29px
+    }
+
+    .side-brand .brand {
+      font-size: 25px;
+      gap: 9px
+    }
+
+    .side-brand .brand-icon {
+      width: 37px;
+      height: 37px;
+      border-radius: 11px
+    }
+
+    .side-brand .brand small {
+      font-size: 8px;
+      letter-spacing: 1.4px
+    }
+
+    .side-brand p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 9px 0 0 46px;
+      white-space: nowrap
+    }
+
+    .side-label {
+      font-size: 11px;
+      color: #7d9295;
+      padding: 0 11px 9px;
+      font-weight: 600
+    }
+
+    .sidebar-nav {
+      display: grid;
+      gap: 5px
+    }
+
+    .sidebar-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      min-height: 45px;
+      width: 100%;
+      border: 0;
+      background: none;
+      color: #4b696f;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 9px;
+      padding: 11px;
+      text-decoration: none
+    }
+
+    .sidebar-link svg {
+      width: 19px;
+      height: 19px;
+      flex: none
+    }
+
+    .sidebar-link:hover {
+      background: #edf6f5;
+      color: var(--teal)
+    }
+
+    .sidebar-link[aria-current="page"] {
+      background: #e2f2f1;
+      color: #086f73;
+      font-weight: 800
+    }
+
+    .sidebar-link[aria-current="page"]:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--teal)
+    }
+
+    .side-bottom {
+      margin-top: auto;
+      display: grid;
+      gap: 4px;
+      padding-top: 30px
+    }
+
+    .side-note {
+      font-size: 11px;
+      color: #6e8788;
+      margin: auto 9px 0;
+      padding: 17px 0 0;
+      border-top: 1px solid var(--line);
+      line-height: 1.8
+    }
+
+    .side-note {
+      margin-top: auto;
+    }
+
+    .local-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a18a;
+      margin-right: 4px
+    }
+
+    .workspace {
+      width: 100%;
+      max-width: 1740px;
+      min-width: 0;
+      padding: 0 32px 28px;
+      margin: 0 auto
+    }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      gap: 12px
+    }
+
+    .breadcrumbs {
+      font-size: 12px;
+      color: #7d9699;
+      white-space: nowrap
+    }
+
+    .breadcrumbs span {
+      padding: 0 8px;
+      color: #c0d0d0
+    }
+
+    .breadcrumbs strong {
+      color: #28575c
+    }
+
+    .topbar .date {
+      font-size: 11px;
+      margin: 0;
+      white-space: nowrap
+    }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 27px 0 22px
+    }
+
+    .page-head h1 {
+      font-size: 31px;
+      line-height: 1.28;
+      margin: 0 0 5px;
+      letter-spacing: -.6px
+    }
+
+    .page-head p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0
+    }
+
+    .hero-actions .btn {
+      font-size: 12px
+    }
+
+    .btn {
+      border-radius: 8px;
+      font-weight: 650;
+      min-height: 39px
+    }
+
+    .btn svg {
+      flex: none
+    }
+
+    .btn.primary {
+      background: #087e81
+    }
+
+    .view {
+      min-width: 0
+    }
+
+    .quick-summary {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden
+    }
+
+    .quick-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 17px 19px;
+      color: #587378;
+      font-size: 12px;
+      white-space: nowrap;
+      min-width: 0
+    }
+
+    .quick-item+.quick-item {
+      border-left: 1px solid var(--line)
+    }
+
+    .quick-num {
+      font-size: 25px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -.7px;
+      color: var(--ink)
+    }
+
+    .done-text {
+      color: #138378
+    }
+
+    .doing-text {
+      color: #b17a13
+    }
+
+    .muted-text {
+      color: #86999c
+    }
+
+    .mini-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #9caeb6;
+      margin-right: 4px;
+      vertical-align: 2px
+    }
+
+    .mini-dot.done {
+      background: #1a9b78
+    }
+
+    .mini-dot.doing {
+      background: #d49424
+    }
+
+    .mini-dot.unknown {
+      background: #a0b7ba
+    }
+
+    .task-panel {
+      border-radius: 13px;
+      box-shadow: var(--shadow)
+    }
+
+    .filter-bar {
+      padding: 15px 17px;
+      border-bottom: 1px solid var(--line);
+      align-items: center
+    }
+
+    .filter-bar .controls {
+      gap: 8px;
+      justify-content: flex-end
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1;
+      max-width: 290px;
+      min-width: 155px
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      width: 17px;
+      height: 17px;
+      color: #7b9397;
+      pointer-events: none
+    }
+
+    .search-wrap .search {
+      padding-left: 36px;
+      width: 100%;
+      font-size: 12px;
+      height: 39px;
+      background: #f9fbfb;
+      border-color: #e0ebeb
+    }
+
+    .filter-bar .filter {
+      border-radius: 7px
+    }
+
+    .filter-bar .filter button {
+      font-size: 11px;
+      padding: 6px 9px
+    }
+
+    .filter-bar select {
+      font-size: 12px;
+      height: 39px;
+      padding: 7px 10px;
+      max-width: 150px
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      scrollbar-color: #b5cccb #f6fafa
+    }
+
+    .task-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      min-width: 1000px;
+      font-size: 12px
+    }
+
+    .col-name {
+      width: 24%
+    }
+
+    .col-term {
+      width: 9%
+    }
+
+    .col-owner {
+      width: 12%
+    }
+
+    .col-date {
+      width: 10%
+    }
+
+    .col-duration {
+      width: 8%
+    }
+
+    .col-status {
+      width: 11%
+    }
+
+    .col-progress {
+      width: 13%
+    }
+
+    .col-edit {
+      width: 3%
+    }
+
+    .task-table th {
+      text-align: left;
+      color: #607b80;
+      font-size: 11px;
+      font-weight: 650;
+      padding: 13px 10px;
+      border-bottom: 1px solid var(--line);
+      background: #f7fbfa;
+      white-space: nowrap
+    }
+
+    .task-table th:first-child,
+    .task-table td:first-child {
+      padding-left: 19px
+    }
+
+    .task-table td {
+      vertical-align: middle;
+      padding: 13px 10px;
+      border-bottom: 1px solid #e8efee;
+      overflow-wrap: anywhere;
+      color: #41616a;
+      line-height: 1.5
+    }
+
+    .task-table tr:last-child td {
+      border-bottom: 0
+    }
+
+    .task-table tbody tr:hover {
+      background: #f5fbfa
+    }
+
+    .task-table .term-row td {
+      padding: 8px 19px;
+      background: #eaf3f2;
+      color: #387075;
+      font-weight: 750;
+      font-size: 11px;
+      letter-spacing: .1px
+    }
+
+    .task-table .term-row .small-count {
+      margin-left: 9px;
+      color: #769498;
+      font-weight: 500
+    }
+
+    .task-name {
+      border: 0;
+      background: none;
+      text-align: left;
+      padding: 0;
+      font: inherit;
+      font-weight: 650;
+      color: #153d46;
+      display: block;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      width: 100%
+    }
+
+    .task-name:hover {
+      color: var(--teal);
+      text-decoration: underline;
+      text-underline-offset: 3px
+    }
+
+    .task-table .nowrap {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums
+    }
+
+    .owner-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      background: #f1f6f5;
+      color: #55767a;
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    .owner-pill.unassigned {
+      color: #8fa1a3;
+      background: transparent;
+      padding-left: 0
+    }
+
+    .state-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 18px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap
+    }
+
+    .state-pill:before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex: none;
+      border-radius: 50%;
+      background: currentColor
+    }
+
+    .state-pill.done {
+      color: #177954;
+      background: #ddf4e8
+    }
+
+    .state-pill.doing {
+      color: #a06d13;
+      background: #fff0ce
+    }
+
+    .state-pill.todo {
+      color: #687c8a;
+      background: #e9edf0
+    }
+
+    .state-pill.unknown {
+      color: #6b888b;
+      background: #eef4f4
+    }
+
+    .row-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0
+    }
+
+    .row-meter {
+      flex: 1;
+      height: 6px;
+      background: #e4edec;
+      border-radius: 9px;
+      overflow: hidden;
+      min-width: 34px
+    }
+
+    .row-meter b {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #09958d, #3c9db8);
+      border-radius: 9px
+    }
+
+    .row-meter.doing b {
+      background: #d7a23e
+    }
+
+    .row-progress span {
+      min-width: 32px;
+      text-align: right;
+      color: #587479;
+      font-variant-numeric: tabular-nums;
+      font-size: 11px
+    }
+
+    .row-progress.unknown .row-meter {
+      background: #eaf0f0
+    }
+
+    .row-progress.unknown span {
+      color: #91a1a2
+    }
+
+    .edit-row {
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      color: #789398;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      padding: 0
+    }
+
+    .edit-row:hover {
+      color: var(--teal);
+      background: #e6f2f0
+    }
+
+    .edit-row svg {
+      width: 16px;
+      height: 16px
+    }
+
+    .panel-foot {
+      font-size: 11px;
+      padding: 13px 19px;
+      background: #fff
+    }
+
+    .empty-row td {
+      text-align: center;
+      padding: 40px !important;
+      color: var(--muted)
+    }
+
+    #ganttView .legend {
+      padding: 14px 17px 12px
+    }
+
+    .scroll {
+      max-height: 70vh
+    }
+
+    .board {
+      min-width: calc(270px + var(--months)*80px)
+    }
+
+    .g-row {
+      grid-template-columns: 270px minmax(0, 1fr)
+    }
+
+    .g-head {
+      min-height: 60px
+    }
+
+    .g-head .axis {
+      padding-top: 6px
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px
+    }
+
+    .overview-grid h2 {
+      font-size: 17px;
+      margin: 0 0 13px
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px
+    }
+
+    .card-heading h2 {
+      margin: 0
+    }
+
+    .text-button {
+      background: none;
+      border: 0;
+      font-size: 12px;
+      color: var(--teal);
+      font-weight: 650;
+      padding: 4px
+    }
+
+    .text-button:hover {
+      text-decoration: underline
+    }
+
+    .upcoming-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      width: 100%
+    }
+
+    .upcoming-row:last-child {
+      border-bottom: 0
+    }
+
+    .upcoming-row .task-name {
+      font-size: 13px
+    }
+
+    .upcoming-row small {
+      color: var(--muted);
+      font-size: 11px;
+      display: block;
+      margin-top: 3px
+    }
+
+    .term-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .term-item:last-child {
+      border-bottom: 0
+    }
+
+    .term-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .term-detail {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    @media(max-width:1350px) {
+      .workspace {
+        padding: 0 24px 25px
+      }
+
+      .app-shell {
+        grid-template-columns: 220px minmax(0, 1fr)
+      }
+
+      .sidebar {
+        padding-left: 14px;
+        padding-right: 14px
+      }
+
+      .quick-item {
+        padding: 14px 12px;
+        gap: 8px
+      }
+
+      .quick-num {
+        font-size: 23px
+      }
+
+      .filter-bar .controls {
+        justify-content: flex-start
+      }
+
+      .filter-bar .search-wrap {
+        max-width: 100%
+      }
+
+      .task-table {
+        min-width: 960px
+      }
+
+      .task-table th,
+      .task-table td {
+        padding-left: 8px;
+        padding-right: 8px
+      }
+
+      .task-table th:first-child,
+      .task-table td:first-child {
+        padding-left: 15px
+      }
+    }
+
+    @media(max-width:1120px) {
+      .quick-summary {
+        grid-template-columns: repeat(5, 1fr)
+      }
+
+      .quick-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px
+      }
+
+      .summary {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .summary .period {
+        grid-column: span 2;
+        display: block
+      }
+
+      .summary .period .date-range,
+      .summary .period .meter {
+        margin: 8px 0
+      }
+
+      .overview-grid {
+        grid-template-columns: 1fr
+      }
+
+      .page-head {
+        align-items: flex-start
+      }
+
+      .hero-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end
+      }
+
+      .topbar .date {
+        white-space: normal;
+        text-align: right
+      }
+    }
+
+    @media(max-width:760px) {
+      .app-shell {
+        display: block
+      }
+
+      .sidebar {
+        height: auto;
+        position: static;
+        padding: 14px 14px 9px;
+        border-bottom: 1px solid var(--line);
+        border-right: 0;
+        overflow: visible
+      }
+
+      .side-brand {
+        padding: 0 2px 11px
+      }
+
+      .side-brand p {
+        display: none
+      }
+
+      .side-brand .brand {
+        font-size: 21px
+      }
+
+      .side-brand .brand-icon {
+        width: 33px;
+        height: 33px
+      }
+
+      .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px
+      }
+
+      .side-label {
+        display: none
+      }
+
+      .sidebar-link {
+        font-size: 10px;
+        gap: 5px;
+        justify-content: center;
+        min-height: 40px;
+        padding: 7px 2px;
+        flex-wrap: wrap
+      }
+
+      .sidebar-link svg {
+        width: 15px;
+        height: 15px
+      }
+
+      .sidebar-link[aria-current="page"]:before {
+        top: auto;
+        left: 12px;
+        right: 12px;
+        bottom: 0;
+        width: auto;
+        height: 2px
+      }
+
+      .side-bottom {
+        margin: 8px 0 0;
+        padding: 6px 0 0;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 10px
+      }
+
+      .side-bottom .sidebar-link {
+        justify-content: flex-start;
+        width: auto;
+        padding: 3px 7px;
+        min-height: 26px
+      }
+
+      .side-note {
+        display: none
+      }
+
+      .workspace {
+        padding: 0 13px 20px
+      }
+
+      .topbar {
+        height: 44px
+      }
+
+      .breadcrumbs {
+        font-size: 10px
+      }
+
+      .topbar .date {
+        font-size: 9px
+      }
+
+      .page-head {
+        padding: 20px 0 14px;
+        flex-direction: column;
+        gap: 10px
+      }
+
+      .page-head h1 {
+        font-size: 26px
+      }
+
+      .page-head p {
+        font-size: 11px
+      }
+
+      .hero-actions {
+        justify-content: flex-start
+      }
+
+      .hero-actions .btn {
+        font-size: 11px;
+        min-height: 34px;
+        padding: 7px 10px
+      }
+
+      .quick-summary {
+        grid-template-columns: repeat(5, 1fr);
+        margin-bottom: 13px
+      }
+
+      .quick-item {
+        padding: 10px 6px;
+        align-items: center;
+        text-align: center;
+        white-space: normal;
+        font-size: 10px
+      }
+
+      .quick-item span:last-child {
+        line-height: 1.4
+      }
+
+      .quick-num {
+        font-size: 20px
+      }
+
+      .quick-item .mini-dot {
+        display: none
+      }
+
+      .filter-bar {
+        padding: 10px;
+        gap: 8px
+      }
+
+      .filter-bar .search-wrap {
+        flex-basis: 100%;
+        max-width: 100%
+      }
+
+      .filter-bar .controls {
+        width: 100%;
+        justify-content: flex-start
+      }
+
+      .filter-bar .filter {
+        width: 100%
+      }
+
+      .filter-bar .filter button {
+        flex: 1
+      }
+
+      .filter-bar select {
+        max-width: 47%;
+        flex: 1
+      }
+
+      .panel-foot {
+        padding: 11px 12px
+      }
+
+      .table-scroll {
+        max-width: 100%;
+        overflow-x: auto
+      }
+
+      .task-table {
+        min-width: 950px
+      }
+
+      .task-table thead th:first-child,
+      .task-table tbody tr:not(.term-row):not(.empty-row) td:first-child {
+        position: sticky;
+        left: 0;
+        background: #fff;
+        z-index: 1;
+        box-shadow: 2px 0 4px #15333c09
+      }
+
+      .task-table .col-name {
+        width: 210px
+      }
+
+      .task-table thead th:first-child {
+        background: #f7fbfa
+      }
+
+      .g-row {
+        grid-template-columns: 210px minmax(0, 1fr)
+      }
+
+      .board {
+        min-width: calc(210px + var(--months)*80px)
+      }
+
+      .overview-grid {
+        gap: 12px
+      }
+
+      .summary .card {
+        padding: 13px
+      }
+
+      .summary {
+        gap: 9px
+      }
+    }
+
+    @media print {
+      body {
+        background: white
+      }
+
+      .app-shell {
+        display: block
+      }
+
+      .sidebar,
+      .topbar,
+      .hero-actions,
+      .filter-bar,
+      .quick-summary,
+      .edit-row,
+      .footer,
+      .toast {
+        display: none !important
+      }
+
+      .workspace {
+        max-width: none;
+        padding: 0
+      }
+
+      .page-head {
+        padding: 0 0 12px
+      }
+
+      .task-table {
+        min-width: 0;
+        font-size: 10px
+      }
+
+      .task-table th,
+      .task-table td {
+        font-size: 9px;
+        padding: 8px 5px
+      }
+
+      .task-table .state-pill,
+      .owner-pill {
+        font-size: 9px
+      }
+
+      .table-scroll,
+      .scroll {
+        overflow: visible;
+        max-height: none
+      }
+
+      .task-table tr {
+        break-inside: avoid
+      }
+
+      .task-table .term-row,
+      .state-pill,
+      .row-meter b {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact
+      }
+
+      .sidebar .side-note {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        bottom: 23px;
+        margin: 0;
+      }
+    }
+    /* ปรับข้อความใต้ WaveWatch */
+.side-brand .brand small {
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.3;
+    color: var(--muted);
+}
+
+/* จัดปุ่มหน้าหลักและ Wave Monitoring ไว้ด้านล่าง */
+@media (min-width: 761px) {
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    .side-bottom {
+        margin-top: auto;
+        padding-top: 16px;
+        flex-shrink: 0;
+    }
+
+    .side-brand,
+    .sidebar-nav {
+        flex-shrink: 0;
+    }
+}
+  </style>
 </head>
 
 <body>
-<div class="app-shell">
-  <aside class="sidebar">
-    <div class="side-brand"><a class="brand" id="brandHome" href="./"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 12c8 0 8-6 16-6s8 6 16 6M4 22c8 0 8-6 16-6s8 6 16 6M4 32c8 0 8-6 16-6s8 6 16 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span>Wave<strong>Watch</strong><small></span></a><p>Project progress dashboard</p></div></small>
-    <nav class="sidebar-nav" aria-label="เมนูติดตามแผนงาน">
-      <div class="side-label">แผนงานโครงงาน</div>
-      <button type="button" class="sidebar-link" data-view="overview" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>ภาพรวม</span></button><button type="button" class="sidebar-link" data-view="gantt" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v17h17M8 7h9M11 12h10M8 17h6"/></svg><span>Gantt Chart</span></button><button type="button" class="sidebar-link" data-view="team" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 4v2"/></svg><span>รายส่วน &amp; ทีม</span></button><button type="button" class="sidebar-link" data-view="list" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 2 2 3-4M11 6h10M3 12l2 2 3-4M11 12h10M3 18l2 2 3-4M11 18h10"/></svg><span>รายการงาน</span></button>
-    </nav>
-    <div class="side-bottom">
-      <a class="sidebar-link" id="homeLink" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></svg><span>หน้าหลักโครงงาน</span></a>
-      <a class="sidebar-link" id="waveLink" href="../projectwave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3 0 3-5 6-5s3 5 6 5 3-5 6-5M3 19c3 0 3-5 6-5s3 5 6 5 3-5 6-5"/></svg><span>Wave Monitoring</span></a>
-      <div class="side-note"><span class="local-dot"></span> จัดเก็บข้อมูลในเครื่องนี้<br><small id="lastSaved">ยังไม่มีการแก้ไขข้อมูล</small></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <a class="brand" id="brandHome" href="../index.html">
+
+            <span class="brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                    <path
+                        d="M4 12c8 0 8-6 16-6s8 6 16 6
+                          M4 22c8 0 8-6 16-6s8 6 16 6
+                          M4 32c8 0 8-6 16-6s8 6 16 6"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"/>
+                </svg>
+            </span>
+
+            <span>
+                Wave<strong>Watch</strong>
+                <small>Project progress</small>
+            </span>
+
+        </a>
     </div>
-  </aside>
-  <main class="workspace">
-    <div class="topbar">
-      <div class="breadcrumbs">WaveWatch <span>/</span> <strong id="crumb">รายการงาน</strong></div>
-      <div id="clock" class="date"></div>
-    </div>
-    <section class="page-head">
-      <div><h1 id="pageTitle">รายการงาน</h1><p id="pageDesc">ติดตามระยะเวลา ผู้รับผิดชอบ และความคืบหน้าของแต่ละงาน</p></div>
-      <div class="hero-actions">
-        <button type="button" class="btn" id="exportCsv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg> CSV</button>
-        <button type="button" class="btn" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H4V9h16v8h-2M6 14h12v7H6z"/></svg> พิมพ์</button>
-        <button type="button" class="btn primary" id="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> เพิ่มงาน</button>
+      <nav class="sidebar-nav" aria-label="เมนูติดตามแผนงาน">
+        <div class="side-label">แผนงานโครงงาน</div>
+        <button type="button" class="sidebar-link" data-view="overview" aria-current="false"><svg viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg><span>ภาพรวม</span></button><button type="button" class="sidebar-link" data-view="gantt"
+          aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 3v17h17M8 7h9M11 12h10M8 17h6" />
+          </svg><span>Gantt Chart</span></button><button type="button" class="sidebar-link" data-view="list"
+          aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 6 2 2 3-4M11 6h10M3 12l2 2 3-4M11 12h10M3 18l2 2 3-4M11 18h10" />
+          </svg><span>รายการงาน</span></button>
+      </nav>
+      <div class="side-bottom">
+        <a class="sidebar-link" id="homeLink" href="../index.html"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6" />
+          </svg><span>หน้าหลักโครงงาน</span></a>
+        <a class="sidebar-link" id="waveLink" href="../projectwave"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12c3 0 3-5 6-5s3 5 6 5 3-5 6-5M3 19c3 0 3-5 6-5s3 5 6 5 3-5 6-5" />
+          </svg><span>Wave Monitoring</span></a>
+        
       </div>
-    </section>
-    <section id="overviewView" class="view" hidden>
-      <section class="summary" aria-label="สรุปความคืบหน้า">
-    <article class="card total"><div class="lbl">ความคืบหน้ารวม</div><div class="metric" id="overall">—</div><div class="meter"><i id="overallBar"></i></div><div class="sub" id="overallNote">ยังไม่ได้ระบุความคืบหน้า</div></article>
-    <article class="card"><div class="lbl"><i class="indicator done"></i>เสร็จแล้ว</div><div class="metric" id="completed">0</div><div class="sub">งานที่เสร็จ 100%</div></article>
-    <article class="card"><div class="lbl"><i class="indicator doing"></i>กำลังดำเนินการ</div><div class="metric" id="inProgress">0</div><div class="sub">งานที่เริ่มแล้ว</div></article>
-    <article class="card"><div class="lbl"><i class="indicator"></i>ยังไม่เริ่ม / ไม่ระบุ</div><div class="metric" id="pending">15</div><div class="sub" id="pendingNote">ยังไม่ได้ระบุ 15 งาน</div></article>
-    <article class="card period"><div class="schedule-title">ระยะเวลาโครงงาน</div><div class="date-range"><b id="periodStart">1 มิ.ย. 69</b><span>→</span><b id="periodEnd">31 มี.ค. 70</b></div><div class="meter"><i id="timeBar"></i></div><div class="sub" id="timeNote"></div></article>
-  </section>
-      <div class="overview-grid">
-        <article class="card"><div class="card-heading"><h2>งานตามช่วงเวลา</h2><button type="button" class="text-button" data-go="list">ดูรายการทั้งหมด →</button></div><div id="upcoming"></div><p class="note">แสดงงานตามวันเริ่ม–สิ้นสุดในแผน ไม่ใช่วันนัดจริง</p></article>
-        <article class="card"><h2>กำหนดการสำคัญ</h2><div id="milestones"></div><p class="note">วันที่เป็นช่วงตามแผนตั้งต้น ไม่ใช่การยืนยันวันนัดจริง สามารถแก้ไขได้จากตาราง</p></article>
+    </aside>
+    <main class="workspace">
+      <div class="topbar">
+        <div class="breadcrumbs">WaveWatch <span>/</span> <strong id="crumb">รายการงาน</strong></div>
+        <div id="clock" class="date"></div>
       </div>
-    </section>
-    <section id="workView" class="view">
-      <div class="quick-summary" id="taskSummary" aria-label="สรุปจำนวนงาน">
-        <div class="quick-item"><span class="quick-num" id="qAll">15</span><span>งานทั้งหมด</span></div>
-        <div class="quick-item"><span class="quick-num done-text" id="qDone">0</span><span><i class="mini-dot done"></i>เสร็จแล้ว</span></div>
-        <div class="quick-item"><span class="quick-num doing-text" id="qDoing">0</span><span><i class="mini-dot doing"></i>กำลังทำ</span></div>
-        <div class="quick-item"><span class="quick-num" id="qTodo">0</span><span><i class="mini-dot todo"></i>ยังไม่เริ่ม</span></div>
-        <div class="quick-item"><span class="quick-num muted-text" id="qUnknown">15</span><span><i class="mini-dot unknown"></i>ไม่ระบุ</span></div>
-      </div>
-      <section class="panel task-panel" id="timeline">
-        <div class="panel-top filter-bar">
-          <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" class="search" type="search" placeholder="ค้นหางาน..." aria-label="ค้นหางาน"></div>
-          <div class="controls">
-            <div class="filter" role="group" aria-label="เลือกภาคเรียน"><button type="button" data-term="all" class="selected" aria-pressed="true">ทุกภาคเรียน</button><button type="button" data-term="1" aria-pressed="false">เทอม 1</button><button type="button" data-term="2" aria-pressed="false">เทอม 2</button></div>
-            <select id="ownerFilter" aria-label="กรองผู้รับผิดชอบ"><option value="all">ทุกผู้รับผิดชอบ</option><option value="1">พรพรรณ</option><option value="2">ไอวรินทร์</option><option value="both">ทั้งสองคน</option><option value="">ยังไม่ระบุ</option></select>
-            <select id="statusFilter" aria-label="กรองสถานะ"><option value="all">ทุกสถานะ</option><option value="done">เสร็จแล้ว</option><option value="doing">กำลังทำ</option><option value="todo">ยังไม่เริ่ม</option><option value="unknown">ไม่ระบุสถานะ</option></select>
-            <button type="button" class="btn" id="todayBtn" hidden>วันนี้</button>
-          </div>
+      <section class="page-head">
+        <div>
+          <h1 id="pageTitle">รายการงาน</h1>
+          <p id="pageDesc">ติดตามระยะเวลา ผู้รับผิดชอบ และความคืบหน้าของแต่ละงาน</p>
         </div>
-        <div id="tableView">
-          <div class="table-scroll">
-            <table class="task-table">
-              <colgroup><col class="col-name"><col class="col-term"><col class="col-owner"><col class="col-date"><col class="col-date"><col class="col-duration"><col class="col-status"><col class="col-progress"><col class="col-edit"></colgroup>
-              <thead><tr><th scope="col">งาน</th><th scope="col">ส่วน</th><th scope="col">ผู้รับผิดชอบ</th><th scope="col">เริ่ม</th><th scope="col">สิ้นสุด</th><th scope="col">ระยะเวลา</th><th scope="col">สถานะ</th><th scope="col">ความคืบหน้า</th><th scope="col"><span class="sr-only">แก้ไข</span></th></tr></thead>
-              <tbody id="taskRows"></tbody>
-            </table>
-          </div>
+        <div class="hero-actions">
+          <button type="button" class="btn" id="exportCsv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5" />
+            </svg> CSV</button>
+          <button type="button" class="btn" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9V3h12v6M6 17H4V9h16v8h-2M6 14h12v7H6z" />
+            </svg> พิมพ์</button>
+          <button type="button" class="btn primary" id="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg> เพิ่มงาน</button>
         </div>
-        <div id="ganttView" hidden>
-          <div class="legend"><span><i class="sample done"></i>เสร็จแล้ว</span><span><i class="sample doing"></i>กำลังทำ</span><span><i class="sample todo"></i>ยังไม่เริ่ม</span><span><i class="sample unknown"></i>ยังไม่ระบุ</span><span><i class="sample today"></i>วันนี้</span><span class="source">แผนตั้งต้น: เล่มเค้าโครง หน้า 56–58</span></div>
-          <div class="scroll" id="scroll"><div class="board" id="board"></div></div>
-        </div>
-        <div class="panel-foot"><span id="visibleCount">แสดง 15 จาก 15 งาน</span><span id="viewHint">คลิกชื่องานหรือปุ่มแก้ไขเพื่ออัปเดตข้อมูล</span></div>
       </section>
-    </section>
-    <section id="teamView" class="view" hidden>
-      <div class="overview-grid"><article class="card"><h2>ทีมวิจัย</h2>
-      <div class="person"><div class="avatar">พพ</div><div><b>นางสาวพรพรรณ พัวตนะ</b><small>ผู้จัดทำโครงงาน</small></div><div class="count" id="member1Count"></div></div>
-      <div class="person"><div class="avatar">อช</div><div><b>นางสาวไอวรินทร์ ชื่นแสน</b><small>ผู้จัดทำโครงงาน</small></div><div class="count" id="member2Count"></div></div>
-      <div class="person"><div class="avatar">พว</div><div><b>ดร.พิชญา วิรัชโชติเสถียร</b><small>อาจารย์ที่ปรึกษา</small></div></div>
-      <p class="note">เลือกผู้รับผิดชอบในรายละเอียดงานเพื่อแสดงจำนวนงานของสมาชิก</p>
-    </article><article class="card"><h2>ความคืบหน้ารายภาคเรียน</h2><div id="termBreakdown"></div><p class="note">คำนวณค่าเฉลี่ยจากงานที่ระบุความคืบหน้าแล้วเท่านั้น</p></article></div>
-    </section>
-    <footer class="footer">WaveWatch · Department of Statistics, Faculty of Science, Khon Kaen University</footer>
-  </main>
-</div>
-<dialog id="editor">
-  <form id="editForm">
-    <div class="modal-header"><h2 id="editorTitle">รายละเอียดงาน</h2><button type="button" class="btn icon" id="closeEdit" aria-label="ปิด">✕</button></div>
-    <div class="modal-body">
-      <label>ชื่องาน<input id="taskName" required maxlength="150"></label>
-      <div class="fields"><label>ภาคเรียน<select id="taskTerm"><option value="1">ภาคเรียน 1</option><option value="2">ภาคเรียน 2</option></select></label><label>ผู้รับผิดชอบ<select id="taskOwner"><option value="">ยังไม่ระบุ</option><option value="1">พรพรรณ</option><option value="2">ไอวรินทร์</option><option value="both">ทั้งสองคน</option></select></label></div>
-      <div class="fields"><label>วันที่เริ่ม<input type="date" id="taskStart" required></label><label>วันที่สิ้นสุด<input type="date" id="taskEnd" required></label></div>
-      <div class="fields"><label>สถานะ<select id="taskStatus"><option value="unknown">ยังไม่ระบุ</option><option value="todo">ยังไม่เริ่ม</option><option value="doing">กำลังดำเนินการ</option><option value="done">เสร็จแล้ว</option></select></label><label>ความคืบหน้า (%)<input type="number" id="taskProgress" min="0" max="100" step="1" placeholder="ยังไม่ระบุ"></label></div>
-      <label>รายละเอียดเพิ่มเติม<textarea id="taskNotes" maxlength="1000"></textarea></label>
-      <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="taskMilestone"> กำหนดการสำคัญ / Milestone</label>
-      <div id="error" class="error" role="alert"></div>
-    </div>
-    <div class="modal-footer"><button type="button" class="btn delete" id="deleteTask" hidden>ลบงาน</button><div style="margin-left:auto"><button type="button" class="btn" id="cancelEdit">ยกเลิก</button><button class="btn primary" type="submit">บันทึก</button></div></div>
-  </form>
-</dialog>
-<div id="toast" class="toast" role="status"></div>
-<script>
+      <section id="overviewView" class="view" hidden>
+        <section class="summary" aria-label="สรุปความคืบหน้า">
+          <article class="card total">
+            <div class="lbl">ความคืบหน้ารวม</div>
+            <div class="metric" id="overall">—</div>
+            <div class="meter"><i id="overallBar"></i></div>
+            <div class="sub" id="overallNote">ยังไม่ได้ระบุความคืบหน้า</div>
+          </article>
+          <article class="card">
+            <div class="lbl"><i class="indicator done"></i>เสร็จแล้ว</div>
+            <div class="metric" id="completed">0</div>
+            <div class="sub">งานที่เสร็จ 100%</div>
+          </article>
+          <article class="card">
+            <div class="lbl"><i class="indicator doing"></i>กำลังดำเนินการ</div>
+            <div class="metric" id="inProgress">0</div>
+            <div class="sub">งานที่เริ่มแล้ว</div>
+          </article>
+          <article class="card">
+            <div class="lbl"><i class="indicator"></i>ยังไม่เริ่ม / ไม่ระบุ</div>
+            <div class="metric" id="pending">15</div>
+            <div class="sub" id="pendingNote">ยังไม่ได้ระบุ 15 งาน</div>
+          </article>
+          <article class="card period">
+            <div class="schedule-title">ระยะเวลาโครงงาน</div>
+            <div class="date-range"><b id="periodStart">1 มิ.ย. 69</b><span>→</span><b id="periodEnd">31 มี.ค. 70</b>
+            </div>
+            <div class="meter"><i id="timeBar"></i></div>
+            <div class="sub" id="timeNote"></div>
+          </article>
+        </section>
+        <div class="overview-grid">
+          <article class="card">
+            <div class="card-heading">
+              <h2>งานตามช่วงเวลา</h2><button type="button" class="text-button" data-go="list">ดูรายการทั้งหมด →</button>
+            </div>
+            <div id="upcoming"></div>
+            <p class="note">แสดงงานตามวันเริ่ม–สิ้นสุดในแผน ไม่ใช่วันนัดจริง</p>
+          </article>
+          <article class="card">
+            <h2>กำหนดการสำคัญ</h2>
+            <div id="milestones"></div>
+            <p class="note">วันที่เป็นช่วงตามแผนตั้งต้น ไม่ใช่การยืนยันวันนัดจริง สามารถแก้ไขได้จากตาราง</p>
+          </article>
+        </div>
+      </section>
+      <section id="workView" class="view">
+        <div class="quick-summary" id="taskSummary" aria-label="สรุปจำนวนงาน">
+          <div class="quick-item"><span class="quick-num" id="qAll">15</span><span>งานทั้งหมด</span></div>
+          <div class="quick-item"><span class="quick-num done-text" id="qDone">0</span><span><i
+                class="mini-dot done"></i>เสร็จแล้ว</span></div>
+          <div class="quick-item"><span class="quick-num doing-text" id="qDoing">0</span><span><i
+                class="mini-dot doing"></i>กำลังทำ</span></div>
+          <div class="quick-item"><span class="quick-num" id="qTodo">0</span><span><i
+                class="mini-dot todo"></i>ยังไม่เริ่ม</span></div>
+          <div class="quick-item"><span class="quick-num muted-text" id="qUnknown">15</span><span><i
+                class="mini-dot unknown"></i>ไม่ระบุ</span></div>
+        </div>
+        <section class="panel task-panel" id="timeline">
+          <div class="panel-top filter-bar">
+            <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m16 16 5 5" />
+              </svg><input id="search" class="search" type="search" placeholder="ค้นหางาน..." aria-label="ค้นหางาน">
+            </div>
+            <div class="controls">
+              <div class="filter" role="group" aria-label="เลือกภาคเรียน"><button type="button" data-term="all"
+                  class="selected" aria-pressed="true">ทุกภาคเรียน</button><button type="button" data-term="1"
+                  aria-pressed="false">เทอม 1</button><button type="button" data-term="2" aria-pressed="false">เทอม
+                  2</button></div>
+              <select id="ownerFilter" aria-label="กรองผู้รับผิดชอบ">
+                <option value="all">ทุกผู้รับผิดชอบ</option>
+                <option value="1">พรพรรณ</option>
+                <option value="2">ไอวรินทร์</option>
+                <option value="both">ทั้งสองคน</option>
+                <option value="">ยังไม่ระบุ</option>
+              </select>
+              <select id="statusFilter" aria-label="กรองสถานะ">
+                <option value="all">ทุกสถานะ</option>
+                <option value="done">เสร็จแล้ว</option>
+                <option value="doing">กำลังทำ</option>
+                <option value="todo">ยังไม่เริ่ม</option>
+                <option value="unknown">ไม่ระบุสถานะ</option>
+              </select>
+              <button type="button" class="btn" id="todayBtn" hidden>วันนี้</button>
+            </div>
+          </div>
+          <div id="tableView">
+            <div class="table-scroll">
+              <table class="task-table">
+                <colgroup>
+                  <col class="col-name">
+                  <col class="col-term">
+                  <col class="col-owner">
+                  <col class="col-date">
+                  <col class="col-date">
+                  <col class="col-duration">
+                  <col class="col-status">
+                  <col class="col-progress">
+                  <col class="col-edit">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col">งาน</th>
+                    <th scope="col">ส่วน</th>
+                    <th scope="col">ผู้รับผิดชอบ</th>
+                    <th scope="col">เริ่ม</th>
+                    <th scope="col">สิ้นสุด</th>
+                    <th scope="col">ระยะเวลา</th>
+                    <th scope="col">สถานะ</th>
+                    <th scope="col">ความคืบหน้า</th>
+                    <th scope="col"><span class="sr-only">แก้ไข</span></th>
+                  </tr>
+                </thead>
+                <tbody id="taskRows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div id="ganttView" hidden>
+            <div class="legend"><span><i class="sample done"></i>เสร็จแล้ว</span><span><i
+                  class="sample doing"></i>กำลังทำ</span><span><i class="sample todo"></i>ยังไม่เริ่ม</span><span><i
+                  class="sample unknown"></i>ยังไม่ระบุ</span><span><i class="sample today"></i>วันนี้</span><span
+                class="source">แผนตั้งต้น: เล่มเค้าโครง หน้า 56–58</span></div>
+            <div class="scroll" id="scroll">
+              <div class="board" id="board"></div>
+            </div>
+          </div>
+          <div class="panel-foot"><span id="visibleCount">แสดง 15 จาก 15 งาน</span><span
+              id="viewHint">คลิกชื่องานหรือปุ่มแก้ไขเพื่ออัปเดตข้อมูล</span></div>
+        </section>
+      </section>
+      <section id="teamView" class="view" hidden>
+        <div class="overview-grid">
+          <article class="card">
+            <h2>ทีมวิจัย</h2>
+            <div class="person">
+              <div class="avatar">พพ</div>
+              <div><b>นางสาวพรพรรณ พัวตนะ</b><small>ผู้จัดทำโครงงาน</small></div>
+              <div class="count" id="member1Count"></div>
+            </div>
+            <div class="person">
+              <div class="avatar">อช</div>
+              <div><b>นางสาวไอวรินทร์ ชื่นแสน</b><small>ผู้จัดทำโครงงาน</small></div>
+              <div class="count" id="member2Count"></div>
+            </div>
+            <div class="person">
+              <div class="avatar">พว</div>
+              <div><b>ดร.พิชญา วิรัชโชติเสถียร</b><small>อาจารย์ที่ปรึกษา</small></div>
+            </div>
+            <p class="note">เลือกผู้รับผิดชอบในรายละเอียดงานเพื่อแสดงจำนวนงานของสมาชิก</p>
+          </article>
+          <article class="card">
+            <h2>ความคืบหน้ารายภาคเรียน</h2>
+            <div id="termBreakdown"></div>
+            <p class="note">คำนวณค่าเฉลี่ยจากงานที่ระบุความคืบหน้าแล้วเท่านั้น</p>
+          </article>
+        </div>
+      </section>
+      <footer class="footer">WaveWatch · Department of Statistics, Faculty of Science, Khon Kaen University</footer>
+    </main>
+  </div>
+  <dialog id="editor">
+    <form id="editForm">
+      <div class="modal-header">
+        <h2 id="editorTitle">รายละเอียดงาน</h2><button type="button" class="btn icon" id="closeEdit"
+          aria-label="ปิด">✕</button>
+      </div>
+      <div class="modal-body">
+        <label>ชื่องาน<input id="taskName" required maxlength="150"></label>
+        <div class="fields"><label>ภาคเรียน<select id="taskTerm">
+              <option value="1">ภาคเรียน 1</option>
+              <option value="2">ภาคเรียน 2</option>
+            </select></label><label>ผู้รับผิดชอบ<select id="taskOwner">
+              <option value="">ยังไม่ระบุ</option>
+              <option value="1">พรพรรณ</option>
+              <option value="2">ไอวรินทร์</option>
+              <option value="both">ทั้งสองคน</option>
+            </select></label></div>
+        <div class="fields"><label>วันที่เริ่ม<input type="date" id="taskStart"
+              required></label><label>วันที่สิ้นสุด<input type="date" id="taskEnd" required></label></div>
+        <div class="fields"><label>สถานะ<select id="taskStatus">
+              <option value="unknown">ยังไม่ระบุ</option>
+              <option value="todo">ยังไม่เริ่ม</option>
+              <option value="doing">กำลังดำเนินการ</option>
+              <option value="done">เสร็จแล้ว</option>
+            </select></label><label>ความคืบหน้า (%)<input type="number" id="taskProgress" min="0" max="100" step="1"
+              placeholder="ยังไม่ระบุ"></label></div>
+        <label>รายละเอียดเพิ่มเติม<textarea id="taskNotes" maxlength="1000"></textarea></label>
+        <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="taskMilestone"> กำหนดการสำคัญ
+          / Milestone</label>
+        <div id="error" class="error" role="alert"></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn delete" id="deleteTask" hidden>ลบงาน</button>
+        <div style="margin-left:auto"><button type="button" class="btn" id="cancelEdit">ยกเลิก</button><button
+            class="btn primary" type="submit">บันทึก</button></div>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script>
 
-"use strict";
-// ข้อมูลตั้งต้นจากแผนการทำงานในเล่มเค้าโครง หน้า 56–58
-// เดือนแบ่งเป็นสี่ช่วงตามตารางเดิม: 1–7, 8–14, 15–21, 22–วันสิ้นเดือน
-// ค่า progress: null = ยังไม่ทราบความคืบหน้าจริง
-const seed = [
-{ id:1,term:1,name:"กำหนดหัวข้อโครงงาน",start:"2026-06-01",end:"2026-06-14",notes:"คิดประเด็นหัวข้อที่สนใจศึกษา" },
-{ id:2,term:1,name:"ศึกษาทฤษฎีและทบทวนวรรณกรรม",start:"2026-06-15",end:"2026-07-14",notes:"ERA5, Sentinel-3 Level 3, GFS-Wave, Machine Learning, Anomaly Detection และงานวิจัยที่เกี่ยวข้อง" },
-{ id:3,term:1,name:"กำหนดตัวแปรและขอบเขตการศึกษา",start:"2026-07-15",end:"2026-07-31",notes:"พิกัดภูมิศาสตร์ วันเวลา ตัวแปรอุตุนิยมวิทยาและสมุทรศาสตร์ ทุ่นเสมือน 8 จุด" },
-{ id:4,term:1,name:"รวบรวมข้อมูลทั้ง 3 แหล่ง",start:"2026-08-01",end:"2026-08-14",notes:"ERA5 Reanalysis, Sentinel-3 Level 3 จาก Copernicus Marine และ GFS-Wave" },
-{ id:5,term:1,name:"เตรียมและวิเคราะห์ข้อมูล",start:"2026-08-15",end:"2026-08-31",notes:"ทำความสะอาดข้อมูล จับคู่เชิงพื้นที่และเวลา สำรวจ และเปรียบเทียบข้อมูลทั้ง 3 แหล่ง" },
-{ id:6,term:1,name:"พัฒนาแบบจำลอง Bias Correction",start:"2026-09-01",end:"2026-09-30",notes:"XGBoost สำหรับปรับแก้ ERA5 และ GFS-Wave ฝึกสอนและทดสอบแบบจำลอง" },
-{ id:7,term:1,name:"ประเมินประสิทธิภาพแบบจำลอง",start:"2026-10-01",end:"2026-10-14",notes:"Model Evaluation: เปรียบเทียบผลก่อนและหลังปรับแก้" },
-{ id:8,term:1,name:"จัดทำรายงานบทที่ 1–3",start:"2026-10-01",end:"2026-10-31",notes:"บทนำ ทฤษฎี และวิธีดำเนินการวิจัย" },
-{ id:9,term:1,name:"นำเสนอเค้าโครงโครงงาน",start:"2026-11-01",end:"2026-11-07",notes:"กำหนดการตามแผนในเล่มเค้าโครง",milestone:true },
-{ id:10,term:2,name:"สร้างแบบจำลองครบทุกพื้นที่",start:"2026-11-08",end:"2026-12-07",notes:"พัฒนาและประเมินแบบจำลองให้ครอบคลุมทุ่นเสมือนทั้ง 8 จุด" },
-{ id:11,term:2,name:"สร้างเกณฑ์ตรวจจับความผิดปกติ",start:"2026-12-08",end:"2027-01-21",notes:"ศึกษาค่าเปอร์เซ็นไทล์ P90, P95, P99 รายตำแหน่ง สำหรับเกณฑ์เฝ้าระวังความสูงคลื่น" },
-{ id:12,term:2,name:"วิเคราะห์และแปลผล",start:"2027-01-22",end:"2027-02-07",notes:"วิเคราะห์ผลการตรวจจับเหตุการณ์คลื่นสูงและสรุปข้อจำกัดของแบบจำลอง" },
-{ id:13,term:2,name:"จัดทำรายงานบทที่ 4–5",start:"2027-02-08",end:"2027-03-07",notes:"ผลการวิจัย สรุปผล อภิปราย และข้อเสนอแนะ" },
-{ id:14,term:2,name:"นำเสนอโครงงาน",start:"2027-03-01",end:"2027-03-14",notes:"กำหนดการตามแผนในเล่มเค้าโครง",milestone:true },
-{ id:15,term:2,name:"ส่งรูปเล่มโครงงานฉบับสมบูรณ์",start:"2027-03-15",end:"2027-03-31",notes:"ตรวจสอบความสมบูรณ์ของรายงานก่อนส่ง",milestone:true }
-].map(t=>({owner:"",progress:null,milestone:false,...t}));
-const KEY="wavewatch-gantt-v1";
-const $=id=>document.getElementById(id);
-const dateOf=s=>new Date(s+"T00:00:00Z");
-const iso=d=>d.toISOString().slice(0,10);
-const plusDay=(s,n)=>iso(new Date(dateOf(s).getTime()+n*86400000));
-const days=(a,b)=>(dateOf(b)-dateOf(a))/86400000;
-const monthStart=s=>s.slice(0,7)+"-01";
-const monthEnd=s=>{const d=dateOf(monthStart(s));return iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)))};
-const nextMonth=s=>{const d=dateOf(monthStart(s));return iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)))};
-const thai=s=>dateOf(s).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"});
-const thaiFull=s=>dateOf(s).toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
-const labels={done:"เสร็จแล้ว",doing:"กำลังทำ",todo:"ยังไม่เริ่ม",unknown:"ไม่ระบุ"};
-const owners={"":"ยังไม่ระบุ","1":"พรพรรณ","2":"ไอวรินทร์",both:"ทั้งสองคน"};
-const status=t=>t.progress===null?"unknown":t.progress===100?"done":t.progress===0?"todo":"doing";
-const validDate=s=>typeof s==="string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(dateOf(s)) && iso(dateOf(s))===s;
-const validTask=t=>t && Number.isInteger(t.id)&&[1,2].includes(t.term)&&typeof t.name==="string"&&t.name.trim()&&validDate(t.start)&&validDate(t.end)&&t.start<=t.end&&(t.progress===null||Number.isInteger(t.progress)&&t.progress>=0&&t.progress<=100)&&Object.hasOwn(owners,t.owner)&&typeof t.notes==="string";
-let tasks=seed.map(t=>({...t}));
-try{const saved=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(saved)&&saved.every(validTask)&&new Set(saved.map(t=>t.id)).size===saved.length)tasks=saved}catch(e){}
-let term="all",editId=null,toastTimer,today=getToday(),activeView="list";
-function getToday(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day}
-function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-function notify(message){$("toast").textContent=message;$("toast").style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").style.display="none",3500)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(tasks));localStorage.setItem(KEY+"-updated",new Date().toISOString());updateSaved();notify("บันทึกข้อมูลในเบราว์เซอร์นี้แล้ว")}catch(e){notify("อัปเดตแล้ว แต่เบราว์เซอร์ไม่อนุญาตให้บันทึกถาวร")}render()}
-function bounds(){let a=term==="2"?"2026-11-01":"2026-06-01",b=term==="1"?"2026-11-30":"2027-03-31";for(const t of tasks.filter(t=>term==="all"||String(t.term)===term)){if(t.start<a)a=monthStart(t.start);if(t.end>b)b=monthEnd(t.end)}return [a,b]}
-function calendar(a,b){const months=[],slots=[];for(let m=monthStart(a);m<=b;m=nextMonth(m)){months.push(m);const s=[m,m.slice(0,8)+"08",m.slice(0,8)+"15",m.slice(0,8)+"22",nextMonth(m)];for(let k=0;k<4;k++)slots.push({start:s[k],end:s[k+1]})}return {months,slots}}
-function position(s,slots){if(s<=slots[0].start)return 0;if(s>=slots.at(-1).end)return 100;const i=slots.findIndex(x=>s>=x.start&&s<x.end),x=slots[i];return 100*(i+days(x.start,s)/days(x.start,x.end))/slots.length}
-function addToday(track,slots,isHeader=false){if(today<slots[0].start||today>=slots.at(-1).end)return;const idx=slots.findIndex(x=>today>=x.start&&today<x.end);const band=el("div","current-band");band.style.left=(idx/slots.length*100)+"%";band.style.width=(100/slots.length)+"%";track.append(band);const line=el("div","today-line");line.style.left=position(today,slots)+"%";if(isHeader)line.append(el("span","today-tag","วันนี้"));track.append(line)}
-function renderBoard(){const board=$("board");board.replaceChildren();const [a,b]=bounds();const {months,slots}=calendar(a,b);board.style.setProperty("--months",months.length);board.style.setProperty("--weeks",slots.length);const head=el("div","g-row g-head"),headLabel=el("div","task","งาน / ความคืบหน้า"),axis=el("div","axis");months.forEach(m=>{const x=el("div","month",dateOf(m).toLocaleDateString("th-TH",{month:"short",year:"2-digit",timeZone:"UTC"}));const nums=el("div","weeknums");[1,2,3,4].forEach(n=>nums.append(el("span","",n)));x.append(nums);axis.append(x)});addToday(axis,slots,true);head.append(headLabel,axis);board.append(head);
-const visible=filteredTasks();$("visibleCount").textContent="แสดง "+visible.length+" จาก "+tasks.length+" งาน";
-if(!visible.length){board.append(el("div","empty","ไม่พบงานที่ตรงกับตัวกรอง"));return}
-for(const sem of [1,2]){const items=visible.filter(t=>t.term===sem);if(!items.length)continue;const group=el("div","g-row group"),gl=el("div","task","ภาคเรียนที่ "+sem+(sem===1?" · เทอมต้น":" · เทอมปลาย")),gt=el("div","track");gl.append(el("span","group-count",items.length+" งาน"));addToday(gt,slots);group.append(gl,gt);board.append(group);
-for(const t of items){const st=status(t),r=el("div","g-row"),label=el("button","task");label.type="button";label.title="แก้ไข: "+t.name;label.append(el("span","n",String(t.id).padStart(2,"0")),el("span","label",t.name),el("span","status "+st,t.progress===null?"—":t.progress+"%"));label.addEventListener("click",()=>openEditor(t.id));const track=el("div","track");addToday(track,slots);const start=position(t.start,slots),end=position(plusDay(t.end,1),slots);if(end>start){const bar=el("button","bar "+st);bar.type="button";bar.style.left=start+"%";bar.style.width=(end-start)+"%";bar.title=t.name+"\n"+thaiFull(t.start)+" – "+thaiFull(t.end)+"\n"+labels[st]+(t.progress!==null?" · "+t.progress+"%":"");bar.setAttribute("aria-label",bar.title.replaceAll("\n"," "));if(st==="doing"){const fill=el("span","fill");fill.style.width=t.progress+"%";bar.append(fill)}if(t.progress!==null&&end-start>2.5)bar.append(el("span","bartext",t.progress===100?"✓":t.progress+"%"));bar.addEventListener("click",()=>openEditor(t.id));track.append(bar)}r.append(label,track);board.append(r)}}}
-function renderSummary(){const n=tasks.length,known=tasks.filter(t=>t.progress!==null),done=tasks.filter(t=>status(t)==="done").length,doing=tasks.filter(t=>status(t)==="doing").length,todo=tasks.filter(t=>status(t)==="todo").length,unknown=n-known.length;const pct=known.length?Math.round(known.reduce((s,t)=>s+t.progress,0)/known.length):null;$("overall").textContent=pct===null?"—":pct+"%";$("overallBar").style.width=(pct??0)+"%";$("overallNote").textContent=known.length?"เฉลี่ยเฉพาะ "+known.length+" / "+n+" งานที่ระบุ":"ยังไม่ได้ระบุจาก "+n+" งาน";$("completed").textContent=done;$("inProgress").textContent=doing;$("pending").textContent=todo+unknown;$("pendingNote").textContent="ยังไม่เริ่ม "+todo+" · ไม่ระบุ "+unknown;
-let a="2026-06-01",b="2027-03-31";for(const t of tasks){if(t.start<a)a=t.start;if(t.end>b)b=t.end}$("periodStart").textContent=thai(a);$("periodEnd").textContent=thai(b);const pctTime=Math.max(0,Math.min(100,Math.round(100*days(a,today)/Math.max(1,days(a,plusDay(b,1))))));$("timeBar").style.width=pctTime+"%";$("timeNote").textContent=today<a?"ยังไม่ถึงวันเริ่ม":today>b?"สิ้นสุดช่วงแผนที่กำหนด":"ผ่านไป "+pctTime+"% · เหลือ "+Math.max(0,days(today,b))+" วัน";
-for(const i of [1,2]){const items=tasks.filter(t=>t.owner===String(i)||t.owner==="both");$("member"+i+"Count").textContent=items.length?items.filter(t=>status(t)==="done").length+"/"+items.length+" งานเสร็จ":"ยังไม่มอบหมายงาน"}
-const milestones=$("milestones");milestones.replaceChildren();const ms=tasks.filter(t=>t.milestone).sort((x,y)=>x.start.localeCompare(y.start));for(const t of ms){const row=el("div","milestone"),info=el("div");info.append(el("b","",t.name),el("small","",labels[status(t)]));row.append(el("i","diamond"),info,el("span","when",thai(t.start)+" – "+thai(t.end)));milestones.append(row)}if(!ms.length)milestones.append(el("p","note","ยังไม่มีกำหนดการสำคัญ"))}
-function render(){renderSummary();renderList();renderBoard();renderOverview();renderTeam();updateSaved()}
-function tick(){const now=new Date(),newDay=getToday();$("clock").textContent=now.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Bangkok"})+" · "+now.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Asia/Bangkok"})+" น.";if(newDay!==today){today=newDay;render()}}
-function openEditor(id){editId=id;const t=tasks.find(x=>x.id===id)||{name:"",term:term==="1"?1:2,start:today,end:today,owner:"",progress:null,notes:"",milestone:false};$("editorTitle").textContent=id===null?"เพิ่มงานใหม่":"แก้ไขรายละเอียดงาน";$("taskName").value=t.name;$("taskTerm").value=t.term;$("taskOwner").value=t.owner;$("taskStart").value=t.start;$("taskEnd").value=t.end;$("taskStatus").value=status(t);$("taskProgress").value=t.progress??"";$("taskNotes").value=t.notes;$("taskMilestone").checked=!!t.milestone;$("deleteTask").hidden=id===null;$("error").style.display="none";syncStatus();$("editor").showModal()}
-function closeEditor(){$("editor").close()}
-function syncStatus(){const s=$("taskStatus").value,p=$("taskProgress");p.disabled=s!=="doing";p.required=s==="doing";if(s==="unknown")p.value="";if(s==="todo")p.value=0;if(s==="done")p.value=100;if(s==="doing"){p.min=1;p.max=99;if(!(Number(p.value)>=1&&Number(p.value)<=99))p.value=""}else{p.min=0;p.max=100}}
-$("taskStatus").addEventListener("change",syncStatus);
-$("add").addEventListener("click",()=>openEditor(null));$("closeEdit").addEventListener("click",closeEditor);$("cancelEdit").addEventListener("click",closeEditor);
-$("editForm").addEventListener("submit",e=>{e.preventDefault();const name=$("taskName").value.trim(),a=$("taskStart").value,b=$("taskEnd").value,s=$("taskStatus").value,p=s==="unknown"?null:s==="todo"?0:s==="done"?100:Number($("taskProgress").value);const err=$("error");if(!name||!validDate(a)||!validDate(b)||a>b||days(a,b)>3660||s==="doing"&&(!Number.isInteger(p)||p<1||p>99)){err.textContent="กรุณาตรวจสอบชื่องาน ช่วงวันที่ (ไม่เกิน 10 ปี) และเปอร์เซ็นต์ความคืบหน้า (1–99%)";err.style.display="block";return}const t={id:editId??Math.max(0,...tasks.map(t=>t.id))+1,name,term:Number($("taskTerm").value),owner:$("taskOwner").value,start:a,end:b,progress:p,notes:$("taskNotes").value.trim(),milestone:$("taskMilestone").checked};const idx=tasks.findIndex(x=>x.id===t.id);if(idx<0)tasks.push(t);else tasks[idx]=t;if(term!=="all"&&term!==String(t.term))setTerm(String(t.term));closeEditor();save()});
-$("deleteTask").addEventListener("click",()=>{if(editId!==null&&confirm("ลบงานนี้ออกจากแผนในเบราว์เซอร์หรือไม่?")){tasks=tasks.filter(t=>t.id!==editId);closeEditor();save()}});
-function setTerm(v){term=v;document.querySelectorAll("[data-term]").forEach(b=>{const on=b.dataset.term===term;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on))});$("scroll").scrollLeft=0;refreshFiltered()}
-document.querySelectorAll("[data-term]").forEach(b=>b.addEventListener("click",()=>setTerm(b.dataset.term)));
-$("statusFilter").addEventListener("change",refreshFiltered);$("ownerFilter").addEventListener("change",refreshFiltered);$("search").addEventListener("input",refreshFiltered);
-$("todayBtn").addEventListener("click",()=>{let [a,b]=bounds();if(today<a||today>b){setTerm("all");[a,b]=bounds()}if(today<a||today>b){notify("วันที่ปัจจุบันอยู่นอกช่วงแผน");return}const line=$("board").querySelector(".today-line");if(line){const sc=$("scroll"),rect=line.getBoundingClientRect(),sr=sc.getBoundingClientRect(),label=$("board").querySelector(".task").getBoundingClientRect().width;sc.scrollTo({left:sc.scrollLeft+rect.left-sr.left-(sc.clientWidth+label)/2,behavior:"smooth"})}});
-$("print").addEventListener("click",()=>window.print());
-$("exportCsv").addEventListener("click",()=>{const rows=[["รหัส","ภาคเรียน","งาน","วันเริ่ม (ค.ศ.)","วันสิ้นสุด (ค.ศ.)","สถานะ","ความคืบหน้า (%)","ผู้รับผิดชอบ","กำหนดการสำคัญ","รายละเอียด"],...tasks.map(t=>[t.id,t.term,t.name,t.start,t.end,labels[status(t)],t.progress??"",owners[t.owner],t.milestone?"ใช่":"ไม่ใช่",t.notes])];const csv=rows.map(row=>row.map(v=>{let x=String(v);if(/^[=+@\-\t\r]/.test(x))x="'"+x;return '"'+x.replaceAll('"','""')+'"'}).join(",")).join("\r\n");const url=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8;"})),a=document.createElement("a");a.href=url;a.download="wavewatch-gantt.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
-if(location.pathname.endsWith(".html")){$("homeLink").href="../index.html";$("brandHome").href="../index.html";$("waveLink").href="../projectwave.html"}
-// Navigation and shared task filtering
-const viewCopy={
- overview:["ภาพรวม","สรุปความคืบหน้าและกำหนดการสำคัญของโครงงาน"],
- gantt:["Gantt Chart","ดูช่วงเวลาดำเนินงานของแต่ละภาคเรียน และคลิกแถบเพื่อแก้ไข"],
- list:["รายการงาน","ติดตามระยะเวลา ผู้รับผิดชอบ และความคืบหน้าของแต่ละงาน"]
-};
-function setView(v){
- if(!Object.hasOwn(viewCopy,v))v="list";
- activeView=v;
- $("overviewView").hidden=v!=="overview";
- $("workView").hidden=v!=="list"&&v!=="gantt";
- $("teamView").hidden=v!=="team";
- $("tableView").hidden=v!=="list";
- $("ganttView").hidden=v!=="gantt";
- $("todayBtn").hidden=v!=="gantt";
- $("pageTitle").textContent=viewCopy[v][0];
- $("crumb").textContent=viewCopy[v][0];
- $("pageDesc").textContent=viewCopy[v][1];
- $("viewHint").textContent=v==="gantt"?"เดือนแบ่งเป็น 4 ช่วง · 1–7, 8–14, 15–21, 22–สิ้นเดือน":"คลิกชื่องานหรือปุ่มแก้ไขเพื่ออัปเดตข้อมูล";
- document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-current",b.dataset.view===v?"page":"false"));
-}
-document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.go)));
-function filteredTasks(){
- const q=$("search").value.trim().toLowerCase(),sf=$("statusFilter").value,of=$("ownerFilter").value;
- return tasks.filter(t=>(term==="all"||String(t.term)===term)&&(sf==="all"||sf===status(t))&&(of==="all"||of===t.owner||(["1","2"].includes(of)&&t.owner==="both"))&&[t.name,t.notes,owners[t.owner]].join(" ").toLowerCase().includes(q));
-}
-function statePill(t){return el("span","state-pill "+status(t),labels[status(t)])}
-function progressCell(t){
- const st=status(t),wrap=el("div","row-progress "+st),meter=el("div","row-meter "+st),fill=el("b");
- fill.style.width=(t.progress??0)+"%";meter.append(fill);wrap.append(meter,el("span","",t.progress===null?"—":t.progress+"%"));return wrap;
-}
-function makeCell(row,content,cls=""){
- const td=el("td",cls);
- if(typeof content==="string")td.textContent=content;else if(content)td.append(content);
- row.append(td);return td;
-}
-function renderList(){
- const rows=$("taskRows"),visible=filteredTasks();rows.replaceChildren();
- $("visibleCount").textContent="แสดง "+visible.length+" จาก "+tasks.length+" งาน";
- $("qAll").textContent=tasks.length;
- for(const [k,st] of [["qDone","done"],["qDoing","doing"],["qTodo","todo"],["qUnknown","unknown"]])$(k).textContent=tasks.filter(t=>status(t)===st).length;
- if(!visible.length){const r=el("tr","empty-row"),td=makeCell(r,"ไม่พบงานที่ตรงกับตัวกรอง");td.colSpan=9;rows.append(r);return}
- for(const sem of [1,2]){
-  const items=visible.filter(t=>t.term===sem);if(!items.length)continue;
-  const group=el("tr","term-row"),td=makeCell(group,"ภาคเรียนที่ "+sem);td.colSpan=9;td.append(el("span","small-count",items.length+" งาน"));rows.append(group);
-  for(const t of items){
-   const r=el("tr"),name=el("button","task-name",t.name);name.type="button";name.title="แก้ไข "+t.name;name.addEventListener("click",()=>openEditor(t.id));
-   makeCell(r,name);makeCell(r,"เทอม "+t.term);makeCell(r,el("span","owner-pill"+(!t.owner?" unassigned":""),owners[t.owner]));
-   makeCell(r,thai(t.start),"nowrap");makeCell(r,thai(t.end),"nowrap");makeCell(r,(days(t.start,t.end)+1)+" วัน","nowrap");makeCell(r,statePill(t));makeCell(r,progressCell(t));
-   const edit=el("button","edit-row");edit.type="button";edit.setAttribute("aria-label","แก้ไข "+t.name);edit.title="แก้ไขงาน";edit.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1 12-12a2 2 0 0 0-5-5L4 14z"/></svg>';edit.addEventListener("click",()=>openEditor(t.id));makeCell(r,edit);rows.append(r);
-  }
- }
-}
-function refreshFiltered(){renderList();renderBoard()}
-function renderOverview(){
- const root=$("upcoming");root.replaceChildren();
- const planned=tasks.filter(t=>t.end>=today&&status(t)!=="done").sort((a,b)=>a.start.localeCompare(b.start)).slice(0,5);
- if(!planned.length){root.append(el("p","note","ไม่มีงานในช่วงแผนถัดไป"));return}
- for(const t of planned){const row=el("div","upcoming-row"),info=el("div"),name=el("button","task-name",t.name);name.type="button";name.addEventListener("click",()=>openEditor(t.id));info.append(name,el("small","",thai(t.start)+" – "+thai(t.end)));row.append(info,statePill(t));root.append(row)}
-}
-function renderTeam(){
- const root=$("termBreakdown");root.replaceChildren();
- for(const sem of [1,2]){
-  const all=tasks.filter(t=>t.term===sem),known=all.filter(t=>t.progress!==null),done=all.filter(t=>status(t)==="done").length,pct=known.length?Math.round(known.reduce((s,t)=>s+t.progress,0)/known.length):null;
-  const box=el("div","term-item"),line=el("div","term-line"),meter=el("div","meter"),bar=el("i");bar.style.width=(pct??0)+"%";meter.append(bar);line.append(el("span","", "ภาคเรียนที่ "+sem),el("span","",pct===null?"—":pct+"%"));box.append(line,meter,el("div","term-detail",done+" / "+all.length+" งานเสร็จ · ระบุความคืบหน้า "+known.length+" งาน"));root.append(box);
- }
-}
-function updateSaved(){
- try{const stamp=localStorage.getItem(KEY+"-updated");$("lastSaved").textContent=stamp?"อัปเดต "+new Date(stamp).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Bangkok"}):"ยังไม่มีการแก้ไขข้อมูล"}catch(e){}
-}
+    "use strict";
+    // ข้อมูลตั้งต้นจากแผนการทำงานในเล่มเค้าโครง หน้า 56–58
+    // เดือนแบ่งเป็นสี่ช่วงตามตารางเดิม: 1–7, 8–14, 15–21, 22–วันสิ้นเดือน
+    // ค่า progress: null = ยังไม่ทราบความคืบหน้าจริง
+    const seed = [
+      { id: 1, term: 1, name: "กำหนดหัวข้อโครงงาน", start: "2026-06-01", end: "2026-06-14", notes: "คิดประเด็นหัวข้อที่สนใจศึกษา" },
+      { id: 2, term: 1, name: "ศึกษาทฤษฎีและทบทวนวรรณกรรม", start: "2026-06-15", end: "2026-07-14", notes: "ERA5, Sentinel-3 Level 3, GFS-Wave, Machine Learning, Anomaly Detection และงานวิจัยที่เกี่ยวข้อง" },
+      { id: 3, term: 1, name: "กำหนดตัวแปรและขอบเขตการศึกษา", start: "2026-07-15", end: "2026-07-31", notes: "พิกัดภูมิศาสตร์ วันเวลา ตัวแปรอุตุนิยมวิทยาและสมุทรศาสตร์ ทุ่นเสมือน 8 จุด" },
+      { id: 4, term: 1, name: "รวบรวมข้อมูลทั้ง 3 แหล่ง", start: "2026-08-01", end: "2026-08-14", notes: "ERA5 Reanalysis, Sentinel-3 Level 3 จาก Copernicus Marine และ GFS-Wave" },
+      { id: 5, term: 1, name: "เตรียมและวิเคราะห์ข้อมูล", start: "2026-08-15", end: "2026-08-31", notes: "ทำความสะอาดข้อมูล จับคู่เชิงพื้นที่และเวลา สำรวจ และเปรียบเทียบข้อมูลทั้ง 3 แหล่ง" },
+      { id: 6, term: 1, name: "พัฒนาแบบจำลอง Bias Correction", start: "2026-09-01", end: "2026-09-30", notes: "XGBoost สำหรับปรับแก้ ERA5 และ GFS-Wave ฝึกสอนและทดสอบแบบจำลอง" },
+      { id: 7, term: 1, name: "ประเมินประสิทธิภาพแบบจำลอง", start: "2026-10-01", end: "2026-10-14", notes: "Model Evaluation: เปรียบเทียบผลก่อนและหลังปรับแก้" },
+      { id: 8, term: 1, name: "จัดทำรายงานบทที่ 1–3", start: "2026-10-01", end: "2026-10-31", notes: "บทนำ ทฤษฎี และวิธีดำเนินการวิจัย" },
+      { id: 9, term: 1, name: "นำเสนอเค้าโครงโครงงาน", start: "2026-11-01", end: "2026-11-07", notes: "กำหนดการตามแผนในเล่มเค้าโครง", milestone: true },
+      { id: 10, term: 2, name: "สร้างแบบจำลองครบทุกพื้นที่", start: "2026-11-08", end: "2026-12-07", notes: "พัฒนาและประเมินแบบจำลองให้ครอบคลุมทุ่นเสมือนทั้ง 8 จุด" },
+      { id: 11, term: 2, name: "สร้างเกณฑ์ตรวจจับความผิดปกติ", start: "2026-12-08", end: "2027-01-21", notes: "ศึกษาค่าเปอร์เซ็นไทล์ P90, P95, P99 รายตำแหน่ง สำหรับเกณฑ์เฝ้าระวังความสูงคลื่น" },
+      { id: 12, term: 2, name: "วิเคราะห์และแปลผล", start: "2027-01-22", end: "2027-02-07", notes: "วิเคราะห์ผลการตรวจจับเหตุการณ์คลื่นสูงและสรุปข้อจำกัดของแบบจำลอง" },
+      { id: 13, term: 2, name: "จัดทำรายงานบทที่ 4–5", start: "2027-02-08", end: "2027-03-07", notes: "ผลการวิจัย สรุปผล อภิปราย และข้อเสนอแนะ" },
+      { id: 14, term: 2, name: "นำเสนอโครงงาน", start: "2027-03-01", end: "2027-03-14", notes: "กำหนดการตามแผนในเล่มเค้าโครง", milestone: true },
+      { id: 15, term: 2, name: "ส่งรูปเล่มโครงงานฉบับสมบูรณ์", start: "2027-03-15", end: "2027-03-31", notes: "ตรวจสอบความสมบูรณ์ของรายงานก่อนส่ง", milestone: true }
+    ].map(t => ({ owner: "", progress: null, milestone: false, ...t }));
+    const KEY = "wavewatch-gantt-v1";
+    const $ = id => document.getElementById(id);
+    const dateOf = s => new Date(s + "T00:00:00Z");
+    const iso = d => d.toISOString().slice(0, 10);
+    const plusDay = (s, n) => iso(new Date(dateOf(s).getTime() + n * 86400000));
+    const days = (a, b) => (dateOf(b) - dateOf(a)) / 86400000;
+    const monthStart = s => s.slice(0, 7) + "-01";
+    const monthEnd = s => { const d = dateOf(monthStart(s)); return iso(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0))) };
+    const nextMonth = s => { const d = dateOf(monthStart(s)); return iso(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) };
+    const thai = s => dateOf(s).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit", timeZone: "UTC" });
+    const thaiFull = s => dateOf(s).toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const labels = { done: "เสร็จแล้ว", doing: "กำลังทำ", todo: "ยังไม่เริ่ม", unknown: "ไม่ระบุ" };
+    const owners = { "": "ยังไม่ระบุ", "1": "พรพรรณ", "2": "ไอวรินทร์", both: "ทั้งสองคน" };
+    const status = t => t.progress === null ? "unknown" : t.progress === 100 ? "done" : t.progress === 0 ? "todo" : "doing";
+    const validDate = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(dateOf(s)) && iso(dateOf(s)) === s;
+    const validTask = t => t && Number.isInteger(t.id) && [1, 2].includes(t.term) && typeof t.name === "string" && t.name.trim() && validDate(t.start) && validDate(t.end) && t.start <= t.end && (t.progress === null || Number.isInteger(t.progress) && t.progress >= 0 && t.progress <= 100) && Object.hasOwn(owners, t.owner) && typeof t.notes === "string";
+    let tasks = seed.map(t => ({ ...t }));
+    try { const saved = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(saved) && saved.every(validTask) && new Set(saved.map(t => t.id)).size === saved.length) tasks = saved } catch (e) { }
+    let term = "all", editId = null, toastTimer, today = getToday(), activeView = "list";
+    function getToday() { const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()); const p = Object.fromEntries(parts.map(x => [x.type, x.value])); return p.year + "-" + p.month + "-" + p.day }
+    function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e }
+    function notify(message) { $("toast").textContent = message; $("toast").style.display = "block"; clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").style.display = "none", 3500) }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(tasks)); localStorage.setItem(KEY + "-updated", new Date().toISOString()); updateSaved(); notify("บันทึกข้อมูลในเบราว์เซอร์นี้แล้ว") } catch (e) { notify("อัปเดตแล้ว แต่เบราว์เซอร์ไม่อนุญาตให้บันทึกถาวร") } render() }
+    function bounds() { let a = term === "2" ? "2026-11-01" : "2026-06-01", b = term === "1" ? "2026-11-30" : "2027-03-31"; for (const t of tasks.filter(t => term === "all" || String(t.term) === term)) { if (t.start < a) a = monthStart(t.start); if (t.end > b) b = monthEnd(t.end) } return [a, b] }
+    function calendar(a, b) { const months = [], slots = []; for (let m = monthStart(a); m <= b; m = nextMonth(m)) { months.push(m); const s = [m, m.slice(0, 8) + "08", m.slice(0, 8) + "15", m.slice(0, 8) + "22", nextMonth(m)]; for (let k = 0; k < 4; k++)slots.push({ start: s[k], end: s[k + 1] }) } return { months, slots } }
+    function position(s, slots) { if (s <= slots[0].start) return 0; if (s >= slots.at(-1).end) return 100; const i = slots.findIndex(x => s >= x.start && s < x.end), x = slots[i]; return 100 * (i + days(x.start, s) / days(x.start, x.end)) / slots.length }
+    function addToday(track, slots, isHeader = false) { if (today < slots[0].start || today >= slots.at(-1).end) return; const idx = slots.findIndex(x => today >= x.start && today < x.end); const band = el("div", "current-band"); band.style.left = (idx / slots.length * 100) + "%"; band.style.width = (100 / slots.length) + "%"; track.append(band); const line = el("div", "today-line"); line.style.left = position(today, slots) + "%"; if (isHeader) line.append(el("span", "today-tag", "วันนี้")); track.append(line) }
+    function renderBoard() {
+      const board = $("board"); board.replaceChildren(); const [a, b] = bounds(); const { months, slots } = calendar(a, b); board.style.setProperty("--months", months.length); board.style.setProperty("--weeks", slots.length); const head = el("div", "g-row g-head"), headLabel = el("div", "task", "งาน / ความคืบหน้า"), axis = el("div", "axis"); months.forEach(m => { const x = el("div", "month", dateOf(m).toLocaleDateString("th-TH", { month: "short", year: "2-digit", timeZone: "UTC" })); const nums = el("div", "weeknums");[1, 2, 3, 4].forEach(n => nums.append(el("span", "", n))); x.append(nums); axis.append(x) }); addToday(axis, slots, true); head.append(headLabel, axis); board.append(head);
+      const visible = filteredTasks(); $("visibleCount").textContent = "แสดง " + visible.length + " จาก " + tasks.length + " งาน";
+      if (!visible.length) { board.append(el("div", "empty", "ไม่พบงานที่ตรงกับตัวกรอง")); return }
+      for (const sem of [1, 2]) {
+        const items = visible.filter(t => t.term === sem); if (!items.length) continue; const group = el("div", "g-row group"), gl = el("div", "task", "ภาคเรียนที่ " + sem + (sem === 1 ? " · เทอมต้น" : " · เทอมปลาย")), gt = el("div", "track"); gl.append(el("span", "group-count", items.length + " งาน")); addToday(gt, slots); group.append(gl, gt); board.append(group);
+        for (const t of items) { const st = status(t), r = el("div", "g-row"), label = el("button", "task"); label.type = "button"; label.title = "แก้ไข: " + t.name; label.append(el("span", "n", String(t.id).padStart(2, "0")), el("span", "label", t.name), el("span", "status " + st, t.progress === null ? "—" : t.progress + "%")); label.addEventListener("click", () => openEditor(t.id)); const track = el("div", "track"); addToday(track, slots); const start = position(t.start, slots), end = position(plusDay(t.end, 1), slots); if (end > start) { const bar = el("button", "bar " + st); bar.type = "button"; bar.style.left = start + "%"; bar.style.width = (end - start) + "%"; bar.title = t.name + "\n" + thaiFull(t.start) + " – " + thaiFull(t.end) + "\n" + labels[st] + (t.progress !== null ? " · " + t.progress + "%" : ""); bar.setAttribute("aria-label", bar.title.replaceAll("\n", " ")); if (st === "doing") { const fill = el("span", "fill"); fill.style.width = t.progress + "%"; bar.append(fill) } if (t.progress !== null && end - start > 2.5) bar.append(el("span", "bartext", t.progress === 100 ? "✓" : t.progress + "%")); bar.addEventListener("click", () => openEditor(t.id)); track.append(bar) } r.append(label, track); board.append(r) }
+      }
+    }
+    function renderSummary() {
+      const n = tasks.length, known = tasks.filter(t => t.progress !== null), done = tasks.filter(t => status(t) === "done").length, doing = tasks.filter(t => status(t) === "doing").length, todo = tasks.filter(t => status(t) === "todo").length, unknown = n - known.length; const pct = known.length ? Math.round(known.reduce((s, t) => s + t.progress, 0) / known.length) : null; $("overall").textContent = pct === null ? "—" : pct + "%"; $("overallBar").style.width = (pct ?? 0) + "%"; $("overallNote").textContent = known.length ? "เฉลี่ยเฉพาะ " + known.length + " / " + n + " งานที่ระบุ" : "ยังไม่ได้ระบุจาก " + n + " งาน"; $("completed").textContent = done; $("inProgress").textContent = doing; $("pending").textContent = todo + unknown; $("pendingNote").textContent = "ยังไม่เริ่ม " + todo + " · ไม่ระบุ " + unknown;
+      let a = "2026-06-01", b = "2027-03-31"; for (const t of tasks) { if (t.start < a) a = t.start; if (t.end > b) b = t.end } $("periodStart").textContent = thai(a); $("periodEnd").textContent = thai(b); const pctTime = Math.max(0, Math.min(100, Math.round(100 * days(a, today) / Math.max(1, days(a, plusDay(b, 1)))))); $("timeBar").style.width = pctTime + "%"; $("timeNote").textContent = today < a ? "ยังไม่ถึงวันเริ่ม" : today > b ? "สิ้นสุดช่วงแผนที่กำหนด" : "ผ่านไป " + pctTime + "% · เหลือ " + Math.max(0, days(today, b)) + " วัน";
+      for (const i of [1, 2]) { const items = tasks.filter(t => t.owner === String(i) || t.owner === "both"); $("member" + i + "Count").textContent = items.length ? items.filter(t => status(t) === "done").length + "/" + items.length + " งานเสร็จ" : "ยังไม่มอบหมายงาน" }
+      const milestones = $("milestones"); milestones.replaceChildren(); const ms = tasks.filter(t => t.milestone).sort((x, y) => x.start.localeCompare(y.start)); for (const t of ms) { const row = el("div", "milestone"), info = el("div"); info.append(el("b", "", t.name), el("small", "", labels[status(t)])); row.append(el("i", "diamond"), info, el("span", "when", thai(t.start) + " – " + thai(t.end))); milestones.append(row) } if (!ms.length) milestones.append(el("p", "note", "ยังไม่มีกำหนดการสำคัญ"))
+    }
+    function render() { renderSummary(); renderList(); renderBoard(); renderOverview(); renderTeam(); updateSaved() }
+    function tick() { const now = new Date(), newDay = getToday(); $("clock").textContent = now.toLocaleDateString("th-TH", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Bangkok" }) + " · " + now.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: "Asia/Bangkok" }) + " น."; if (newDay !== today) { today = newDay; render() } }
+    function openEditor(id) { editId = id; const t = tasks.find(x => x.id === id) || { name: "", term: term === "1" ? 1 : 2, start: today, end: today, owner: "", progress: null, notes: "", milestone: false }; $("editorTitle").textContent = id === null ? "เพิ่มงานใหม่" : "แก้ไขรายละเอียดงาน"; $("taskName").value = t.name; $("taskTerm").value = t.term; $("taskOwner").value = t.owner; $("taskStart").value = t.start; $("taskEnd").value = t.end; $("taskStatus").value = status(t); $("taskProgress").value = t.progress ?? ""; $("taskNotes").value = t.notes; $("taskMilestone").checked = !!t.milestone; $("deleteTask").hidden = id === null; $("error").style.display = "none"; syncStatus(); $("editor").showModal() }
+    function closeEditor() { $("editor").close() }
+    function syncStatus() { const s = $("taskStatus").value, p = $("taskProgress"); p.disabled = s !== "doing"; p.required = s === "doing"; if (s === "unknown") p.value = ""; if (s === "todo") p.value = 0; if (s === "done") p.value = 100; if (s === "doing") { p.min = 1; p.max = 99; if (!(Number(p.value) >= 1 && Number(p.value) <= 99)) p.value = "" } else { p.min = 0; p.max = 100 } }
+    $("taskStatus").addEventListener("change", syncStatus);
+    $("add").addEventListener("click", () => openEditor(null)); $("closeEdit").addEventListener("click", closeEditor); $("cancelEdit").addEventListener("click", closeEditor);
+    $("editForm").addEventListener("submit", e => { e.preventDefault(); const name = $("taskName").value.trim(), a = $("taskStart").value, b = $("taskEnd").value, s = $("taskStatus").value, p = s === "unknown" ? null : s === "todo" ? 0 : s === "done" ? 100 : Number($("taskProgress").value); const err = $("error"); if (!name || !validDate(a) || !validDate(b) || a > b || days(a, b) > 3660 || s === "doing" && (!Number.isInteger(p) || p < 1 || p > 99)) { err.textContent = "กรุณาตรวจสอบชื่องาน ช่วงวันที่ (ไม่เกิน 10 ปี) และเปอร์เซ็นต์ความคืบหน้า (1–99%)"; err.style.display = "block"; return } const t = { id: editId ?? Math.max(0, ...tasks.map(t => t.id)) + 1, name, term: Number($("taskTerm").value), owner: $("taskOwner").value, start: a, end: b, progress: p, notes: $("taskNotes").value.trim(), milestone: $("taskMilestone").checked }; const idx = tasks.findIndex(x => x.id === t.id); if (idx < 0) tasks.push(t); else tasks[idx] = t; if (term !== "all" && term !== String(t.term)) setTerm(String(t.term)); closeEditor(); save() });
+    $("deleteTask").addEventListener("click", () => { if (editId !== null && confirm("ลบงานนี้ออกจากแผนในเบราว์เซอร์หรือไม่?")) { tasks = tasks.filter(t => t.id !== editId); closeEditor(); save() } });
+    function setTerm(v) { term = v; document.querySelectorAll("[data-term]").forEach(b => { const on = b.dataset.term === term; b.classList.toggle("selected", on); b.setAttribute("aria-pressed", String(on)) }); $("scroll").scrollLeft = 0; refreshFiltered() }
+    document.querySelectorAll("[data-term]").forEach(b => b.addEventListener("click", () => setTerm(b.dataset.term)));
+    $("statusFilter").addEventListener("change", refreshFiltered); $("ownerFilter").addEventListener("change", refreshFiltered); $("search").addEventListener("input", refreshFiltered);
+    $("todayBtn").addEventListener("click", () => { let [a, b] = bounds(); if (today < a || today > b) { setTerm("all");[a, b] = bounds() } if (today < a || today > b) { notify("วันที่ปัจจุบันอยู่นอกช่วงแผน"); return } const line = $("board").querySelector(".today-line"); if (line) { const sc = $("scroll"), rect = line.getBoundingClientRect(), sr = sc.getBoundingClientRect(), label = $("board").querySelector(".task").getBoundingClientRect().width; sc.scrollTo({ left: sc.scrollLeft + rect.left - sr.left - (sc.clientWidth + label) / 2, behavior: "smooth" }) } });
+    $("print").addEventListener("click", () => window.print());
+    $("exportCsv").addEventListener("click", () => { const rows = [["รหัส", "ภาคเรียน", "งาน", "วันเริ่ม (ค.ศ.)", "วันสิ้นสุด (ค.ศ.)", "สถานะ", "ความคืบหน้า (%)", "ผู้รับผิดชอบ", "กำหนดการสำคัญ", "รายละเอียด"], ...tasks.map(t => [t.id, t.term, t.name, t.start, t.end, labels[status(t)], t.progress ?? "", owners[t.owner], t.milestone ? "ใช่" : "ไม่ใช่", t.notes])]; const csv = rows.map(row => row.map(v => { let x = String(v); if (/^[=+@\-\t\r]/.test(x)) x = "'" + x; return '"' + x.replaceAll('"', '""') + '"' }).join(",")).join("\r\n"); const url = URL.createObjectURL(new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8;" })), a = document.createElement("a"); a.href = url; a.download = "wavewatch-gantt.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000) });
+    if (location.pathname.endsWith(".html")) { $("homeLink").href = "../index.html"; $("brandHome").href = "../index.html"; $("waveLink").href = "../projectwave.html" }
+    // Navigation and shared task filtering
+    const viewCopy = {
+      overview: ["ภาพรวม", "สรุปความคืบหน้าและกำหนดการสำคัญของโครงงาน"],
+      gantt: ["Gantt Chart", "ดูช่วงเวลาดำเนินงานของแต่ละภาคเรียน และคลิกแถบเพื่อแก้ไข"],
+      list: ["รายการงาน", "ติดตามระยะเวลา ผู้รับผิดชอบ และความคืบหน้าของแต่ละงาน"]
+    };
+    function setView(v) {
+      if (!Object.hasOwn(viewCopy, v)) v = "list";
+      activeView = v;
+      $("overviewView").hidden = v !== "overview";
+      $("workView").hidden = v !== "list" && v !== "gantt";
+      $("teamView").hidden = v !== "team";
+      $("tableView").hidden = v !== "list";
+      $("ganttView").hidden = v !== "gantt";
+      $("todayBtn").hidden = v !== "gantt";
+      $("pageTitle").textContent = viewCopy[v][0];
+      $("crumb").textContent = viewCopy[v][0];
+      $("pageDesc").textContent = viewCopy[v][1];
+      $("viewHint").textContent = v === "gantt" ? "เดือนแบ่งเป็น 4 ช่วง · 1–7, 8–14, 15–21, 22–สิ้นเดือน" : "คลิกชื่องานหรือปุ่มแก้ไขเพื่ออัปเดตข้อมูล";
+      document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-current", b.dataset.view === v ? "page" : "false"));
+    }
+    document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+    document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => setView(b.dataset.go)));
+    function filteredTasks() {
+      const q = $("search").value.trim().toLowerCase(), sf = $("statusFilter").value, of = $("ownerFilter").value;
+      return tasks.filter(t => (term === "all" || String(t.term) === term) && (sf === "all" || sf === status(t)) && (of === "all" || of === t.owner || (["1", "2"].includes(of) && t.owner === "both")) && [t.name, t.notes, owners[t.owner]].join(" ").toLowerCase().includes(q));
+    }
+    function statePill(t) { return el("span", "state-pill " + status(t), labels[status(t)]) }
+    function progressCell(t) {
+      const st = status(t), wrap = el("div", "row-progress " + st), meter = el("div", "row-meter " + st), fill = el("b");
+      fill.style.width = (t.progress ?? 0) + "%"; meter.append(fill); wrap.append(meter, el("span", "", t.progress === null ? "—" : t.progress + "%")); return wrap;
+    }
+    function makeCell(row, content, cls = "") {
+      const td = el("td", cls);
+      if (typeof content === "string") td.textContent = content; else if (content) td.append(content);
+      row.append(td); return td;
+    }
+    function renderList() {
+      const rows = $("taskRows"), visible = filteredTasks(); rows.replaceChildren();
+      $("visibleCount").textContent = "แสดง " + visible.length + " จาก " + tasks.length + " งาน";
+      $("qAll").textContent = tasks.length;
+      for (const [k, st] of [["qDone", "done"], ["qDoing", "doing"], ["qTodo", "todo"], ["qUnknown", "unknown"]]) $(k).textContent = tasks.filter(t => status(t) === st).length;
+      if (!visible.length) { const r = el("tr", "empty-row"), td = makeCell(r, "ไม่พบงานที่ตรงกับตัวกรอง"); td.colSpan = 9; rows.append(r); return }
+      for (const sem of [1, 2]) {
+        const items = visible.filter(t => t.term === sem); if (!items.length) continue;
+        const group = el("tr", "term-row"), td = makeCell(group, "ภาคเรียนที่ " + sem); td.colSpan = 9; td.append(el("span", "small-count", items.length + " งาน")); rows.append(group);
+        for (const t of items) {
+          const r = el("tr"), name = el("button", "task-name", t.name); name.type = "button"; name.title = "แก้ไข " + t.name; name.addEventListener("click", () => openEditor(t.id));
+          makeCell(r, name); makeCell(r, "เทอม " + t.term); makeCell(r, el("span", "owner-pill" + (!t.owner ? " unassigned" : ""), owners[t.owner]));
+          makeCell(r, thai(t.start), "nowrap"); makeCell(r, thai(t.end), "nowrap"); makeCell(r, (days(t.start, t.end) + 1) + " วัน", "nowrap"); makeCell(r, statePill(t)); makeCell(r, progressCell(t));
+          const edit = el("button", "edit-row"); edit.type = "button"; edit.setAttribute("aria-label", "แก้ไข " + t.name); edit.title = "แก้ไขงาน"; edit.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1 12-12a2 2 0 0 0-5-5L4 14z"/></svg>'; edit.addEventListener("click", () => openEditor(t.id)); makeCell(r, edit); rows.append(r);
+        }
+      }
+    }
+    function refreshFiltered() { renderList(); renderBoard() }
+    function renderOverview() {
+      const root = $("upcoming"); root.replaceChildren();
+      const planned = tasks.filter(t => t.end >= today && status(t) !== "done").sort((a, b) => a.start.localeCompare(b.start)).slice(0, 5);
+      if (!planned.length) { root.append(el("p", "note", "ไม่มีงานในช่วงแผนถัดไป")); return }
+      for (const t of planned) { const row = el("div", "upcoming-row"), info = el("div"), name = el("button", "task-name", t.name); name.type = "button"; name.addEventListener("click", () => openEditor(t.id)); info.append(name, el("small", "", thai(t.start) + " – " + thai(t.end))); row.append(info, statePill(t)); root.append(row) }
+    }
+    function renderTeam() {
+      const root = $("termBreakdown"); root.replaceChildren();
+      for (const sem of [1, 2]) {
+        const all = tasks.filter(t => t.term === sem), known = all.filter(t => t.progress !== null), done = all.filter(t => status(t) === "done").length, pct = known.length ? Math.round(known.reduce((s, t) => s + t.progress, 0) / known.length) : null;
+        const box = el("div", "term-item"), line = el("div", "term-line"), meter = el("div", "meter"), bar = el("i"); bar.style.width = (pct ?? 0) + "%"; meter.append(bar); line.append(el("span", "", "ภาคเรียนที่ " + sem), el("span", "", pct === null ? "—" : pct + "%")); box.append(line, meter, el("div", "term-detail", done + " / " + all.length + " งานเสร็จ · ระบุความคืบหน้า " + known.length + " งาน")); root.append(box);
+      }
+    }
+    function updateSaved() {
+      try { const stamp = localStorage.getItem(KEY + "-updated"); $("lastSaved").textContent = stamp ? "อัปเดต " + new Date(stamp).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bangkok" }) : "ยังไม่มีการแก้ไขข้อมูล" } catch (e) { }
+    }
 
-tick();setInterval(tick,1000);render();setView("list");
-</script>
+    tick(); setInterval(tick, 1000); render(); setView("list");
+  </script>
 </body>
+
 </html>
