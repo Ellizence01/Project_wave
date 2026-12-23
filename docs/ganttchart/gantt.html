@@ -49,14 +49,14 @@ body{font-size:14px;line-height:1.55}.app-shell{min-height:100vh;display:grid;gr
 <body>
 <div class="app-shell">
   <aside class="sidebar">
-    <div class="side-brand"><a class="brand" id="brandHome" href="./"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 12c8 0 8-6 16-6s8 6 16 6M4 22c8 0 8-6 16-6s8 6 16 6M4 32c8 0 8-6 16-6s8 6 16 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span>Wave<strong>Watch</strong><small>OCEAN DATA LAB</small></span></a><p>Project progress dashboard</p></div>
+    <div class="side-brand"><a class="brand" id="brandHome" href="./"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 12c8 0 8-6 16-6s8 6 16 6M4 22c8 0 8-6 16-6s8 6 16 6M4 32c8 0 8-6 16-6s8 6 16 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span>Wave<strong>Watch</strong><small></span></a><p>Project progress dashboard</p></div></small>
     <nav class="sidebar-nav" aria-label="เมนูติดตามแผนงาน">
       <div class="side-label">แผนงานโครงงาน</div>
       <button type="button" class="sidebar-link" data-view="overview" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>ภาพรวม</span></button><button type="button" class="sidebar-link" data-view="gantt" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v17h17M8 7h9M11 12h10M8 17h6"/></svg><span>Gantt Chart</span></button><button type="button" class="sidebar-link" data-view="team" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 4v2"/></svg><span>รายส่วน &amp; ทีม</span></button><button type="button" class="sidebar-link" data-view="list" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 2 2 3-4M11 6h10M3 12l2 2 3-4M11 12h10M3 18l2 2 3-4M11 18h10"/></svg><span>รายการงาน</span></button>
     </nav>
     <div class="side-bottom">
-      <a class="sidebar-link" id="homeLink" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></svg><span>หน้าหลักโครงงาน</span></a>
-      <a class="sidebar-link" id="waveLink" href="./projectwave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3 0 3-5 6-5s3 5 6 5 3-5 6-5M3 19c3 0 3-5 6-5s3 5 6 5 3-5 6-5"/></svg><span>Wave Monitoring</span></a>
+      <a class="sidebar-link" id="homeLink" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></svg><span>หน้าหลักโครงงาน</span></a>
+      <a class="sidebar-link" id="waveLink" href="../projectwave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3 0 3-5 6-5s3 5 6 5 3-5 6-5M3 19c3 0 3-5 6-5s3 5 6 5 3-5 6-5"/></svg><span>Wave Monitoring</span></a>
       <div class="side-note"><span class="local-dot"></span> จัดเก็บข้อมูลในเครื่องนี้<br><small id="lastSaved">ยังไม่มีการแก้ไขข้อมูล</small></div>
     </div>
   </aside>
@@ -221,12 +221,11 @@ $("statusFilter").addEventListener("change",refreshFiltered);$("ownerFilter").ad
 $("todayBtn").addEventListener("click",()=>{let [a,b]=bounds();if(today<a||today>b){setTerm("all");[a,b]=bounds()}if(today<a||today>b){notify("วันที่ปัจจุบันอยู่นอกช่วงแผน");return}const line=$("board").querySelector(".today-line");if(line){const sc=$("scroll"),rect=line.getBoundingClientRect(),sr=sc.getBoundingClientRect(),label=$("board").querySelector(".task").getBoundingClientRect().width;sc.scrollTo({left:sc.scrollLeft+rect.left-sr.left-(sc.clientWidth+label)/2,behavior:"smooth"})}});
 $("print").addEventListener("click",()=>window.print());
 $("exportCsv").addEventListener("click",()=>{const rows=[["รหัส","ภาคเรียน","งาน","วันเริ่ม (ค.ศ.)","วันสิ้นสุด (ค.ศ.)","สถานะ","ความคืบหน้า (%)","ผู้รับผิดชอบ","กำหนดการสำคัญ","รายละเอียด"],...tasks.map(t=>[t.id,t.term,t.name,t.start,t.end,labels[status(t)],t.progress??"",owners[t.owner],t.milestone?"ใช่":"ไม่ใช่",t.notes])];const csv=rows.map(row=>row.map(v=>{let x=String(v);if(/^[=+@\-\t\r]/.test(x))x="'"+x;return '"'+x.replaceAll('"','""')+'"'}).join(",")).join("\r\n");const url=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8;"})),a=document.createElement("a");a.href=url;a.download="wavewatch-gantt.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
-if(location.pathname.endsWith(".html")){$("homeLink").href="./index.html";$("brandHome").href="./index.html";$("waveLink").href="./projectwave.html"}
+if(location.pathname.endsWith(".html")){$("homeLink").href="../index.html";$("brandHome").href="../index.html";$("waveLink").href="../projectwave.html"}
 // Navigation and shared task filtering
 const viewCopy={
  overview:["ภาพรวม","สรุปความคืบหน้าและกำหนดการสำคัญของโครงงาน"],
  gantt:["Gantt Chart","ดูช่วงเวลาดำเนินงานของแต่ละภาคเรียน และคลิกแถบเพื่อแก้ไข"],
- team:["รายส่วน & ทีม","ติดตามการมอบหมายงานและความคืบหน้ารายภาคเรียน"],
  list:["รายการงาน","ติดตามระยะเวลา ผู้รับผิดชอบ และความคืบหน้าของแต่ละงาน"]
 };
 function setView(v){
