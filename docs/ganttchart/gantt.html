@@ -2366,7 +2366,7 @@
   <div class="app-shell">
     <aside class="sidebar">
       <div class="side-brand">
-        <a class="brand" id="brandHome" href="../index.html">
+        <a class="brand" id="brandHome" href="../projectwave/index.html">
 
             <span class="brand-icon" aria-hidden="true">
                 <svg viewBox="0 0 40 40" fill="none">
@@ -2411,7 +2411,7 @@
             stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6" />
           </svg><span>หน้าหลักโครงงาน</span></a>
-        <a class="sidebar-link" id="waveLink" href="../projectwave"><svg viewBox="0 0 24 24" fill="none"
+        <a class="sidebar-link" id="waveLink" href="../projectwave/index.html"><svg viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 12c3 0 3-5 6-5s3 5 6 5 3-5 6-5M3 19c3 0 3-5 6-5s3 5 6 5 3-5 6-5" />
           </svg><span>Wave Monitoring</span></a>
@@ -2723,7 +2723,7 @@
     $("todayBtn").addEventListener("click", () => { let [a, b] = bounds(); if (today < a || today > b) { setTerm("all");[a, b] = bounds() } if (today < a || today > b) { notify("วันที่ปัจจุบันอยู่นอกช่วงแผน"); return } const line = $("board").querySelector(".today-line"); if (line) { const sc = $("scroll"), rect = line.getBoundingClientRect(), sr = sc.getBoundingClientRect(), label = $("board").querySelector(".task").getBoundingClientRect().width; sc.scrollTo({ left: sc.scrollLeft + rect.left - sr.left - (sc.clientWidth + label) / 2, behavior: "smooth" }) } });
     $("print").addEventListener("click", () => window.print());
     $("exportCsv").addEventListener("click", () => { const rows = [["รหัส", "ภาคเรียน", "งาน", "วันเริ่ม (ค.ศ.)", "วันสิ้นสุด (ค.ศ.)", "สถานะ", "ความคืบหน้า (%)", "ผู้รับผิดชอบ", "กำหนดการสำคัญ", "รายละเอียด"], ...tasks.map(t => [t.id, t.term, t.name, t.start, t.end, labels[status(t)], t.progress ?? "", owners[t.owner], t.milestone ? "ใช่" : "ไม่ใช่", t.notes])]; const csv = rows.map(row => row.map(v => { let x = String(v); if (/^[=+@\-\t\r]/.test(x)) x = "'" + x; return '"' + x.replaceAll('"', '""') + '"' }).join(",")).join("\r\n"); const url = URL.createObjectURL(new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8;" })), a = document.createElement("a"); a.href = url; a.download = "wavewatch-gantt.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000) });
-    if (location.pathname.endsWith(".html")) { $("homeLink").href = "../index.html"; $("brandHome").href = "../index.html"; $("waveLink").href = "../projectwave.html" }
+    if (location.pathname.endsWith(".html")) { $("homeLink").href = "../index.html"; $("brandHome").href = "../index.html"; $("waveLink").href = "../projectwave/index.html" }
     // Navigation and shared task filtering
     const viewCopy = {
       overview: ["ภาพรวม", "สรุปความคืบหน้าและกำหนดการสำคัญของโครงงาน"],

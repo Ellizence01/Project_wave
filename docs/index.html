@@ -21,6 +21,7 @@
 
 <body class="landing">
 
+    <div id="snow-container" aria-hidden="true"></div>
     <div class="site">
 
         <!-- =====================================
@@ -402,424 +403,81 @@
                  SECTION 5: RESEARCH WORKFLOW
             ====================================== -->
 
-            <section class="bubble" id="workflow">
+           
 
-                <div class="section-head">
+                <div class="workflow-heading">
+                    <h2>Research Workflow</h2>
+                </div>
 
-                    <div>
+                <div class="workflow-gallery">
 
-                        <div class="eyebrow">
-                            RESEARCH METHODOLOGY
-                        </div>
+                    <!-- Workflow 1 -->
+                    <figure class="workflow-slide">
+                        <h3>Module 1: Bias Correction</h3>
 
-                        <h2>Research Workflow</h2>
+                        <button type="button" class="workflow-image">
+                            <img src="static/workflow-1.png"
+                                alt="Bias Correction Workflow">
+                        </button>
+                    </figure>
 
-                        <p class="muted">
-                            กระบวนการพัฒนาระบบตรวจจับความผิดปกติ
-                            ของความสูงคลื่นทะเล
-                        </p>
+                    <!-- Workflow 2 -->
+                    <figure class="workflow-slide" hidden>
+                        <h3>Module 2: Quantile Regression</h3>
+
+                        <button type="button" class="workflow-image">
+                            <img src="static/workflow-2.png"
+                                alt="Quantile Regression Workflow">
+                        </button>
+                    </figure>
+
+                    <!-- Workflow 3 -->
+                    <figure class="workflow-slide" hidden>
+                        <h3>Module 3: Anomaly Detection</h3>
+
+                        <button type="button" class="workflow-image">
+                            <img src="static/workflow-3.png"
+                                alt="Anomaly Detection Workflow">
+                        </button>
+                    </figure>
+
+                    <!-- ปุ่มเลื่อนภาพ -->
+                    <div class="workflow-controls">
+
+                        <button type="button" id="wf-prev"
+                                aria-label="รูปก่อนหน้า">❮</button>
+
+                        <div id="wf-dots"></div>
+
+                        <button type="button" id="wf-next"
+                                aria-label="รูปถัดไป">❯</button>
 
                     </div>
+
+                    <p class="workflow-hint">
+                        คลิกที่ภาพเพื่อขยายดูรายละเอียด
+                    </p>
 
                 </div>
 
-                <div class="workflow-diagram">
+                <!-- หน้าต่างขยายรูปภาพ -->
+                <dialog id="workflow-modal">
 
-                    <!-- Data Sources -->
+                    <div class="workflow-modal-controls">
+                        <button type="button" id="workflow-zoom">
+                            ขยาย / ย่อ
+                        </button>
 
-                    <div class="wf-source-grid">
-
-                        <div class="wf-node wf-source">
-                            <small>REANALYSIS</small>
-                            <h3>ERA5</h3>
-                            <p>2012 – Present</p>
-                            <p>ข้อมูลย้อนหลังต่อเนื่องที่มี Bias</p>
-                        </div>
-
-                        <div class="wf-node wf-source">
-                            <small>SATELLITE REFERENCE</small>
-                            <h3>Sentinel-3 </h3>
-                            <p>2024 – Present</p>
-                            <p>ข้อมูลอ้างอิงจากดาวเทียม</p>
-                        </div>
-
-                        <div class="wf-node wf-source">
-                            <small>FORECAST</small>
-                            <h3>GFS-Wave</h3>
-                            <p>2021 – Present</p>
-                            <p>ข้อมูลพยากรณ์ล่วงหน้า 0–72 ชั่วโมง</p>
-                        </div>
-
+                        <button type="button" id="workflow-close">
+                            ✕ ปิด
+                        </button>
                     </div>
 
-                    <div class="wf-source-join" aria-hidden="true"></div>
-
-
-                    <!-- Data Preparation -->
-
-                    <div class="wf-node wf-full">
-
-                        <small>01 / DATA PREPROCESSING</small>
-
-                        <h3>Data Preparation</h3>
-
-                        <div class="wf-preprocessing">
-
-                            <span>Data Cleaning (Interpolation)</span>
-                            <span>→</span>
-
-                            <span>Regridding</span>
-                            <span>→</span>
-
-                            <span>Spatial &amp; Temporal Matching</span>
-                            <span>→</span>
-
-                            <span>Feature Engineering</span>
-                            <span>→</span>
-
-                            <span>Chronological Data Splitting</span>
-
-                        </div>
-
-                        <p>
-                            เตรียมและจับคู่ข้อมูล ณ ตำแหน่งทุ่นเสมือน 8 จุด
-                        </p>
-
+                    <div class="workflow-modal-view">
+                        <img id="workflow-expanded" alt="Workflow">
                     </div>
 
-
-                    <!-- Split into two branches -->
-
-                    <div class="wf-split" aria-hidden="true">
-                        <span></span>
-                        <span></span>
-                    </div>
-
-
-                    <!-- Bias Correction Models -->
-
-                    <div class="wf-branches">
-
-                        <!-- Model A -->
-
-                        <div class="wf-node wf-model">
-
-                            <small>02 / MODEL A</small>
-
-                            <h3>L3 – ERA5</h3>
-
-                            <p>XGBoost</p>
-
-                            <div class="wf-equation">
-                                Residual = L3 − ERA5
-                            </div>
-
-                        </div>
-
-
-                        <!-- Model B -->
-
-                        <div class="wf-node wf-model">
-
-                            <small>02 / MODEL B</small>
-
-                            <h3>L3 – GFS</h3>
-
-                            <p>XGBoost</p>
-
-                            <div class="wf-equation">
-                                Residual = L3 − GFS
-                            </div>
-
-                        </div>
-
-
-                        <div class="wf-arrow" aria-hidden="true"></div>
-
-                        <div class="wf-arrow" aria-hidden="true"></div>
-
-
-                        <!-- ERA5 Corrected -->
-
-                        <div class="wf-node wf-corrected">
-
-                            <h3>ERA5 Corrected</h3>
-
-                            <p>2012 – Present</p>
-
-                            <div class="wf-equation">
-                                ERA5 + Predicted Residual
-                            </div>
-
-                        </div>
-
-
-                        <!-- GFS Corrected -->
-
-                        <div class="wf-node wf-corrected">
-
-                            <h3>GFS Corrected</h3>
-
-                            <p>Lead Time: 0, 24, 48, 72 Hours</p>
-
-                            <div class="wf-equation">
-                                GFS + Predicted Residual
-                            </div>
-
-                        </div>
-
-
-                        <div class="wf-arrow" aria-hidden="true"></div>
-
-                        <div class="wf-tail" aria-hidden="true"></div>
-
-
-                        <!-- Local Percentile Climatology -->
-
-                        <div class="wf-node wf-percentile">
-
-                            <small>03 / THRESHOLD ESTIMATION</small>
-
-                            <h3>Local Percentile Climatology</h3>
-
-                            <div class="wf-thresholds">
-                                <span>P90</span>
-                                <span>P95</span>
-                                <span>P99</span>
-                            </div>
-
-                            <p>
-                                เกณฑ์เปอร์เซ็นไทล์รายตำแหน่ง
-                                และรายช่วงเวลา
-                            </p>
-
-                        </div>
-
-
-                        <div class="wf-tail" aria-hidden="true"></div>
-
-                    </div>
-
-
-                    <!-- Merge both models -->
-
-                    <div class="wf-merge" aria-hidden="true"></div>
-
-
-                    <!-- Threshold Comparison -->
-
-                    <div class="wf-node wf-full">
-
-                        <small>04 / THRESHOLD COMPARISON</small>
-
-                        <h3>Compare GFS Corrected with Thresholds</h3>
-
-                        <p>
-                            เปรียบเทียบความสูงคลื่นพยากรณ์ที่ผ่านการปรับแก้
-                            กับเกณฑ์เปอร์เซ็นไทล์ที่สร้างจาก ERA5 Corrected
-                        </p>
-
-                    </div>
-
-                    <div class="wf-arrow" aria-hidden="true"></div>
-
-
-                    <!-- Anomaly Detection -->
-
-                    <div class="wf-node wf-full wf-detection">
-
-                        <small>05 / ANOMALY DETECTION</small>
-
-                        <h3>Wave Height Anomaly Detection</h3>
-
-                        <p>
-                            ตรวจจับและจำแนกระดับความผิดปกติ
-                            ของความสูงคลื่นทะเล
-                        </p>
-
-                        <div class="wf-risk-levels">
-
-                            <span class="wf-normal">Normal</span>
-                            <span class="wf-watch">Watch</span>
-                            <span class="wf-warning">Warning</span>
-                            <span class="wf-severe">Severe</span>
-
-                        </div>
-
-                    </div>
-
-                    <div class="wf-arrow" aria-hidden="true"></div>
-
-
-                    <!-- Model Evaluation -->
-
-                    <div class="wf-node wf-full">
-
-                        <small>06 / MODEL EVALUATION</small>
-
-                        <h3>Performance Evaluation</h3>
-
-                        <div class="wf-evaluation-grid">
-
-                            <div>
-                                <h4>Wave Height Prediction</h4>
-                                <p>MAPE · MAE · RMSE · r</p>
-                            </div>
-
-                            <div>
-                                <h4>Anomaly Detection</h4>
-                                <p>POD · FAR · CSI · Precision · F1</p>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <div class="wf-arrow" aria-hidden="true"></div>
-
-
-                    <!-- Deployment -->
-
-                    <div class="wf-node wf-full wf-final">
-
-                        <small>07 / DEPLOYMENT</small>
-
-                        <h3>Wave Height Early Warning System</h3>
-
-                        <p>
-                            ระบบติดตามและแจ้งเตือนความผิดปกติ
-                            ของความสูงคลื่นทะเลล่วงหน้า
-                        </p>
-
-                        <a href="./projectwave/index.html"
-                           class="wf-dashboard-button">
-                            Explore Dashboard ↗
-                        </a>
-
-                    </div>
-
-                </div>
-
-                <p class="method-note">
-                    แผนภาพแสดงกรอบการดำเนินงานวิจัยที่วางไว้
-                </p>
-
-            </section>
-
-
-            <!-- =====================================
-                 SECTION 6: RESEARCH TEAM
-            ====================================== -->
-
-            <section id="team" class="bubble team">
-
-                <div class="section-head">
-
-                    <div>
-
-                        <div class="eyebrow">
-                            THE PEOPLE BEHIND THE PROJECT
-                        </div>
-
-                        <h2>Research Team</h2>
-
-                        <p class="muted">
-                            สาขาสถิติ คณะวิทยาศาสตร์ มหาวิทยาลัยขอนแก่น
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <div class="team-grid">
-
-                    <!-- Member 1 -->
-
-                    <article class="person">
-
-                        <div class="avatar">
-
-                            <span>พพ</span>
-
-                            
-
-                            <img
-                                src="static/member1.jpg"
-                                alt="นางสาวพรพรรณ พัวตนะ"
-                                hidden
-                            >
-
-                            
-
-                        </div>
-
-                        <h3>นางสาวพรพรรณ พัวตนะ</h3>
-
-                        <p>Student Researcher</p>
-
-                        <small>ผู้จัดทำโครงงาน</small>
-
-                    </article>
-
-
-                    <!-- Member 2 -->
-
-                    <article class="person">
-
-                        <div class="avatar">
-
-                            <span>อว</span>
-
-                            
-
-                            <img
-                                src="static/member2.jpg"
-                                alt="นางสาวไอวรินทร์ ชื่นแสน"
-                                hidden
-                            >
-
-                            
-
-                        </div>
-
-                        <h3>นางสาวไอวรินทร์ ชื่นแสน</h3>
-
-                        <p>Student Researcher</p>
-
-                        <small>ผู้จัดทำโครงงาน</small>
-
-                    </article>
-
-
-                    <!-- Project Advisor -->
-
-                    <article class="person advisor">
-
-                        <div class="avatar">
-
-                            <span>พช</span>
-
-                            
-
-                            <img
-                                src="static/advisor.jpg"
-                                alt="ดร.พิชญา วิรัชโชติเสถียร"
-                                hidden
-                            >
-
-                            
-
-                        </div>
-
-                        <h3>ดร.พิชญา วิรัชโชติเสถียร</h3>
-
-                        <p>Project Advisor</p>
-
-                        <small>อาจารย์ที่ปรึกษา</small>
-
-                    </article>
-
-                </div>
+                </dialog>
 
             </section>
 
